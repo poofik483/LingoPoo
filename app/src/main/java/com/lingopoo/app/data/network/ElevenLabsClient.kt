@@ -111,50 +111,69 @@ object ElevenLabsClient {
      */
     suspend fun fetchVoiceSample(context: Context, keys: List<String>, voiceId: String, sampleText: String): PreviewResult =
         withContext(Dispatchers.IO) {
-            publicSampleUrl(voiceId)?.let { return@withContext downloadSample(context, it) }
             val usable = keys.filter { it.isNotBlank() }
-            if (usable.isEmpty()) {
-                return@withContext PreviewResult.Failed("This voice has no public preview sample on ElevenLabs (add a key in Settings to hear it)")
+            val record = fetchVoiceRecord(voiceId, usable.firstOrNull())
+            record.previewUrl?.let { url ->
+                when (val downloaded = downloadSample(context, url)) {
+                    is PreviewResult.Ok -> return@withContext downloaded
+                    is PreviewResult.Failed -> if (usable.isEmpty()) return@withContext downloaded
+                }
             }
-            for (key in usable) {
-                accountSampleUrl(key, voiceId)?.let { return@withContext downloadSample(context, it) }
+
+            // Some voices expose sample IDs in the voice record without a usable preview_url.
+            // The sample audio endpoint is the canonical alternative and accepts an optional key.
+            for (sampleId in record.sampleIds) {
+                val result = downloadSample(context, sampleAudioUrl(voiceId, sampleId), usable.firstOrNull())
+                if (result is PreviewResult.Ok) return@withContext result
             }
+
+            if (usable.isEmpty()) return@withContext PreviewResult.Failed(
+                record.error ?: "ElevenLabs returned no playable preview for this voice"
+            )
+
             when (val spoken = synthesizeSpeech(context, usable, voiceId, sampleText, "voice_preview_eleven.mp3")) {
                 is SynthesisResult.Ok -> PreviewResult.Ok(spoken.file)
                 is SynthesisResult.Failed -> PreviewResult.Failed(spoken.reason)
             }
         }
 
-    /** Fetch the voice record (the API key is optional) and return its preview mp3, when available. */
-    private fun publicSampleUrl(voiceId: String): String? = try {
-        val request = Request.Builder().url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}").get().build()
-        NetworkClients.resilient.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) null
-            else JSONObject(response.body?.string().orEmpty()).optString("preview_url").takeIf { it.isNotBlank() }
+    private data class VoiceRecord(val previewUrl: String?, val sampleIds: List<String>, val error: String?)
+
+    private fun fetchVoiceRecord(voiceId: String, key: String?): VoiceRecord = try {
+        val builder = Request.Builder().url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}").get()
+        if (!key.isNullOrBlank()) builder.addHeader("xi-api-key", key)
+        NetworkClients.resilient.newCall(builder.build()).execute().use { response ->
+            val body = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+                val detail = ProviderErrorParser.extractMessage(body)
+                VoiceRecord(null, emptyList(), if (detail != null) "ElevenLabs HTTP ${response.code}: $detail" else "ElevenLabs HTTP ${response.code}")
+            } else {
+                val json = JSONObject(body)
+                val ids = buildList {
+                    val samples = json.optJSONArray("samples")
+                    if (samples != null) for (i in 0 until samples.length()) {
+                        val sampleId = samples.optJSONObject(i)?.optString("sample_id").orEmpty()
+                        if (sampleId.isNotBlank()) add(sampleId)
+                    }
+                }
+                VoiceRecord(json.optString("preview_url").takeIf { it.isNotBlank() }, ids, null)
+            }
         }
     } catch (e: Exception) {
-        null
+        VoiceRecord(null, emptyList(), "ElevenLabs voice lookup failed: ${e.message ?: "Network error"}")
     }
 
-    private fun accountSampleUrl(key: String, voiceId: String): String? = try {
-        val request = Request.Builder()
-            .url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}")
-            .addHeader("xi-api-key", key)
-            .get()
-            .build()
-        NetworkClients.resilient.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) null
-            else JSONObject(response.body?.string().orEmpty()).optString("preview_url").takeIf { it.isNotBlank() }
-        }
-    } catch (e: Exception) {
-        null
-    }
+    private fun sampleAudioUrl(voiceId: String, sampleId: String) =
+        "https://api.elevenlabs.io/v1/voices/${enc(voiceId)}/samples/${enc(sampleId)}/audio"
 
-    private fun downloadSample(context: Context, url: String): PreviewResult = try {
-        NetworkClients.resilient.newCall(Request.Builder().url(url).get().build()).execute().use { response ->
+    private fun downloadSample(context: Context, url: String, key: String? = null): PreviewResult = try {
+        val builder = Request.Builder().url(url).get()
+        if (!key.isNullOrBlank()) builder.addHeader("xi-api-key", key)
+        NetworkClients.resilient.newCall(builder.build()).execute().use { response ->
             val body = response.body
             if (!response.isSuccessful || body == null) {
-                PreviewResult.Failed("HTTP ${response.code} downloading the sample clip")
+                val detail = ProviderErrorParser.extractMessage(body?.string().orEmpty())
+                PreviewResult.Failed(if (detail != null) "ElevenLabs HTTP ${response.code}: $detail" else "ElevenLabs HTTP ${response.code} downloading the sample clip")
             } else {
                 val outFile = File(context.cacheDir, "voice_preview_eleven.mp3")
                 body.byteStream().use { input -> outFile.outputStream().use { output -> input.copyTo(output) } }
@@ -162,6 +181,6 @@ object ElevenLabsClient {
             }
         }
     } catch (e: Exception) {
-        PreviewResult.Failed(e.message ?: "Network error")
+        PreviewResult.Failed("ElevenLabs sample download failed: ${e.message ?: "Network error"}")
     }
 }

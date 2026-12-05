@@ -375,7 +375,17 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         adapter.setPlaying(voiceId)
         previewPlayer = MediaPlayer().apply {
             setDataSource(file.absolutePath)
-            setOnPreparedListener { it.start() }
+            setOnPreparedListener {
+                try {
+                    it.start()
+                } catch (e: Exception) {
+                    it.release()
+                    previewPlayer = null
+                    previewingVoiceId = null
+                    voicePreviewAdapter?.setPlaying(null)
+                    Toast.makeText(requireContext(), "Could not play voice preview: ${e.message ?: "unsupported audio"}", Toast.LENGTH_LONG).show()
+                }
+            }
             setOnCompletionListener {
                 it.release()
                 previewPlayer = null
@@ -599,19 +609,39 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         voicePreviewAdapter?.setPlaying(voiceId)
         previewPlayer = MediaPlayer().apply {
             setDataSource(file.absolutePath)
-            setOnPreparedListener { it.start() }
+            setOnPreparedListener {
+                try {
+                    it.start()
+                } catch (e: Exception) {
+                    it.release()
+                    previewPlayer = null
+                    previewingVoiceId = null
+                    voicePreviewAdapter?.setPlaying(null)
+                    if (view != null) Toast.makeText(requireContext(), "Could not play voice preview: ${e.message ?: "unsupported audio"}", Toast.LENGTH_LONG).show()
+                }
+            }
             setOnCompletionListener {
                 it.release()
                 previewingVoiceId = null
                 voicePreviewAdapter?.setPlaying(null)
             }
-            setOnErrorListener { mp, _, _ ->
+            setOnErrorListener { mp, what, extra ->
                 mp.release()
+                previewPlayer = null
                 previewingVoiceId = null
                 voicePreviewAdapter?.setPlaying(null)
+                if (view != null) Toast.makeText(requireContext(), "Could not play voice preview (audio error $what/$extra)", Toast.LENGTH_LONG).show()
                 true
             }
-            prepareAsync()
+            try {
+                prepareAsync()
+            } catch (e: Exception) {
+                release()
+                previewPlayer = null
+                previewingVoiceId = null
+                voicePreviewAdapter?.setPlaying(null)
+                Toast.makeText(requireContext(), "Could not prepare voice preview: ${e.message ?: "unsupported audio"}", Toast.LENGTH_LONG).show()
+            }
         }
     }
 
