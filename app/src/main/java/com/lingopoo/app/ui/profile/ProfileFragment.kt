@@ -606,8 +606,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         previewPlayer?.release()
         previewingVoiceId = voiceId
         voicePreviewAdapter?.setPlaying(voiceId)
-        previewPlayer = MediaPlayer().apply {
-            setDataSource(file.absolutePath)
+        val player = MediaPlayer()
+        previewPlayer = player
+        player.apply {
             setOnPreparedListener {
                 try {
                     it.start()
@@ -633,6 +634,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 true
             }
             try {
+                file.inputStream().use { setDataSource(it.fd) }
                 prepareAsync()
             } catch (e: Exception) {
                 release()
