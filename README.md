@@ -47,3 +47,8 @@ Any IELTS-style band or CEFR level shown is an AI estimate. It has no official s
 **SonicTTS** is the app’s name for **Supertonic**, an on-device speech synthesis model. Download the model in **Settings → SonicTTS**, select SonicTTS in **Call → TTS Service**, and choose a speaker under **Profile → SonicTTS voice**. Speech synthesis runs offline after the download. Tutor responses and speech recognition still use the configured online providers.
 
 [Supertonic by Supertone](https://github.com/supertone-inc/supertonic) · [sherpa-onnx runtime and model packages](https://github.com/k2-fsa/sherpa-onnx)
+
+## License
+
+LingoPoo's own source code and documentation are available under the [MIT License](LICENSE).
+Third-party components, including the Supertonic model and sherpa-onnx runtime, remain subject to their respective licenses.
