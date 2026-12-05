@@ -36,6 +36,7 @@ class MonologueButtonView @JvmOverloads constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
     private var phase = 0f
+    private var glowPhase = 0f
     private var active = false
 
     private val animator = ValueAnimator.ofFloat(0f, 1f).apply {
@@ -44,6 +45,16 @@ class MonologueButtonView @JvmOverloads constructor(
         interpolator = LinearInterpolator()
         addUpdateListener {
             phase = it.animatedValue as Float
+            invalidate()
+        }
+    }
+
+    private val glowAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = 1600L
+        repeatCount = ValueAnimator.INFINITE
+        interpolator = LinearInterpolator()
+        addUpdateListener {
+            glowPhase = it.animatedValue as Float
             invalidate()
         }
     }
@@ -58,15 +69,22 @@ class MonologueButtonView @JvmOverloads constructor(
         if (active == value) return
         active = value
         isSelected = value
-        if (value) animator.start() else {
+        if (value) {
+            animator.start()
+            glowAnimator.start()
+        } else {
             animator.cancel()
+            glowAnimator.cancel()
             phase = 0f
+            glowPhase = 0f
         }
         invalidate()
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        // Web control is 48dp with a 3–7px pulse outside its outline. The parent
+        // view reserves 72dp and clips children nowhere so the halo stays round.
         val size = 48f * density
         val left = (width - size) / 2f
         val top = (height - size) / 2f
@@ -81,14 +99,14 @@ class MonologueButtonView @JvmOverloads constructor(
         paint.shader = null
 
         if (active) {
-            val pulse = ((1f - cos(phase * 2f * PI).toFloat()) / 2f)
+            val pulse = ((1f - cos(glowPhase * 2f * PI).toFloat()) / 2f)
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = (2f + pulse * 3f) * density
-            paint.color = ColorUtils.setAlphaComponent(accent, (38f - pulse * 23f).toInt())
-            val inset = paint.strokeWidth / 2f + 1f * density
-            rect.inset(-inset, -inset)
-            canvas.drawRoundRect(rect, 20f * density, 20f * density, paint)
-            rect.inset(inset, inset)
+            paint.strokeWidth = 1.5f * density
+            paint.color = ColorUtils.setAlphaComponent(accent, (82f - pulse * 52f).toInt())
+            val outset = (3f + pulse * 4f) * density
+            rect.inset(-outset, -outset)
+            canvas.drawRoundRect(rect, 18f * density + outset, 18f * density + outset, paint)
+            rect.inset(outset, outset)
         } else {
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 1.5f * density
@@ -121,11 +139,15 @@ class MonologueButtonView @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
         animator.cancel()
+        glowAnimator.cancel()
         super.onDetachedFromWindow()
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (active && !animator.isStarted) animator.start()
+        if (active && !animator.isStarted) {
+            animator.start()
+            glowAnimator.start()
+        }
     }
 }

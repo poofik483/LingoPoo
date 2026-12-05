@@ -1,7 +1,6 @@
 package com.lingopoo.app.ui.home
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.progressindicator.CircularProgressIndicator
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -28,6 +27,8 @@ import com.lingopoo.app.data.ApiKeyStore
 import com.lingopoo.app.data.ApiProvider
 import com.lingopoo.app.data.SettingsRepository
 import com.lingopoo.app.data.network.AiHealthChecker
+import com.lingopoo.app.data.network.ChatTurn
+import com.lingopoo.app.data.network.ChatTurnClient
 import com.lingopoo.app.model.CorrectionStyle
 import com.lingopoo.app.model.ExplanationLanguage
 import com.lingopoo.app.model.Scenario
@@ -36,11 +37,18 @@ import com.lingopoo.app.model.TutorPersonality
 import com.lingopoo.app.model.TtsService
 import com.lingopoo.app.ui.common.ChoiceWithCustomAdapter
 import com.lingopoo.app.ui.call.CallActivity
+import com.lingopoo.app.ui.call.CallPrompts
+import com.lingopoo.app.ui.call.CallPromptContext
+import com.lingopoo.app.ui.call.CallTurnFlags
+import com.lingopoo.app.ui.call.SpeakingLimits
+import com.lingopoo.app.model.SpeakingExamPlan
 import com.lingopoo.app.ui.common.applyTopInsetOnly
 import com.lingopoo.app.ui.common.buildOrbBackground
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
+import android.view.Gravity
+import android.view.WindowManager
 
 /**
  * The "Call" tab — the home base of the app, and the place a call is
@@ -809,36 +817,66 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val connectContent = layoutInflater.inflate(R.layout.dialog_call_connecting, null)
         connectContent.findViewById<TextView>(R.id.callConnectStatus).text =
             getString(R.string.home_call_connect_trying_format, getString(candidate.labelRes))
-        val spinner = connectContent.findViewById<CircularProgressIndicator>(R.id.callConnectSpinner)
-        val accentTheme = settingsRepository.accentTheme
-        val spinnerColors = if (accentTheme.solidOrb) {
-            intArrayOf(ContextCompat.getColor(requireContext(), accentTheme.brightRes))
-        } else {
-            intArrayOf(
-                ContextCompat.getColor(requireContext(), R.color.fill_default_start),
-                ContextCompat.getColor(requireContext(), R.color.fill_default_mid),
-                ContextCompat.getColor(requireContext(), R.color.fill_default_end)
-            )
-        }
-        spinner.setIndicatorColor(*spinnerColors)
-
         val connectDialog = MaterialAlertDialogBuilder(requireContext())
             .setView(connectContent)
-            .setNegativeButton(R.string.action_cancel) { _, _ -> connectionCheckJob?.cancel() }
-            .setOnCancelListener { connectionCheckJob?.cancel() }
             .create()
         connectDialog.setCanceledOnTouchOutside(false)
+        connectContent.findViewById<TextView>(R.id.callConnectCancel).setOnClickListener {
+            connectionCheckJob?.cancel()
+            connectDialog.dismiss()
+        }
         connectDialog.show()
+        connectDialog.window?.apply {
+            setBackgroundDrawableResource(android.R.color.transparent)
+            val density = resources.displayMetrics.density
+            val cardWidth = (320 * density).toInt().coerceAtMost(resources.displayMetrics.widthPixels - (32 * density).toInt())
+            setLayout(cardWidth, WindowManager.LayoutParams.WRAP_CONTENT)
+            setGravity(Gravity.CENTER)
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setDimAmount(0.5f)
+        }
+        connectContent.alpha = 0f
+        connectContent.scaleX = 0.98f
+        connectContent.scaleY = 0.98f
+        connectContent.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(220L).start()
 
         connectionCheckJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val keys = apiKeyStore.getAllKeys(candidate)
                 val result = AiHealthChecker.checkAnyKey(candidate, keys, apiKeyStore.getModel(candidate))
                 if (!isActive || view == null) return@launch
-                connectDialog.dismiss()
                 when (result) {
-                    is AiHealthChecker.CheckResult.Ok -> launchCall(candidate)
+                    is AiHealthChecker.CheckResult.Ok -> {
+                        val model = apiKeyStore.getModel(candidate)
+                        val key = apiKeyStore.getAllKeys(candidate).firstOrNull()
+                        if (key.isNullOrBlank() || model.isNullOrBlank()) {
+                            connectDialog.dismiss()
+                            showCallConnectionFailure(candidate, "No key/model configured")
+                            return@launch
+                        }
+                        val context = buildPreflightPromptContext()
+                        val opening = ChatTurnClient.send(
+                            provider = candidate,
+                            key = key,
+                            model = model,
+                            systemPrompt = CallPrompts.buildSystemPrompt(context, isAssessmentCall = context.teacherModeEnabled && settingsRepository.currentCefrEstimate == null, flags = CallTurnFlags()),
+                            history = emptyList<ChatTurn>(),
+                            userText = CallPrompts.OPENING_TOKEN
+                        )
+                        if (!isActive || view == null) return@launch
+                        when (opening) {
+                            is ChatTurnClient.ChatTurnResult.Ok -> {
+                                connectDialog.dismiss()
+                                launchCall(candidate, opening.text)
+                            }
+                            is ChatTurnClient.ChatTurnResult.Failed -> {
+                                connectDialog.dismiss()
+                                showCallConnectionFailure(candidate, opening.reason)
+                            }
+                        }
+                    }
                     is AiHealthChecker.CheckResult.Failed -> {
+                        connectDialog.dismiss()
                         // A region block isn't a key problem, so saying "your
                         // key didn't pass its check" here would send the user
                         // to replace a key that works fine.
@@ -877,11 +915,40 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    private fun launchCall(chatProvider: ApiProvider) {
+    private fun buildPreflightPromptContext(): CallPromptContext {
+        val customScenario = settingsRepository.activeCustomScenario
+        return CallPromptContext(
+            targetName = getString(settingsRepository.targetLanguage.displayNameRes),
+            explanationName = getString(settingsRepository.explanationLanguage.displayNameRes),
+            sameLanguage = settingsRepository.explanationLanguage.code == settingsRepository.targetLanguage.code,
+            declaredLevelName = getString(settingsRepository.level.displayNameRes),
+            scenarioName = customScenario.takeIf { it.isNotBlank() } ?: getString(selectedScenario.titleRes),
+            teacherModeEnabled = settingsRepository.teacherModeEnabled,
+            tutorPersonality = settingsRepository.tutorPersonality,
+            customTutorPersonality = settingsRepository.customTutorPersonality,
+            correctionStyle = settingsRepository.correctionStyle,
+            liveHintsEnabled = settingsRepository.liveHintsEnabled,
+            speakingPlan = SpeakingLimits.of(SpeakingExamPlan.FULL, timed = false)
+        )
+    }
+
+    private fun showCallConnectionFailure(provider: ApiProvider, reason: String) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.home_call_key_failed_title)
+            .setMessage(getString(R.string.home_call_key_failed_message_format, getString(provider.labelRes), reason))
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.home_call_open_settings) { _, _ ->
+                (activity as? MainActivity)?.openSettingsTab()
+            }
+            .show()
+    }
+
+    private fun launchCall(chatProvider: ApiProvider, openingReply: String) {
         val intent = Intent(requireContext(), CallActivity::class.java)
             .putExtra(CallActivity.EXTRA_SCENARIO_ID, selectedScenario.id)
             .putExtra(CallActivity.EXTRA_CUSTOM_SCENARIO, settingsRepository.activeCustomScenario)
             .putExtra(CallActivity.EXTRA_CHAT_PROVIDER, chatProvider.name)
+            .putExtra(CallActivity.EXTRA_OPENING_REPLY, openingReply)
         startActivity(intent)
     }
 

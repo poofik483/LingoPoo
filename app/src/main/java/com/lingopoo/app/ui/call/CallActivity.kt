@@ -449,7 +449,8 @@ class CallActivity : AppCompatActivity() {
     }
 
     private suspend fun runCallFlowBody() {
-        showCallStatus(R.string.call_status_connecting, connecting = true)
+        statusLabel.text = ""
+        connectingIndicator.visibility = View.GONE
         avatarView.mode = CallAvatarView.Mode.IDLE
         // Nothing to say yet, so the avatar rests with its eyes
         // closed rather than idling wide awake for no reason —
@@ -461,7 +462,9 @@ class CallActivity : AppCompatActivity() {
 
         // The tutor opens the roleplay itself — a real generated
         // line for this scenario/level, not a canned greeting.
-        val opening = fetchTutorReply(OPENING_TOKEN)
+        val opening = intent.getStringExtra(EXTRA_OPENING_REPLY)?.let {
+            ChatTurnClient.ChatTurnResult.Ok(it)
+        } ?: fetchTutorReply(OPENING_TOKEN)
         if (isEnded) return
 
         // Carries a barge-in capture (see the class doc and
@@ -1953,6 +1956,7 @@ class CallActivity : AppCompatActivity() {
         const val EXTRA_SCENARIO_ID = "extra_scenario_id"
         const val EXTRA_CUSTOM_SCENARIO = "extra_custom_scenario"
         const val EXTRA_CHAT_PROVIDER = "extra_chat_provider"
+        const val EXTRA_OPENING_REPLY = "extra_opening_reply"
         /** Set by `ExamActivity` when launching the exam's Speaking section — see [examMode]/[isAssessmentCall]. */
         const val EXTRA_EXAM_MODE = "extra_exam_mode"
 

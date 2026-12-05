@@ -230,7 +230,7 @@
             android:id="@+id/btnEndCall"
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:layout_marginEnd="14dp"
+            android:layout_marginEnd="2dp"
             android:background="@drawable/bg_circle_end_call"
             android:clickable="true"
             android:contentDescription="@string/call_end_content_description"
@@ -243,9 +243,9 @@
 
         <com.lingopoo.app.ui.call.MonologueButtonView
             android:id="@+id/btnMonologue"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="14dp"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginEnd="2dp"
             android:clickable="true"
             android:contentDescription="@string/call_long_answer_content_description"
             android:focusable="true"
