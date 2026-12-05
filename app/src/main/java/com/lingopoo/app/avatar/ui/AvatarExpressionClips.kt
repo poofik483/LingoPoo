@@ -36,15 +36,6 @@ internal abstract class ExpressionClip(val durationMs: Float) {
 
 internal object ExpressionClips {
 
-    /** Animations made from JSON (see [AvatarClipJson]), by their "custom:<id>" name — lab only: calls keep choosing among the built-in expressions. */
-    private val custom = java.util.concurrent.ConcurrentHashMap<String, ExpressionClip>()
-
-    fun registerCustom(name: String, clip: ExpressionClip) { custom[name] = clip }
-
-    fun unregisterCustom(name: String) { custom.remove(name) }
-
-    fun customClip(name: String): ExpressionClip? = custom[name]
-
     fun forExpression(e: CallAvatarView.Expression): ExpressionClip = when (e) {
         CallAvatarView.Expression.HAPPY -> Happy
         CallAvatarView.Expression.LAUGHING -> Laughing

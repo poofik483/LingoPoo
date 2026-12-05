@@ -20,13 +20,15 @@ jobs:
           java-version: '17'
       - name: Build debug APK
         run: bash ./gradlew assembleDebug -x lint
+      - name: Name APK for release download
+        run: cp app/build/outputs/apk/debug/app-debug.apk LingoPoo-0.1.0-debug-fixes.apk
       - name: Publish prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0-debug \
-            app/build/outputs/apk/debug/app-debug.apk#LingoPoo-v0.1.0-debug.apk \
-            --title 'LingoPoo 0.1.0 (debug-signed)' \
-            --notes 'Debug-signed installable APK for Android 8.0+ (API 26). Signed with the standard Android debug key; it cannot update builds signed with another key. Lint was skipped because of existing missing default-locale string entries.' \
+          gh release create v0.1.0-debug-fixes \
+            LingoPoo-0.1.0-debug-fixes.apk \
+            --title 'LingoPoo 0.1.0 (debug-signed, pre-release fixes)' \
+            --notes 'Debug-signed installable APK for Android 8.0+ (API 26), built with the pre-release fixes from this commit. Signed with the standard Android debug key; it cannot update builds signed with another key. Lint was skipped because the source has existing missing default-locale string entries.' \
             --prerelease \
             --target "$GITHUB_SHA"

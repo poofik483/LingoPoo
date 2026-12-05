@@ -15,7 +15,6 @@ import com.lingopoo.app.ui.common.applyAccentThemeOverlay
 import com.lingopoo.app.R
 import com.lingopoo.app.avatar.common.applySystemBarInsets
 import com.lingopoo.app.avatar.data.AvatarProfileRepository
-import com.lingopoo.app.avatar.lab.CustomClipStore
 import com.lingopoo.app.avatar.lab.CustomItemStore
 import com.lingopoo.app.avatar.lab.ItemEditorPanel
 import com.lingopoo.app.avatar.model.AvatarAccessory
@@ -76,8 +75,6 @@ class AvatarActivity : AppCompatActivity() {
     private val faceBrowsButtons = LinkedHashMap<AvatarFace.Brows, TextView>()
     private val faceCheeksButtons = LinkedHashMap<AvatarFace.Cheeks, TextView>()
 
-    private lateinit var clips: CustomClipStore
-    private lateinit var customAnimHolder: LinearLayout
     private lateinit var store: CustomItemStore
     private lateinit var profile: AvatarProfileRepository
     private var profileReady = false
@@ -175,15 +172,11 @@ class AvatarActivity : AppCompatActivity() {
         buildFacePicker(findViewById(R.id.labFaceGrid))
 
         val expressionContainer = findViewById<LinearLayout>(R.id.labExpressionGrid)
-        clips = CustomClipStore(this)
-        customAnimHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        expressionContainer.addView(customAnimHolder)
-        rebuildCustomAnimations()
         val grouped = EXPRESSION_GROUPS.flatMap { it.second }.toSet()
         val ungrouped = Expression.values().filterNot { it in grouped }
         val groups = if (ungrouped.isEmpty()) EXPRESSION_GROUPS else EXPRESSION_GROUPS + ("Other" to ungrouped)
         groups.forEachIndexed { index, (title, expressions) ->
-            expressionContainer.addView(groupCaption(title, first = index == 0 && customAnimHolder.childCount == 0))
+            expressionContainer.addView(groupCaption(title, first = index == 0))
             val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             expressionContainer.addView(grid)
             buildGrid(grid, expressions, EXPRESSION_COLUMNS) { expression, button ->
@@ -721,143 +714,6 @@ class AvatarActivity : AppCompatActivity() {
         refreshSlotHighlights(item.slot)
         if (::editor.isInitialized) editor.showSlot(item.slot)
         if (profileReady) persistAvatar()
-    }
-
-    // --- My animations (JSON) ---------------------------------------------------------------------------
-
-    /**
-     * "My animations": animations made from JSON (see AvatarClipJson) that live on this device only, so they can be tested on the
-     * avatar. Each row: play, delete.
-     */
-    private fun rebuildCustomAnimations() {
-        val holder = customAnimHolder
-        holder.removeAllViews()
-        holder.addView(groupCaption(getString(R.string.avatar_anim_my), first = true))
-        val importButton = TextView(this, null, 0, R.style.SettingsSegmentButton).apply {
-            text = getString(R.string.avatar_anim_import)
-            setOnClickListener { showAnimationImport() }
-        }
-        holder.addView(importButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-        val gap = resources.getDimensionPixelSize(R.dimen.spacing_s)
-        for (anim in clips.items) {
-            val id = anim.getString("id")
-            val name = anim.getString("name")
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = gap }
-            }
-            val play = TextView(this, null, 0, R.style.SettingsSegmentButton).apply {
-                text = name
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-                setOnClickListener { stopDemo(); playCustomAnimation(CustomClipStore.nameOf(id)) }
-            }
-            val delete = TextView(this, null, 0, R.style.SettingsSegmentButton).apply {
-                text = "✕"
-                setOnClickListener {
-                    androidx.appcompat.app.AlertDialog.Builder(this@AvatarActivity)
-                        .setTitle(getString(R.string.avatar_anim_delete_title_format, name))
-                        .setMessage(R.string.avatar_anim_delete_message)
-                        .setNegativeButton(R.string.action_cancel, null)
-                        .setPositiveButton(R.string.action_delete) { _, _ -> clips.delete(id); rebuildCustomAnimations() }
-                        .show()
-                }
-            }
-            row.addView(play, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            row.addView(delete, LinearLayout.LayoutParams((56 * resources.displayMetrics.density).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = gap })
-            holder.addView(row)
-        }
-        val hint = TextView(this).apply {
-            textSize = 12f
-            setTextColor(ContextCompat.getColor(this@AvatarActivity, R.color.text_secondary))
-            text = if (clips.dropped.isNotEmpty()) getString(R.string.avatar_anim_dropped_format, clips.dropped.size, clips.dropped.first())
-            else getString(if (clips.items.isEmpty()) R.string.avatar_anim_import_hint else R.string.avatar_anim_tap_hint)
-            setPadding(0, gap, 0, 0)
-        }
-        holder.addView(hint)
-    }
-
-    private fun playCustomAnimation(name: String) {
-        if (avatarView.playCustom(name)) {
-            expressionButtons.values.forEach { highlightSegment(it, false) }
-        }
-    }
-
-    /** "Paste JSON" dialog. The JSON usually comes from an AI, so it is forgiving about how it was copied and says what to tell the AI when something is wrong. */
-    private fun showAnimationImport() {
-        val field = android.widget.EditText(this).apply {
-            hint = getString(R.string.avatar_anim_import_placeholder)
-            minLines = 6
-            maxLines = 12
-            gravity = android.view.Gravity.TOP
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-        }
-        // A clipboard that already holds animations is the likely thing to paste.
-        (getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager)?.primaryClip?.takeIf { it.itemCount > 0 }
-            ?.getItemAt(0)?.coerceToText(this)?.toString()?.takeIf { Regex("\"animations\"|\"durationMs\"").containsMatchIn(it) }
-            ?.let { field.setText(it) }
-        val pad = (20 * resources.displayMetrics.density).toInt()
-        val form = android.widget.FrameLayout(this).apply { setPadding(pad, pad / 2, pad, 0); addView(field) }
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(R.string.avatar_anim_import_title)
-            .setMessage(R.string.avatar_anim_import_message)
-            .setView(form)
-            .setNegativeButton(R.string.action_cancel, null)
-            .setPositiveButton(R.string.avatar_anim_import_add) { _, _ ->
-                val result = try {
-                    clips.importJson(CustomClipStore.extractJson(field.text.toString()))
-                } catch (e: IllegalArgumentException) {
-                    showAnimationNotes(getString(R.string.avatar_anim_json_error_title), listOf(e.message.orEmpty()))
-                    return@setPositiveButton
-                }
-                if (result.added.isNotEmpty()) {
-                    android.widget.Toast.makeText(
-                        this,
-                        if (result.added.size == 1) getString(R.string.avatar_anim_added_one_format, result.added[0].getString("name"))
-                        else getString(R.string.avatar_anim_added_many_format, result.added.size),
-                        android.widget.Toast.LENGTH_LONG
-                    ).show()
-                    rebuildCustomAnimations()
-                    stopDemo()
-                    playCustomAnimation(CustomClipStore.nameOf(result.added[0].getString("id")))
-                }
-                val lines = ArrayList<String>()
-                if (result.errors.isNotEmpty()) { lines.add(getString(R.string.avatar_anim_notes_fix)); result.errors.forEach { lines.add("- $it") } }
-                if (result.warnings.isNotEmpty()) {
-                    if (lines.isNotEmpty()) lines.add("")
-                    lines.add(getString(R.string.avatar_anim_notes_warnings)); result.warnings.forEach { lines.add("- $it") }
-                }
-                if (lines.isNotEmpty()) {
-                    showAnimationNotes(
-                        if (result.added.isNotEmpty()) getString(R.string.avatar_anim_notes_title_some_format, result.added.size) else getString(R.string.avatar_anim_notes_title_none),
-                        lines
-                    )
-                }
-            }
-            .show()
-    }
-
-    private fun showAnimationNotes(title: String, lines: List<String>) {
-        val text = lines.joinToString("\n")
-        val field = android.widget.TextView(this).apply {
-            this.text = text
-            setTextIsSelectable(true)
-            textSize = 12f
-            setTextColor(ContextCompat.getColor(this@AvatarActivity, R.color.text_primary))
-        }
-        val pad = (20 * resources.displayMetrics.density).toInt()
-        val scroll = android.widget.ScrollView(this).apply { setPadding(pad, pad / 2, pad, 0); addView(field) }
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle(title)
-            .setMessage(R.string.avatar_anim_notes_message)
-            .setView(scroll)
-            .setNegativeButton(R.string.action_done, null)
-            .setPositiveButton(R.string.avatar_anim_copy) { _, _ ->
-                (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager)
-                    .setPrimaryClip(android.content.ClipData.newPlainText("animation notes", text))
-                android.widget.Toast.makeText(this, R.string.avatar_anim_copied, android.widget.Toast.LENGTH_SHORT).show()
-            }
-            .show()
     }
 
     // --- Body & aura ------------------------------------------------------------------------------------

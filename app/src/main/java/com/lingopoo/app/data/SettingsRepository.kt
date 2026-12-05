@@ -526,7 +526,8 @@ class SettingsRepository(context: Context) {
         private val selectedKey: String,
         private val listKey: String,
         private val seed: List<TutorVoice>,
-        private val fallback: TutorVoice
+        private val fallback: TutorVoice,
+        private val legacyIds: Set<String> = emptySet()
     ) {
         var selectedId: String
             get() = prefs.getString(selectedKey, fallback.id) ?: fallback.id
@@ -541,12 +542,17 @@ class SettingsRepository(context: Context) {
                 }
                 return try {
                     val array = JSONArray(raw)
-                    (0 until array.length()).mapNotNull { i ->
+                    val saved = (0 until array.length()).mapNotNull { i ->
                         val obj = array.optJSONObject(i) ?: return@mapNotNull null
                         val id = obj.optString("id").orEmpty()
                         val name = obj.optString("name").orEmpty()
                         if (id.isBlank() || name.isBlank()) null else TutorVoice(id, name, obj.optString("language").orEmpty())
                     }
+                    if (saved.isNotEmpty() && legacyIds.isNotEmpty() && saved.all { it.id in legacyIds }) {
+                        voices = seed
+                        if (selectedId in legacyIds) selectedId = fallback.id
+                        seed
+                    } else saved
                 } catch (e: Exception) {
                     emptyList()
                 }
@@ -611,11 +617,17 @@ class SettingsRepository(context: Context) {
     }
 
     /** The Fish Audio voice list / selection (the original tutor voices). */
-    val fishVoices: VoiceBook by lazy { VoiceBook(KEY_VOICE, KEY_VOICES, TutorVoiceCatalog.voices, TutorVoiceCatalog.default) }
+    val fishVoices: VoiceBook by lazy {
+        VoiceBook(KEY_VOICE, KEY_VOICES, TutorVoiceCatalog.voices, TutorVoiceCatalog.default, TutorVoiceCatalog.legacyFishVoiceIds)
+    }
 
     /** The ElevenLabs voice list / selection: same shape, its own list, own selection. */
     val elevenLabsVoices: VoiceBook by lazy {
-        VoiceBook(KEY_ELEVENLABS_VOICE, KEY_ELEVENLABS_VOICES, TutorVoiceCatalog.elevenLabsVoices, TutorVoiceCatalog.elevenLabsDefault)
+        VoiceBook(
+            KEY_ELEVENLABS_VOICE, KEY_ELEVENLABS_VOICES,
+            TutorVoiceCatalog.elevenLabsVoices, TutorVoiceCatalog.elevenLabsDefault,
+            TutorVoiceCatalog.legacyElevenLabsVoiceIds
+        )
     }
 
     var tutorVoiceId: String

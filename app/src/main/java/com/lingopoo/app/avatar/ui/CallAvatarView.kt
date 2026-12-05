@@ -875,22 +875,6 @@ class CallAvatarView @JvmOverloads constructor(
         return true
     }
 
-    /**
-     * Plays an animation made from JSON ([AvatarClipJson]) registered as [name] ("custom:<id>"). Like [playExpression] it blends in
-     * from the face's current pose, but the worn items' own expression reactions are left out (they only know the built-in ones).
-     * Returns false when there is no such animation or the avatar is asleep.
-     */
-    fun playCustom(name: String): Boolean {
-        val clip = ExpressionClips.customClip(name) ?: return false
-        if (clip.duringSleep != sleepy) return false
-        blendFromPose.copyFrom(basePose)
-        blendFromValid = true
-        activeClip = clip
-        clipStart = SystemClock.uptimeMillis()
-        invalidate()
-        return true
-    }
-
     /** Eases whatever expression is playing back to the neutral face. */
     fun stopExpression() {
         if (activeClip == null) return
@@ -1314,7 +1298,7 @@ class CallAvatarView @JvmOverloads constructor(
         private val HOT_RED_SOFT = Color.rgb(240, 70, 120)
 
         /** The circle's largest on-screen size. See [visualGeometry]. */
-        private const val AVATAR_VISUAL_SIZE_DP = 220f
+        private const val AVATAR_VISUAL_SIZE_DP = 200f
 
         /** How much of the ambient breath the body takes: the glow breathes, the avatar barely moves. */
         private const val CORE_BREATH = 0.22f

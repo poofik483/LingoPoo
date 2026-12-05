@@ -235,7 +235,7 @@ class ApiKeyStore(context: Context) {
 
     /**
      * Small named secrets that aren't a provider key — currently the Cloudflare D1 account id, database id and API token used
-     * to download the web version's task pool (see `TaskPoolImporter`). Same encrypted storage as the provider keys.
+     * for optional external service credentials. Same encrypted storage as the provider keys.
      */
     fun getSecret(name: String): String? = prefs.getString("secret_$name", null)
 

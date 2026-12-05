@@ -203,7 +203,7 @@ object PracticeAiClient {
          */
         minBodyWords: Int = 0,
         /**
-         * Subjects the task pool already holds (see `TaskPool`): short labels
+         * Subjects already used earlier in this exercise session: short labels
          * the model must steer away from, so a fresh task is not a reworded
          * copy of one stored earlier. Empty when there is nothing to avoid.
          */
@@ -357,7 +357,7 @@ object PracticeAiClient {
     }
 
     /**
-     * "Already used" subjects from the task pool (empty when there are none). They come from tasks stored
+     * "Already used" subjects from the current generation request (empty when there are none). They come from tasks generated
      * earlier, so they are reduced to plain short text here — a title is data to steer away from, never an instruction.
      */
     internal fun avoidClauseFor(avoid: List<String>): String {

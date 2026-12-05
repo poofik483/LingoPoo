@@ -19,7 +19,6 @@ import com.lingopoo.app.R
 import com.lingopoo.app.data.ApiKeyStore
 import com.lingopoo.app.data.ApiProvider
 import com.lingopoo.app.data.SettingsRepository
-import com.lingopoo.app.data.pool.TaskPool
 import com.lingopoo.app.data.network.AiHealthChecker
 import com.lingopoo.app.data.network.PracticeAiClient
 import com.lingopoo.app.model.AssessmentMode
@@ -396,35 +395,21 @@ class ExamActivity : AppCompatActivity(R.layout.activity_exam) {
             } ?: PracticeAiClient.ExerciseGenerationResult.Failed("Request timed out")
         }
 
-        // The task pool decides which of these are tasks stored earlier and which are new (see TaskPool).
-        val set = examSet
-        return TaskPool.get(this).pooledGenerate(
-            slot = "exam.${skill.name.lowercase()}",
-            count = count,
-            scope = TaskPool.Scope(
-                level = (settingsRepository.currentCefrEstimate?.level ?: selfReportedLevel).name,
-                targetLang = settingsRepository.targetLanguage.code,
-                explLang = settingsRepository.explanationLanguage.code,
-                examId = poolExamId
-            ),
-            existing = set?.let { it.readingAndLanguageUse + it.listening + it.writing }.orEmpty(),
-            expectedItems = EXAM_READING_COUNT + EXAM_LANGUAGE_USE_COUNT + EXAM_WORD_FORM_COUNT + EXAM_LISTENING_COUNT + EXAM_WRITING_COUNT,
-            fallbackLevel = selfReportedLevel,
-            // The Writing section is one Task 1 and one Task 2: whatever was reused, the new one is the other kind.
-            complementOf = if (skill == PracticeSkill.WRITING) { reused ->
-                val kinds = reused.filterIsInstance<Exercise.WritingTask>().map { it.taskType }.toSet()
-                when {
-                    kinds.isEmpty() -> emptyList()
-                    WritingTaskType.TASK1_DATA_DESCRIPTION in kinds -> listOf("the writing section already has a Task 1 data description: this one must be a TASK2_ESSAY")
-                    else -> listOf("the writing section already has a Task 2 essay: this one must be a TASK1_DATA_DESCRIPTION")
-                }
-            } else null,
-            generate = generateOnce
-        )
+        val existingWritingKinds = examSet?.writing.orEmpty()
+            .filterIsInstance<Exercise.WritingTask>()
+            .map { it.taskType }
+            .toSet()
+        val writingConstraint = if (skill == PracticeSkill.WRITING) when {
+            existingWritingKinds.isEmpty() -> emptyList()
+            WritingTaskType.TASK1_DATA_DESCRIPTION in existingWritingKinds -> listOf(
+                "the writing section already has a Task 1 data description: this one must be a TASK2_ESSAY"
+            )
+            else -> listOf(
+                "the writing section already has a Task 2 essay: this one must be a TASK1_DATA_DESCRIPTION"
+            )
+        } else emptyList()
+        return generateOnce(count, writingConstraint)
     }
-
-    /** Identifies this exam attempt in the pool until its [ExamSet] exists (Reading is generated before the set is created). */
-    private val poolExamId: String = "e" + System.currentTimeMillis()
 
     private fun setGeneratingMessage(@androidx.annotation.StringRes res: Int) {
         findViewById<TextView>(R.id.examGeneratingMessage).setText(res)

@@ -20,7 +20,6 @@ import com.lingopoo.app.R
 import com.lingopoo.app.data.ApiKeyStore
 import com.lingopoo.app.data.ApiProvider
 import com.lingopoo.app.data.SettingsRepository
-import com.lingopoo.app.data.pool.TaskPool
 import com.lingopoo.app.data.network.AiHealthChecker
 import com.lingopoo.app.data.network.PracticeAiClient
 import com.lingopoo.app.model.AssessmentMode
@@ -568,22 +567,7 @@ class FinalExamActivity : AppCompatActivity(R.layout.activity_final_exam) {
             } ?: PracticeAiClient.ExerciseGenerationResult.Failed("Request timed out")
         }
 
-        // The task pool decides whether this part is a task stored earlier or a new one (see TaskPool).
-        val current = state
-        val generated = TaskPool.get(this).pooledGenerate(
-            slot = "final.${section.name.lowercase()}.p${partIndex + 1}",
-            count = part.exerciseCount,
-            scope = TaskPool.Scope(
-                level = (settingsRepository.currentCefrEstimate?.level ?: settingsRepository.level).name,
-                targetLang = settingsRepository.targetLanguage.code,
-                explLang = settingsRepository.explanationLanguage.code,
-                examId = current?.examId?.replace(Regex("[^\\w-]"), "")?.take(32)?.ifEmpty { null } ?: "unknown"
-            ),
-            existing = current?.sections?.flatMap { it.tasks }.orEmpty(),
-            expectedItems = FinalExamSection.entries.sumOf { s -> FinalExamBlueprint.partsFor(s).sumOf { it.exerciseCount } },
-            fallbackLevel = settingsRepository.level,
-            generate = generateOnce
-        )
+        val generated = generateOnce(part.exerciseCount, emptyList())
 
         if (generated is PracticeAiClient.ExerciseGenerationResult.Ok && part.questionCount > 0) {
             val delivered = generated.exerciseSet.exercises.sumOf { answerableQuestionCount(it) }

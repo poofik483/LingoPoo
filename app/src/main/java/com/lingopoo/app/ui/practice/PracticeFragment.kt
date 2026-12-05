@@ -20,7 +20,6 @@ import com.lingopoo.app.data.ApiProvider
 import com.lingopoo.app.data.SettingsRepository
 import com.lingopoo.app.data.network.ListeningSpeech
 import com.lingopoo.app.data.network.PracticeAiClient
-import com.lingopoo.app.data.pool.TaskPool
 import com.lingopoo.app.model.AssessmentMode
 import com.lingopoo.app.model.Exercise
 import com.lingopoo.app.model.ExerciseSet
@@ -566,24 +565,10 @@ class PracticeFragment : Fragment(R.layout.fragment_practice) {
                         avoid = avoid
                     )
                 }
-                // A single skill can be served from the task pool (tasks stored earlier); the broad mix is always generated.
-                val result = if (skill == null) {
-                    generateOnce(PracticeAiClient.countFor(null, AssessmentMode.PRACTICE), emptyList())
-                } else {
-                    TaskPool.get(requireContext()).pooledGenerate(
-                        slot = "practice.${skill.name.lowercase()}",
-                        count = PracticeAiClient.countFor(skill, AssessmentMode.PRACTICE),
-                        scope = TaskPool.Scope(
-                            level = (estimate?.level ?: selfReportedLevel).name,
-                            targetLang = settingsRepository.targetLanguage.code,
-                            explLang = settingsRepository.explanationLanguage.code,
-                            examId = java.util.UUID.randomUUID().toString().replace("-", "").take(12)
-                        ),
-                        focus = focusAreas,
-                        fallbackLevel = selfReportedLevel,
-                        generate = generateOnce
-                    )
-                }
+                val result = generateOnce(
+                    PracticeAiClient.countFor(skill, AssessmentMode.PRACTICE),
+                    emptyList()
+                )
                 if (view == null) return@launch
                 when (result) {
                     is PracticeAiClient.ExerciseGenerationResult.Ok -> {

@@ -24,8 +24,6 @@ import com.lingopoo.app.ui.common.applyAppBackground
 import com.lingopoo.app.data.network.ModelCatalogClient
 import com.lingopoo.app.data.network.RemoteModel
 import com.lingopoo.app.data.network.SupertonicModelManager
-import com.lingopoo.app.data.pool.TaskPool
-import com.lingopoo.app.data.pool.TaskPoolImporter
 import com.lingopoo.app.ui.common.applyTopInsetOnly
 import kotlinx.coroutines.launch
 
@@ -51,7 +49,6 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         bindModelLogSection(view)
         bindApiKeysSection(view)
         bindSonicTtsSection(view)
-        bindTaskPoolSection(view)
         bindAboutSection(view)
     }
 
@@ -124,123 +121,6 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
     private fun refreshAccentThemeValue(view: View) {
         view.findViewById<TextView>(R.id.accentThemeValue).text =
             getString(settingsRepository.accentTheme.labelRes)
-    }
-
-    // ---- Task pool --------------------------------------------------------
-
-    private val importTasksLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) runTaskImport { TaskPoolImporter.importFile(TaskPool.get(requireContext()), { requireContext().contentResolver.openInputStream(uri) ?: throw java.io.FileNotFoundException(uri.toString()) }, it) }
-    }
-
-    private fun bindTaskPoolSection(view: View) {
-        val pool = TaskPool.get(requireContext())
-        val status = view.findViewById<TextView>(R.id.taskPoolStatus)
-        val reuse = view.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.switchTaskPoolReuse)
-        val unique = view.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.switchTaskPoolUnique)
-
-        fun refresh() {
-            val totals = pool.totals()
-            status.text = getString(R.string.settings_task_pool_status_format, totals.tasks, totals.active, totals.uses)
-            reuse.isChecked = pool.enabled
-            unique.isChecked = pool.uniqueOnly
-            view.findViewById<View>(R.id.rowTaskPoolUnique).alpha = if (pool.enabled) 1f else 0.5f
-        }
-        refresh()
-        taskPoolRefresh = ::refresh
-
-        view.findViewById<View>(R.id.rowTaskPoolReuse).setOnClickListener { pool.enabled = !pool.enabled; refresh() }
-        view.findViewById<View>(R.id.rowTaskPoolUnique).setOnClickListener {
-            if (!pool.enabled) return@setOnClickListener
-            pool.uniqueOnly = !pool.uniqueOnly
-            refresh()
-        }
-        view.findViewById<View>(R.id.rowTaskPoolImportFile).setOnClickListener {
-            // Exports from D1 are .sql or .json, but file managers label them text/plain or octet-stream: ask for anything.
-            importTasksLauncher.launch(arrayOf("*/*"))
-        }
-        view.findViewById<View>(R.id.rowTaskPoolPullD1).setOnClickListener { showD1Dialog() }
-        view.findViewById<View>(R.id.rowTaskPoolClear).setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.settings_task_pool_clear_title)
-                .setMessage(R.string.settings_task_pool_clear_message)
-                .setNegativeButton(R.string.action_cancel, null)
-                .setPositiveButton(R.string.action_confirm) { _, _ ->
-                    pool.clear()
-                    refresh()
-                    Toast.makeText(requireContext(), R.string.settings_task_pool_cleared, Toast.LENGTH_SHORT).show()
-                }
-                .show()
-        }
-    }
-
-    private var taskPoolRefresh: (() -> Unit)? = null
-
-    /** Credentials for Cloudflare's D1 API, kept encrypted next to the provider keys. */
-    private fun showD1Dialog() {
-        val ctx = requireContext()
-        val pad = (20 * resources.displayMetrics.density).toInt()
-        fun field(hintRes: Int, secret: String, password: Boolean) = EditText(ctx).apply {
-            setHint(hintRes)
-            setText(apiKeyStore.getSecret(secret).orEmpty())
-            isSingleLine = true
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or
-                if (password) android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD else android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-        }
-        val account = field(R.string.settings_task_pool_d1_account, SECRET_D1_ACCOUNT, false)
-        val database = field(R.string.settings_task_pool_d1_database, SECRET_D1_DATABASE, false)
-        val token = field(R.string.settings_task_pool_d1_token, SECRET_D1_TOKEN, true)
-        val form = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad / 2, pad, 0)
-            addView(account); addView(database); addView(token)
-        }
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.settings_task_pool_d1_title)
-            .setMessage(R.string.settings_task_pool_d1_message)
-            .setView(form)
-            .setNegativeButton(R.string.action_cancel, null)
-            .setPositiveButton(R.string.settings_task_pool_d1_download) { _, _ ->
-                val a = account.text.toString().trim()
-                val d = database.text.toString().trim()
-                val t = token.text.toString().trim()
-                if (a.isEmpty() || d.isEmpty() || t.isEmpty()) {
-                    Toast.makeText(ctx, R.string.settings_task_pool_d1_missing, Toast.LENGTH_SHORT).show()
-                    return@setPositiveButton
-                }
-                apiKeyStore.setSecret(SECRET_D1_ACCOUNT, a)
-                apiKeyStore.setSecret(SECRET_D1_DATABASE, d)
-                apiKeyStore.setSecret(SECRET_D1_TOKEN, t)
-                runTaskImport { progress -> TaskPoolImporter.pullFromD1(TaskPool.get(ctx), a, d, t, progress) }
-            }
-            .show()
-    }
-
-    /** Runs an import with a small progress dialog and reports the outcome. */
-    private fun runTaskImport(work: suspend (onProgress: (Int) -> Unit) -> TaskPoolImporter.Result) {
-        val ctx = requireContext()
-        val message = TextView(ctx).apply {
-            text = getString(R.string.settings_task_pool_importing, 0)
-            setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
-            val pad = (24 * resources.displayMetrics.density).toInt()
-            setPadding(pad, pad / 2, pad, 0)
-        }
-        val dialog = MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.settings_task_pool_import_title)
-            .setView(message)
-            .setCancelable(false)
-            .create()
-        dialog.show()
-        viewLifecycleOwner.lifecycleScope.launch {
-            val outcome = runCatching { work { count -> message.post { message.text = getString(R.string.settings_task_pool_importing, count) } } }
-            dialog.dismiss()
-            if (view == null) return@launch
-            taskPoolRefresh?.invoke()
-            val text = outcome.fold(
-                onSuccess = { getString(R.string.settings_task_pool_import_done_format, it.imported, it.skipped) },
-                onFailure = { getString(R.string.settings_task_pool_import_failed_format, it.message ?: it.javaClass.simpleName) }
-            )
-            MaterialAlertDialogBuilder(ctx).setMessage(text).setPositiveButton(R.string.action_done, null).show()
-        }
     }
 
     // ---- SonicTTS model ---------------------------------------------------
@@ -622,9 +502,6 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             "elevenlabs" to "https://elevenlabs.io/app/settings/api-keys"
         )
         private val MODEL_ID = Regex("^[\\w.\\-:/]{1,100}$")
-        const val SECRET_D1_ACCOUNT = "d1_account"
-        const val SECRET_D1_DATABASE = "d1_database"
-        const val SECRET_D1_TOKEN = "d1_token"
     }
 
     /**
