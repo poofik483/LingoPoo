@@ -45,6 +45,7 @@ import com.lingopoo.app.model.SpeechLanguageDetection
 import com.lingopoo.app.model.TutorPersonality
 import com.lingopoo.app.model.TtsService
 import com.lingopoo.app.ui.common.applySystemBarInsets
+import com.lingopoo.app.ui.common.buildAccentFillBackground
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -1639,7 +1640,7 @@ class CallActivity : AppCompatActivity() {
 
     private fun updateCaptionsVisibility() {
         captionCard.visibility = if (captionsOn) View.VISIBLE else View.GONE
-        btnCaptions.setBackgroundResource(if (captionsOn) R.drawable.bg_circle_soft_active else R.drawable.bg_circle_soft)
+        setCallToggleBackground(btnCaptions, captionsOn)
     }
 
     /**
@@ -1651,7 +1652,7 @@ class CallActivity : AppCompatActivity() {
      */
     private fun setLongAnswerModeActive(active: Boolean) {
         longAnswerModeActive = active
-        btnLongAnswer.setBackgroundResource(if (active) R.drawable.bg_circle_soft_active else R.drawable.bg_circle_soft)
+        setCallToggleBackground(btnLongAnswer, active, R.drawable.ripple_circle)
         btnMonologue.setActive(active)
         if (avatarView.mode == CallAvatarView.Mode.LISTENING) {
             showCallStatus(if (active) R.string.call_status_long_answer else R.string.call_status_your_turn)
@@ -1663,6 +1664,18 @@ class CallActivity : AppCompatActivity() {
         connectingIndicator.visibility = if (connecting) View.VISIBLE else View.GONE
     }
 
+    private fun setCallToggleBackground(
+        view: View,
+        active: Boolean,
+        inactiveBackground: Int = R.drawable.bg_circle_soft
+    ) {
+        view.background = if (active) {
+            buildAccentFillBackground(settingsRepository.accentTheme)
+        } else {
+            ContextCompat.getDrawable(this, inactiveBackground)
+        }
+    }
+
     private fun toggleTranscript() {
         transcriptOn = !transcriptOn
         updateTranscriptVisibility()
@@ -1670,7 +1683,7 @@ class CallActivity : AppCompatActivity() {
 
     private fun updateTranscriptVisibility() {
         translationText.visibility = if (transcriptOn) View.VISIBLE else View.GONE
-        btnTranslate.setBackgroundResource(if (transcriptOn) R.drawable.bg_circle_soft_active else R.drawable.bg_circle_soft)
+        setCallToggleBackground(btnTranslate, transcriptOn)
     }
 
     private fun triggerHapticTick() {

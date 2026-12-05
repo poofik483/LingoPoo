@@ -181,6 +181,8 @@
     <string name="home_call_no_key_message">เพิ่มคีย์ OpenAI, OpenRouter, Groq หรือ Gemini ในตั้งค่าก่อนเริ่มการโทร</string>
     <string name="home_call_provider_no_key_format">คุณปักหมุด %1$s เป็นบริการ AI แต่ยังไม่มีคีย์ — เพิ่มในตั้งค่า หรือเปลี่ยนบริการ AI กลับเป็นอัตโนมัติ</string>
     <string name="home_call_checking_key">กำลังตรวจสอบคีย์ของคุณ…</string>
+    <string name="home_call_connect_title">กำลังเชื่อมต่อกับติวเตอร์…</string>
+    <string name="home_call_connect_trying_format">กำลังลอง %1$s…</string>
     <string name="home_call_key_failed_title">การตรวจสอบคีย์ล้มเหลว</string>
     <string name="home_call_key_failed_message_format">คีย์ %1$s ไม่ผ่านการตรวจสอบ — %2$s</string>
     <string name="home_call_open_settings">เปิดตั้งค่า</string>

@@ -181,6 +181,8 @@
     <string name="home_call_no_key_message">Tambahkan kunci OpenAI, OpenRouter, Groq, atau Gemini di Pengaturan sebelum memulai panggilan.</string>
     <string name="home_call_provider_no_key_format">Anda menyematkan %1$s sebagai layanan AI, tetapi belum ada kuncinya — tambahkan di Pengaturan, atau kembalikan layanan AI ke Otomatis.</string>
     <string name="home_call_checking_key">Memeriksa kunci Anda…</string>
+    <string name="home_call_connect_title">Menghubungkan ke tutor Anda…</string>
+    <string name="home_call_connect_trying_format">Mencoba %1$s…</string>
     <string name="home_call_key_failed_title">Pemeriksaan kunci gagal</string>
     <string name="home_call_key_failed_message_format">Kunci %1$s tidak lolos pemeriksaan — %2$s</string>
     <string name="home_call_open_settings">Buka Pengaturan</string>

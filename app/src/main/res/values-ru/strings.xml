@@ -63,6 +63,8 @@
     <string name="home_call_no_key_message">Добавьте ключ OpenAI, OpenRouter, Groq или Gemini в настройках перед началом звонка.</string>
     <string name="home_call_provider_no_key_format">Вы закрепили %1$s как сервис ИИ, но для него ещё нет ключа — добавьте его в настройках или переключите сервис ИИ обратно на «Автовыбор».</string>
     <string name="home_call_checking_key">Проверяем ваш ключ…</string>
+    <string name="home_call_connect_title">Подключаемся к репетитору…</string>
+    <string name="home_call_connect_trying_format">Пробуем подключиться через %1$s…</string>
     <string name="home_call_key_failed_title">Проверка ключа не пройдена</string>
     <string name="home_call_key_failed_message_format">Ключ %1$s не прошёл проверку — %2$s</string>
     <string name="home_call_open_settings">Открыть настройки</string>

@@ -1,6 +1,7 @@
 package com.lingopoo.app.ui.home
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -38,6 +39,8 @@ import com.lingopoo.app.ui.call.CallActivity
 import com.lingopoo.app.ui.common.applyTopInsetOnly
 import com.lingopoo.app.ui.common.buildOrbBackground
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 
 /**
  * The "Call" tab — the home base of the app, and the place a call is
@@ -64,6 +67,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private lateinit var settingsRepository: SettingsRepository
     private lateinit var apiKeyStore: ApiKeyStore
+    private var connectionCheckJob: Job? = null
     private var selectedScenario: Scenario = Scenario.SMALL_TALK
 
     /** The only providers that can actually run a call's conversation — Fish Audio is TTS-only. */
@@ -729,6 +733,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
      * Gemini — see [resolveAutoProvider]).
      */
     private fun startCallAfterKeyCheck() {
+        if (connectionCheckJob?.isActive == true) return
         val preferred = settingsRepository.preferredChatProvider
         val candidate = preferred ?: resolveAutoProvider()
 
@@ -801,46 +806,73 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             return
         }
 
-        val progress = Toast.makeText(requireContext(), R.string.home_call_checking_key, Toast.LENGTH_SHORT)
-        progress.show()
-        viewLifecycleOwner.lifecycleScope.launch {
-            val keys = apiKeyStore.getAllKeys(candidate)
-            val result = AiHealthChecker.checkAnyKey(candidate, keys, apiKeyStore.getModel(candidate))
-            progress.cancel()
-            if (view == null) return@launch
-            when (result) {
-                is AiHealthChecker.CheckResult.Ok -> launchCall(candidate)
-                is AiHealthChecker.CheckResult.Failed -> {
-                    // A region block isn't a key problem, so saying "your
-                    // key didn't pass its check" here would send the user
-                    // to replace a key that works fine.
-                    val title = if (result.likelyRegionBlock) {
-                        R.string.settings_api_region_block_title
-                    } else {
-                        R.string.home_call_key_failed_title
-                    }
-                    val message = if (result.likelyRegionBlock) {
-                        getString(
-                            R.string.settings_api_region_block_message_format,
-                            getString(candidate.labelRes),
-                            result.reason
-                        )
-                    } else {
-                        getString(
-                            R.string.home_call_key_failed_message_format,
-                            getString(candidate.labelRes),
-                            result.reason
-                        )
-                    }
-                    MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(title)
-                        .setMessage(message)
-                        .setNegativeButton(R.string.action_cancel, null)
-                        .setPositiveButton(R.string.home_call_open_settings) { _, _ ->
-                            (activity as? MainActivity)?.openSettingsTab()
+        val connectContent = layoutInflater.inflate(R.layout.dialog_call_connecting, null)
+        connectContent.findViewById<TextView>(R.id.callConnectStatus).text =
+            getString(R.string.home_call_connect_trying_format, getString(candidate.labelRes))
+        val spinner = connectContent.findViewById<CircularProgressIndicator>(R.id.callConnectSpinner)
+        val accentTheme = settingsRepository.accentTheme
+        val spinnerColors = if (accentTheme.solidOrb) {
+            intArrayOf(ContextCompat.getColor(requireContext(), accentTheme.brightRes))
+        } else {
+            intArrayOf(
+                ContextCompat.getColor(requireContext(), R.color.fill_default_start),
+                ContextCompat.getColor(requireContext(), R.color.fill_default_mid),
+                ContextCompat.getColor(requireContext(), R.color.fill_default_end)
+            )
+        }
+        spinner.setIndicatorColor(*spinnerColors)
+
+        val connectDialog = MaterialAlertDialogBuilder(requireContext())
+            .setView(connectContent)
+            .setNegativeButton(R.string.action_cancel) { _, _ -> connectionCheckJob?.cancel() }
+            .setOnCancelListener { connectionCheckJob?.cancel() }
+            .create()
+        connectDialog.setCanceledOnTouchOutside(false)
+        connectDialog.show()
+
+        connectionCheckJob = viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val keys = apiKeyStore.getAllKeys(candidate)
+                val result = AiHealthChecker.checkAnyKey(candidate, keys, apiKeyStore.getModel(candidate))
+                if (!isActive || view == null) return@launch
+                connectDialog.dismiss()
+                when (result) {
+                    is AiHealthChecker.CheckResult.Ok -> launchCall(candidate)
+                    is AiHealthChecker.CheckResult.Failed -> {
+                        // A region block isn't a key problem, so saying "your
+                        // key didn't pass its check" here would send the user
+                        // to replace a key that works fine.
+                        val title = if (result.likelyRegionBlock) {
+                            R.string.settings_api_region_block_title
+                        } else {
+                            R.string.home_call_key_failed_title
                         }
-                        .show()
+                        val message = if (result.likelyRegionBlock) {
+                            getString(
+                                R.string.settings_api_region_block_message_format,
+                                getString(candidate.labelRes),
+                                result.reason
+                            )
+                        } else {
+                            getString(
+                                R.string.home_call_key_failed_message_format,
+                                getString(candidate.labelRes),
+                                result.reason
+                            )
+                        }
+                        MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(title)
+                            .setMessage(message)
+                            .setNegativeButton(R.string.action_cancel, null)
+                            .setPositiveButton(R.string.home_call_open_settings) { _, _ ->
+                                (activity as? MainActivity)?.openSettingsTab()
+                            }
+                            .show()
+                    }
                 }
+            } finally {
+                connectDialog.dismiss()
+                if (connectionCheckJob?.isActive == false) connectionCheckJob = null
             }
         }
     }

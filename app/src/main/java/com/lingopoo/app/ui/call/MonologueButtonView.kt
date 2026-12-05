@@ -3,13 +3,18 @@ package com.lingopoo.app.ui.call
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.LinearInterpolator
 import androidx.core.graphics.ColorUtils
-import com.lingopoo.app.ui.common.appAccentColor
+import androidx.core.content.ContextCompat
+import com.lingopoo.app.R
+import com.lingopoo.app.data.SettingsRepository
+import com.lingopoo.app.model.AccentTheme
 import kotlin.math.PI
 import kotlin.math.cos
 
@@ -21,7 +26,13 @@ class MonologueButtonView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     private val density = resources.displayMetrics.density
-    private val accent = context.appAccentColor()
+    private val accentTheme = SettingsRepository(context).accentTheme
+    private val accent = ContextCompat.getColor(context, accentTheme.brightRes)
+    private val accentStops = if (accentTheme == AccentTheme.DEFAULT) intArrayOf(
+        ContextCompat.getColor(context, R.color.fill_default_start),
+        ContextCompat.getColor(context, R.color.fill_default_mid),
+        ContextCompat.getColor(context, R.color.fill_default_end)
+    ) else intArrayOf(accent)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
     private var phase = 0f
@@ -63,7 +74,11 @@ class MonologueButtonView @JvmOverloads constructor(
 
         paint.style = Paint.Style.FILL
         paint.color = if (active) accent else 0x0FFFFFFF
+        paint.shader = if (active && accentTheme == AccentTheme.DEFAULT) {
+            LinearGradient(rect.left, rect.top, rect.right, rect.bottom, accentStops, null, Shader.TileMode.CLAMP)
+        } else null
         canvas.drawRoundRect(rect, 18f * density, 18f * density, paint)
+        paint.shader = null
 
         if (active) {
             val pulse = ((1f - cos(phase * 2f * PI).toFloat()) / 2f)
@@ -96,9 +111,9 @@ class MonologueButtonView @JvmOverloads constructor(
                 val cycle = (phase + delays[i]) % 1f
                 0.725f - 0.275f * cos(cycle * 2f * PI).toFloat()
             } else 1f
-            val h = heights[i] * scale * waveScale * density
-            val w = widths[i] * scale * density
-            val x = startX + xs[i] * scale * density
+            val h = heights[i] * scale * waveScale
+            val w = widths[i] * scale
+            val x = startX + xs[i] * scale
             rect.set(x, centerY - h / 2f, x + w, centerY + h / 2f)
             canvas.drawRoundRect(rect, w / 2f, w / 2f, paint)
         }

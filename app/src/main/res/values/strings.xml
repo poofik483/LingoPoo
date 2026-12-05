@@ -65,6 +65,8 @@
     <string name="home_call_no_key_message">Add an OpenAI, OpenRouter, Groq or Gemini key in Settings before starting a call.</string>
     <string name="home_call_provider_no_key_format">You\'ve pinned %1$s as the AI service, but it has no key yet — add one in Settings, or switch the AI service back to Auto.</string>
     <string name="home_call_checking_key">Checking your key…</string>
+    <string name="home_call_connect_title">Connecting to your tutor…</string>
+    <string name="home_call_connect_trying_format">Trying %1$s…</string>
     <string name="home_call_key_failed_title">Key check failed</string>
     <string name="home_call_key_failed_message_format">%1$s key didn\'t pass its check — %2$s</string>
     <string name="home_call_open_settings">Open Settings</string>
