@@ -28,7 +28,10 @@ object TutorVoiceCatalog {
         "5233336f5f44460ea0902b0802375451", "52e1cdfca8cd40edb14226204e82cf66",
         "ce3b16c14af54adebba5ebe50a3d4417", "7a3ace23de0d4255b3d2e2cf3b4c536f"
     )
-    val legacyElevenLabsVoiceIds: Set<String> = setOf("XJVfsOvSwUXluggMM5Jj", "xcVbjGhhLIoKi3va6mAe")
+    val legacyElevenLabsVoiceIds: Set<String> = setOf(
+        "XJVfsOvSwUXluggMM5Jj", "xcVbjGhhLIoKi3va6mAe",
+        "yj30vwTGJxSHezdAGsv9", "pVnrL6sighQX7hVz89cp"
+    )
 
     /** The same for ElevenLabs: voice_ids (not Fish reference ids). */
     val elevenLabsVoices: List<TutorVoice> = listOf(
