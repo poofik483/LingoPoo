@@ -8,8 +8,6 @@ import android.text.InputFilter
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
-import android.view.animation.DecelerateInterpolator
-import android.view.animation.OvershootInterpolator
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -691,43 +689,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val soundButton = view.findViewById<CallSoundButton>(R.id.callSoundButton)
         val callButton = view.findViewById<ImageView>(R.id.callButton)
 
-        // The halo speeding up was the only feedback a press gave — the
-        // orb itself stayed put, so a tap read as "did that register?".
-        // Press it in (scale + dim) for as long as the finger is down.
-        callButton.setOnTouchListener { view, event ->
+        callButton.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     soundButton.setActive(true)
-                    animateCallButtonPress(view, pressed = true)
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     soundButton.setActive(false)
-                    animateCallButtonPress(view, pressed = false)
                 }
             }
             false
         }
 
         callButton.setOnClickListener { startCallAfterKeyCheck() }
-    }
-
-    /**
-     * Press-in / release for the call orb. Down is quick so it lands
-     * under the finger; release is slower with an overshoot so the orb
-     * springs back the way a physical button would.
-     */
-    private fun animateCallButtonPress(view: View, pressed: Boolean) {
-        val scale = if (pressed) CALL_BUTTON_PRESSED_SCALE else 1f
-        view.animate().cancel()
-        view.animate()
-            .scaleX(scale)
-            .scaleY(scale)
-            .alpha(if (pressed) CALL_BUTTON_PRESSED_ALPHA else 1f)
-            .setDuration(if (pressed) 90L else 220L)
-            .setInterpolator(
-                if (pressed) DecelerateInterpolator() else OvershootInterpolator(2.2f)
-            )
-            .start()
     }
 
     /**
@@ -818,7 +792,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         connectContent.findViewById<TextView>(R.id.callConnectStatus).text =
             getString(R.string.home_call_connect_trying_format, getString(candidate.labelRes))
         val connectDialog = MaterialAlertDialogBuilder(requireContext())
-            .setView(connectContent)
+            .setView(connectContent, 0, 0, 0, 0)
             .create()
         connectDialog.setCanceledOnTouchOutside(false)
         connectContent.findViewById<TextView>(R.id.callConnectCancel).setOnClickListener {
@@ -829,9 +803,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         connectDialog.window?.apply {
             setBackgroundDrawableResource(android.R.color.transparent)
             val density = resources.displayMetrics.density
-            val cardWidth = (320 * density).toInt().coerceAtMost(resources.displayMetrics.widthPixels - (32 * density).toInt())
+            val cardWidth = (resources.displayMetrics.widthPixels - (48 * density).toInt())
+                .coerceAtMost((400 * density).toInt())
             setLayout(cardWidth, WindowManager.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
+            decorView.setBackgroundResource(android.R.color.transparent)
             addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             setDimAmount(0.5f)
         }
@@ -956,8 +932,5 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         /** How much of a custom persona the row shows before eliding it. */
         const val PERSONALITY_PREVIEW_CHARS = 22
 
-        /** Deep enough to feel like a press, shallow enough not to wobble the halo it sits in. */
-        const val CALL_BUTTON_PRESSED_SCALE = 0.92f
-        const val CALL_BUTTON_PRESSED_ALPHA = 0.85f
     }
 }

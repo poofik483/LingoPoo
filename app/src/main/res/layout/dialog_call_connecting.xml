@@ -5,23 +5,25 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:orientation="vertical"
+    android:clipToOutline="true"
     android:background="@drawable/bg_call_connect_card"
-    android:paddingStart="22dp"
-    android:paddingTop="26dp"
-    android:paddingEnd="22dp"
-    android:paddingBottom="18dp">
+    android:paddingStart="28dp"
+    android:paddingTop="30dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="26dp">
 
-    <View
+    <ProgressBar
         android:id="@+id/callConnectSpinner"
         android:layout_width="34dp"
         android:layout_height="34dp"
-        android:background="@drawable/bg_connect_spinner" />
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/bg_connect_spinner" />
 
     <TextView
         android:id="@+id/callConnectTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="18dp"
         android:gravity="center"
         android:text="@string/home_call_connect_title"
         android:textColor="@color/text_primary"
@@ -32,7 +34,7 @@
         android:id="@+id/callConnectStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
+        android:layout_marginTop="6dp"
         android:gravity="center"
         android:textColor="@color/text_secondary"
         android:textSize="14sp"
@@ -42,7 +44,7 @@
         android:id="@+id/callConnectCancel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/bg_connect_cancel"
         android:clickable="true"
         android:focusable="true"

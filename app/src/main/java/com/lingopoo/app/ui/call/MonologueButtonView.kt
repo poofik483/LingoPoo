@@ -90,6 +90,20 @@ class MonologueButtonView @JvmOverloads constructor(
         val top = (height - size) / 2f
         rect.set(left, top, left + size, top + size)
 
+        // Match the web control's box-shadow pulse: a soft rounded fill
+        // behind the button grows from 3dp to 7dp and fades from 30% to
+        // 12%. Keep it behind the button so it never tints the face or bars.
+        if (active) {
+            val pulse = ((1f - cos(glowPhase * 2f * PI).toFloat()) / 2f)
+            val outset = (3f + pulse * 4f) * density
+            val alpha = (77f - pulse * 46f).toInt().coerceIn(0, 255)
+            val glowRect = RectF(rect).apply { inset(-outset, -outset) }
+            paint.style = Paint.Style.FILL
+            paint.shader = null
+            paint.color = ColorUtils.setAlphaComponent(accent, alpha)
+            canvas.drawRoundRect(glowRect, 18f * density + outset, 18f * density + outset, paint)
+        }
+
         paint.style = Paint.Style.FILL
         paint.color = if (active) accent else 0x0FFFFFFF
         paint.shader = if (active && accentTheme == AccentTheme.DEFAULT) {
@@ -98,16 +112,7 @@ class MonologueButtonView @JvmOverloads constructor(
         canvas.drawRoundRect(rect, 18f * density, 18f * density, paint)
         paint.shader = null
 
-        if (active) {
-            val pulse = ((1f - cos(glowPhase * 2f * PI).toFloat()) / 2f)
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 1.5f * density
-            paint.color = ColorUtils.setAlphaComponent(accent, (82f - pulse * 52f).toInt())
-            val outset = (3f + pulse * 4f) * density
-            rect.inset(-outset, -outset)
-            canvas.drawRoundRect(rect, 18f * density + outset, 18f * density + outset, paint)
-            rect.inset(outset, outset)
-        } else {
+        if (!active) {
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 1.5f * density
             paint.color = 0x4DFFFFFF

@@ -249,7 +249,6 @@
             android:clickable="true"
             android:contentDescription="@string/call_long_answer_content_description"
             android:focusable="true"
-            android:foreground="@drawable/ripple_monologue"
             android:stateListAnimator="@null" />
 
         <ImageView
