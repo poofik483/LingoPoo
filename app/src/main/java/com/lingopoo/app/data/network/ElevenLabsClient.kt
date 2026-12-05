@@ -28,8 +28,8 @@ object ElevenLabsClient {
     }
 
     sealed class PreviewResult {
-        data class Ok(val file: File) : PreviewResult()
-        data class Failed(val reason: String) : PreviewResult()
+        data class Ok(val file: File? = null, val url: String? = null) : PreviewResult()
+        data class Failed(val reason: String, val status: Int? = null) : PreviewResult()
     }
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
@@ -104,83 +104,44 @@ object ElevenLabsClient {
         SynthesisResult.Failed(e.message ?: "Unexpected error")
     }
 
-    /**
-     * The voice's preview sample. No key and no credits: a voice from the public Voice Library publishes its sample, and that is
-     * all a preview plays. Only a voice that is not in the library (one of the account's own) needs a key, and then the sample
-     * comes from the account's voice, or — as a last resort — a few characters of [sampleText] synthesized.
-     */
+    /** Mirrors LinguaCall's sampleOnce: fetch the key-authorized voice record, stream its preview URL, then synthesize a short sample. */
     suspend fun fetchVoiceSample(context: Context, keys: List<String>, voiceId: String, sampleText: String): PreviewResult =
         withContext(Dispatchers.IO) {
             val usable = keys.filter { it.isNotBlank() }
-            val record = fetchVoiceRecord(voiceId, usable.firstOrNull())
-            record.previewUrl?.let { url ->
-                when (val downloaded = downloadSample(context, url)) {
-                    is PreviewResult.Ok -> return@withContext downloaded
-                    is PreviewResult.Failed -> if (usable.isEmpty()) return@withContext downloaded
-                }
-            }
-
-            // Some voices expose sample IDs in the voice record without a usable preview_url.
-            // The sample audio endpoint is the canonical alternative and accepts an optional key.
-            for (sampleId in record.sampleIds) {
-                val result = downloadSample(context, sampleAudioUrl(voiceId, sampleId), usable.firstOrNull())
-                if (result is PreviewResult.Ok) return@withContext result
-            }
-
-            if (usable.isEmpty()) return@withContext PreviewResult.Failed(
-                record.error ?: "ElevenLabs returned no playable preview for this voice"
+            if (usable.isEmpty()) return@withContext PreviewResult.Failed("No ElevenLabs key configured in Settings")
+            KeyRotation.withKeyRotation(
+                usable,
+                failureOf = { result: PreviewResult -> (result as? PreviewResult.Failed)?.let { it.status to it.reason } },
+                noKey = { PreviewResult.Failed("No ElevenLabs key configured in Settings") },
+                attempt = { key -> sampleOnce(context, key, voiceId, sampleText) }
             )
-
-            when (val spoken = synthesizeSpeech(context, usable, voiceId, sampleText, "voice_preview_eleven.mp3")) {
-                is SynthesisResult.Ok -> PreviewResult.Ok(spoken.file)
-                is SynthesisResult.Failed -> PreviewResult.Failed(spoken.reason)
-            }
         }
 
-    private data class VoiceRecord(val previewUrl: String?, val sampleIds: List<String>, val error: String?)
-
-    private fun fetchVoiceRecord(voiceId: String, key: String?): VoiceRecord = try {
-        val builder = Request.Builder().url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}").get()
-        if (!key.isNullOrBlank()) builder.addHeader("xi-api-key", key)
-        NetworkClients.resilient.newCall(builder.build()).execute().use { response ->
+    private suspend fun sampleOnce(context: Context, key: String, voiceId: String, sampleText: String): PreviewResult = try {
+        val request = Request.Builder()
+            .url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}")
+            .addHeader("xi-api-key", key)
+            .get()
+            .build()
+        NetworkClients.resilient.newCall(request).execute().use { response ->
             val body = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
                 val detail = ProviderErrorParser.extractMessage(body)
-                VoiceRecord(null, emptyList(), if (detail != null) "ElevenLabs HTTP ${response.code}: $detail" else "ElevenLabs HTTP ${response.code}")
-            } else {
-                val json = JSONObject(body)
-                val ids = buildList {
-                    val samples = json.optJSONArray("samples")
-                    if (samples != null) for (i in 0 until samples.length()) {
-                        val sampleId = samples.optJSONObject(i)?.optString("sample_id").orEmpty()
-                        if (sampleId.isNotBlank()) add(sampleId)
-                    }
-                }
-                VoiceRecord(json.optString("preview_url").takeIf { it.isNotBlank() }, ids, null)
+                val reason = if (detail != null) "ElevenLabs HTTP ${response.code}: $detail" else "ElevenLabs HTTP ${response.code}"
+                if (KeyRotation.isKeyFailure(response.code, reason)) return@use PreviewResult.Failed(reason, response.code)
+                return@use synthesizePreview(context, listOf(key), voiceId, sampleText)
             }
+            val url = JSONObject(body).optString("preview_url").takeIf { it.isNotBlank() }
+            if (url != null) PreviewResult.Ok(url = url)
+            else synthesizePreview(context, listOf(key), voiceId, sampleText)
         }
     } catch (e: Exception) {
-        VoiceRecord(null, emptyList(), "ElevenLabs voice lookup failed: ${e.message ?: "Network error"}")
+        PreviewResult.Failed("ElevenLabs voice lookup failed: ${e.message ?: "Network error"}")
     }
 
-    private fun sampleAudioUrl(voiceId: String, sampleId: String) =
-        "https://api.elevenlabs.io/v1/voices/${enc(voiceId)}/samples/${enc(sampleId)}/audio"
-
-    private fun downloadSample(context: Context, url: String, key: String? = null): PreviewResult = try {
-        val builder = Request.Builder().url(url).get()
-        if (!key.isNullOrBlank()) builder.addHeader("xi-api-key", key)
-        NetworkClients.resilient.newCall(builder.build()).execute().use { response ->
-            val body = response.body
-            if (!response.isSuccessful || body == null) {
-                val detail = ProviderErrorParser.extractMessage(body?.string().orEmpty())
-                PreviewResult.Failed(if (detail != null) "ElevenLabs HTTP ${response.code}: $detail" else "ElevenLabs HTTP ${response.code} downloading the sample clip")
-            } else {
-                val outFile = File(context.cacheDir, "voice_preview_eleven.mp3")
-                body.byteStream().use { input -> outFile.outputStream().use { output -> input.copyTo(output) } }
-                if (outFile.length() == 0L) PreviewResult.Failed("Empty audio response") else PreviewResult.Ok(outFile)
-            }
+    private suspend fun synthesizePreview(context: Context, keys: List<String>, voiceId: String, sampleText: String): PreviewResult =
+        when (val spoken = synthesizeSpeech(context, keys, voiceId, sampleText, "voice_preview_eleven.mp3")) {
+            is SynthesisResult.Ok -> PreviewResult.Ok(file = spoken.file)
+            is SynthesisResult.Failed -> PreviewResult.Failed(spoken.reason, spoken.status)
         }
-    } catch (e: Exception) {
-        PreviewResult.Failed("ElevenLabs sample download failed: ${e.message ?: "Network error"}")
-    }
 }

@@ -564,7 +564,13 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 when (val result = com.lingopoo.app.data.network.ElevenLabsClient.fetchVoiceSample(
                     requireContext(), apiKeyStore.getAllKeys(ApiProvider.ELEVENLABS), voice.id, sampleLine
                 )) {
-                    is com.lingopoo.app.data.network.ElevenLabsClient.PreviewResult.Ok -> playPreviewFile(result.file, voice.id)
+                    is com.lingopoo.app.data.network.ElevenLabsClient.PreviewResult.Ok -> {
+                        when {
+                            result.url != null -> playPreviewUrl(result.url, voice.id)
+                            result.file != null -> playPreviewFile(result.file, voice.id)
+                            else -> Toast.makeText(requireContext(), "ElevenLabs returned no playable preview", Toast.LENGTH_LONG).show()
+                        }
+                    }
                     is com.lingopoo.app.data.network.ElevenLabsClient.PreviewResult.Failed -> if (view != null) {
                         Toast.makeText(requireContext(), getString(R.string.settings_voice_preview_failed_format, result.reason), Toast.LENGTH_LONG).show()
                     }
@@ -604,11 +610,19 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
      * [VoiceOptionAdapter].
      */
     private fun playPreviewFile(file: java.io.File, voiceId: String) {
+        playPreviewSource(file.absolutePath, voiceId)
+    }
+
+    private fun playPreviewUrl(url: String, voiceId: String) {
+        playPreviewSource(url, voiceId)
+    }
+
+    private fun playPreviewSource(source: String, voiceId: String) {
         previewPlayer?.release()
         previewingVoiceId = voiceId
         voicePreviewAdapter?.setPlaying(voiceId)
         previewPlayer = MediaPlayer().apply {
-            setDataSource(file.absolutePath)
+            setDataSource(source)
             setOnPreparedListener {
                 try {
                     it.start()

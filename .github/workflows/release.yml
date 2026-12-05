@@ -33,15 +33,22 @@ jobs:
             abi=${filename#app-}
             abi=${abi%-debug}
             if [ "$abi" = "$filename" ]; then continue; fi
-          cp "$apk" "LingoPoo-0.1.1-${abi}.apk"
+            cp "$apk" "LingoPoo-0.1.0-${abi}.apk"
           done
-          ls -lh LingoPoo-0.1.1-*.apk
-      - name: Publish release
+          ls -lh LingoPoo-0.1.0-*.apk
+      - name: Update the single 0.1.0 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.1 \
-            LingoPoo-0.1.1-*.apk \
-            --title 'LingoPoo 0.1.1' \
-            --notes 'Choose the APK matching your device architecture (most current Android phones use arm64-v8a). Android 8.0+ (API 26). APKs are signed with the standard Android debug key, so they cannot update a build signed with a different key. Lint was skipped because the source has existing missing default-locale string entries.' \
-            --target "$GITHUB_SHA"
+          git tag -f v0.1.0 "$GITHUB_SHA"
+          git push --force origin refs/tags/v0.1.0
+          gh release upload v0.1.0 LingoPoo-0.1.0-*.apk --clobber
+          gh release edit v0.1.0 \
+            --title 'LingoPoo 0.1.0' \
+            --notes 'Choose the APK matching your device architecture (most current Android phones use arm64-v8a). Android 8.0+ (API 26). APKs are signed with the standard Android debug key, so they cannot update a build signed with a different key.' \
+            --latest
+          for tag in v0.1.1 v0.1.0-debug v0.1.0-debug-fixes; do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release delete "$tag" --cleanup-tag --yes
+            fi
+          done
