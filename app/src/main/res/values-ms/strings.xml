@@ -85,6 +85,7 @@
     <string name="settings_section_voice">Suara &amp; panggilan</string>
     <string name="settings_tutor_voice">Fish Audio voice</string>
     <string name="settings_elevenlabs_voice">Suara ElevenLabs</string>
+    <string name="settings_elevenlabs_voice_preview_hint">Simpan kunci API ElevenLabs dalam Tetapan dahulu. Ketik main untuk menjana dan mendengar pratonton ringkas.</string>
     <string name="settings_elevenlabs_voice_add_message">Tampal ID suara daripada elevenlabs.io (Voices → pilih suara → copy ID) dan beri nama. Selepas itu gunakan butang main untuk memastikan suara berfungsi.</string>
     <string name="settings_sonic_tts_voice">Suara SonicTTS</string>
     <string name="settings_sonic_tts_voice_default">Lalai enjin</string>

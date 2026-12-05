@@ -365,7 +365,7 @@
     <string name="settings_elevenlabs_voice">ElevenLabs voice</string>
     <string name="settings_elevenlabs_voice_add_message">Paste a voice\'s voice_id from elevenlabs.io (Voices → the voice → ID) and give it a name. Use the play button afterwards to check it works.</string>
     <string name="settings_elevenlabs_voice_add_id_hint">Voice ID</string>
-    <string name="settings_elevenlabs_voice_preview_hint">Tap play to preview a voice. Voices from the public Voice Library play without a key.</string>
+    <string name="settings_elevenlabs_voice_preview_hint">Save an ElevenLabs API key in Settings first. Tap play to generate and hear a short preview.</string>
     <string name="settings_sonic_tts_voice">SonicTTS voice</string>
     <string name="settings_sonic_tts_voice_default">Engine default</string>
     <string name="settings_sonic_tts_voice_unavailable">Download the SonicTTS model in Settings first, then return here to choose a voice.</string>

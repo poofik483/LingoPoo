@@ -85,6 +85,7 @@
     <string name="settings_section_voice">เสียงและการโทร</string>
     <string name="settings_tutor_voice">Fish Audio voice</string>
     <string name="settings_elevenlabs_voice">เสียง ElevenLabs</string>
+    <string name="settings_elevenlabs_voice_preview_hint">บันทึก API key ของ ElevenLabs ในการตั้งค่าก่อน จากนั้นแตะเล่นเพื่อสร้างและฟังเสียงตัวอย่างสั้น ๆ</string>
     <string name="settings_elevenlabs_voice_add_message">วาง ID ของเสียงจาก elevenlabs.io (Voices → เลือกเสียง → copy ID) แล้วตั้งชื่อ จากนั้นใช้ปุ่มเล่นเพื่อตรวจสอบว่าใช้งานได้</string>
     <string name="settings_sonic_tts_voice">เสียง SonicTTS</string>
     <string name="settings_sonic_tts_voice_default">ค่าเริ่มต้นของเอนจิน</string>

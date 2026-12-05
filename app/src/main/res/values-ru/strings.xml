@@ -359,7 +359,7 @@
     <string name="settings_elevenlabs_voice">Голос ElevenLabs</string>
     <string name="settings_elevenlabs_voice_add_message">Вставь voice_id голоса с elevenlabs.io (Voices → голос → ID) и дай ему название. Потом нажми play, чтобы проверить.</string>
     <string name="settings_elevenlabs_voice_add_id_hint">Voice ID</string>
-    <string name="settings_elevenlabs_voice_preview_hint">Нажмите на плей, чтобы прослушать голос. Голоса из публичной библиотеки играют без ключа.</string>
+    <string name="settings_elevenlabs_voice_preview_hint">Сначала сохраните API-ключ ElevenLabs в Настройках. Затем нажмите «Воспроизвести», чтобы создать и прослушать короткий пример.</string>
     <string name="settings_voice_preview_hint">Нажмите на плей, чтобы прослушать голос.</string>
     <string name="settings_voice_preview_playing">Воспроизведение…</string>
     <string name="settings_voice_preview_failed_format">Не удалось прослушать: %1$s</string>
