@@ -324,11 +324,6 @@ class AvatarActivity : AppCompatActivity() {
                 refreshSlotHighlights(slot)
                 editor.refresh()
             }
-            override fun onImported() {
-                AvatarSlot.values().forEach { rebuildCustomList(it) }
-                persistAvatar()
-                editor.refresh()
-            }
             override fun onAvatarChanged() = persistAvatar()
         })
 

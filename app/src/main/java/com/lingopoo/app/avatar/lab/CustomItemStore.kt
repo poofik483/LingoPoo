@@ -10,9 +10,6 @@ import com.lingopoo.app.avatar.model.AvatarSlot
  * Custom items made in the lab's editor (kept in SharedPreferences) plus the built-in presets bundled in
  * `assets/avatar_presets.json`.
  *
- * "Adding to the base": export your items as JSON in the editor and paste them into
- * `app/src/main/assets/avatar_presets.json` — after a rebuild they ship with the app as ready-made
- * variants for everyone (they can't be deleted in the app, only copied and changed).
  */
 class CustomItemStore(private val context: Context) {
 
@@ -64,15 +61,6 @@ class CustomItemStore(private val context: Context) {
         items = items.filterNot { it.id == id }
         persist()
     }
-
-    /** Adds every item from [json]; returns how many were added. Throws [IllegalArgumentException] on broken JSON. */
-    fun importJson(json: String): Int {
-        val incoming = AvatarCustomJson.read(json).filter { valid(it) }
-        incoming.forEach { add(it) }
-        return incoming.size
-    }
-
-    fun exportJson(): String = AvatarCustomJson.write(items)
 
     private fun persist() {
         prefs.edit().putString(KEY, AvatarCustomJson.write(items)).apply()

@@ -31,6 +31,7 @@ import com.lingopoo.app.ui.exam.ExamResultsActivity
 import com.lingopoo.app.ui.exam.FinalExamActivity
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -586,6 +587,14 @@ class PracticeFragment : Fragment(R.layout.fragment_practice) {
                             Toast.LENGTH_LONG
                         ).show()
                     }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                android.util.Log.e("PracticeFragment", "Could not generate practice exercises", error)
+                context?.let { context ->
+                    Toast.makeText(context, getString(R.string.practice_personalized_generate_failed_format,
+                        error.localizedMessage ?: error.javaClass.simpleName), Toast.LENGTH_LONG).show()
                 }
             } finally {
                 settingsRepository.isGeneratingExercises = false

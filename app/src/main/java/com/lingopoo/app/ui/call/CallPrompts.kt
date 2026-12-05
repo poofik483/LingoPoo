@@ -52,7 +52,8 @@ data class CallTurnFlags(
     val offTargetLanguageThisTurn: Boolean = false,
     val offerCueCardThisTurn: Boolean = false,
     val followUpCueCardThisTurn: Boolean = false,
-    val part3ThisTurn: Boolean = false
+    val part3ThisTurn: Boolean = false,
+    val formalExam: Boolean = false
 )
 
 /**
@@ -209,7 +210,7 @@ CRITICAL — this is an assessment interview, not a lesson. During this call you
 - reveal, hint at, or guess their level or how they're performing at any point — that judgement happens after the call, never during it.
 Just be a warm, encouraging interviewer: ask, listen, follow up naturally, move on.
 
-AUTOMATIC-END FLOOR — this is a three-phase timed assessment. Do NOT output $END_OF_CONVERSATION_MARKER before ALL of these are complete: at least ${plan.minUserTurns} substantive student turns, ${minutesNote}the Phase 2 long-turn task AND its follow-up, and all ${plan.part3Turns} required Phase 3 discussion turns. In the Final Exam this prevents a two-minute conversation with only a few short questions. The app also enforces the same phase-completion gate if you try to end early.
+${if (flags.formalExam) """AUTOMATIC-END FLOOR — this is a three-phase timed assessment. Do NOT output $END_OF_CONVERSATION_MARKER before ALL of these are complete: at least ${plan.minUserTurns} substantive student turns, ${minutesNote}the Phase 2 long-turn task AND its follow-up, and all ${plan.part3Turns} required Phase 3 discussion turns. In the Final Exam this prevents a two-minute conversation with only a few short questions. The app also enforces the same phase-completion gate if you try to end early.""" else "PLACEMENT INTERVIEW — aim to cover all three phases. Once you have enough evidence or the learner asks to stop, close the interview in the same reply and include $END_OF_CONVERSATION_MARKER."}
 
 Concluding the interview — normally you decide when, not the student, and only at a genuine, natural stopping point. The one exception: if the student clearly asks, states, or otherwise makes plain — in ANY language, not only $targetName — that they want to stop/finish/end now (e.g. "let's stop here", "I want to finish", "можем закончить", "that's enough for today"), that request comes FIRST and overrides everything below: respect it right away. Acknowledge it warmly and conclude within this reply or the very next one — do NOT mechanically keep asking questions just because a turn count or topic quota hasn't been reached, and do NOT explain that you have to follow your instructions instead of honoring what they actually asked for. If, and only if, you genuinely have too little evidence yet for any fair assessment at all, you may briefly explain that you need just one more short question and ask it — never two or more, and never framed as a requirement rather than a brief, honest ask.
 - Never stop abruptly mid-thought or right after a single short answer — a real conclusion only comes after a natural pause in the conversation, never cutting the student off or ending on a whim.

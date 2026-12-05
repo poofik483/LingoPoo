@@ -1,11 +1,8 @@
 package com.lingopoo.app.avatar.lab
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
@@ -30,7 +27,7 @@ import kotlin.math.roundToInt
  * The lab's item editor: pick a slot, then change what's worn there — the colors of each of its zones (fabric,
  * print, frame, glow…) and its parts ("layers"); effects can also be resized and moved. Changes
  * show on the avatar immediately; "Save as own" keeps the result as a custom item that appears in that
- * slot's list. Export/Import move items as JSON (see [CustomItemStore] for adding them to the app's base).
+ * slot's list.
  */
 class ItemEditorPanel(
     private val context: Context,
@@ -48,7 +45,6 @@ class ItemEditorPanel(
         /** The worn custom item was deleted (the base item stays on with its current style). */
         fun onCustomDeleted(slot: AvatarSlot)
         /** Items were imported: rebuild every list. */
-        fun onImported()
         /** Called for immediate style changes, so the call uses the same avatar even before saving a custom item. */
         fun onAvatarChanged()
     }
@@ -106,7 +102,6 @@ class ItemEditorPanel(
             body.addView(text("Nothing is worn in this slot. Choose an item above and it will appear here.", 13f, R.color.text_secondary).apply {
                 setPadding(0, dp(14), 0, dp(4))
             })
-            addTransferButtons()
             return
         }
         val style = avatar.styleOf(slot)
@@ -202,10 +197,6 @@ class ItemEditorPanel(
                 "Delete" to { confirmDelete(custom) }
             )
         }
-        addTransferButtons()
-        body.addView(text("To add your own variants to the app defaults, tap “Export” and paste the JSON into app/src/main/assets/avatar_presets.json. After rebuilding, they will appear as presets for everyone.", 11f, R.color.text_hint).apply {
-            setPadding(0, dp(10), 0, 0)
-        })
     }
 
     private fun apply(style: AvatarItemStyle) {
@@ -217,13 +208,6 @@ class ItemEditorPanel(
         val item = store.add(AvatarCustomItem(AvatarCustomJson.newId(), name, slot, base, avatar.styleOf(slot)))
         toast("“${item.name}” added to “${slot.label}”")
         host.onCustomSaved(item)
-    }
-
-    private fun addTransferButtons() {
-        buttonRow(
-            "Export" to { showExport() },
-            "Import" to { showImport() }
-        )
     }
 
     // ---------------------------------------------------------------- dialogs
@@ -260,68 +244,6 @@ class ItemEditorPanel(
             }
             .setNegativeButton("Cancel", null)
             .show()
-    }
-
-    private fun showExport() {
-        val json = store.exportJson()
-        if (store.items.isEmpty()) {
-            toast("No custom items yet — save at least one first")
-            return
-        }
-        val field = EditText(context).apply {
-            setText(json)
-            typeface = Typeface.MONOSPACE
-            textSize = 11f
-            setTextIsSelectable(true)
-            minLines = 6
-            maxLines = 14
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-        }
-        AlertDialog.Builder(context)
-            .setTitle("Export (${store.items.size})")
-            .setMessage("JSON for all custom items. You can import it on another device or paste it into assets/avatar_presets.json.")
-            .setView(wrap(field))
-            .setPositiveButton("Copy") { _, _ ->
-                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("avatar items", json))
-                toast("Copied")
-            }
-            .setNegativeButton("Close", null)
-            .show()
-    }
-
-    private fun showImport() {
-        val field = EditText(context).apply {
-            hint = "Paste JSON"
-            typeface = Typeface.MONOSPACE
-            textSize = 11f
-            minLines = 6
-            maxLines = 14
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-        }
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()
-        if (clip != null && clip.trimStart().let { it.startsWith("{") || it.startsWith("[") }) field.setText(clip)
-        AlertDialog.Builder(context)
-            .setTitle("Import")
-            .setView(wrap(field))
-            .setPositiveButton("Add") { _, _ ->
-                try {
-                    val count = store.importJson(field.text.toString())
-                    toast(if (count == 0) "No matching items found" else "Added: $count")
-                    if (count > 0) host.onImported()
-                } catch (e: IllegalArgumentException) {
-                    toast("Could not read JSON: ${e.message}")
-                }
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
-    private fun wrap(view: View) = LinearLayout(context).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(20), dp(8), dp(20), 0)
-        addView(view, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
     private fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()

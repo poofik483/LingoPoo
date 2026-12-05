@@ -676,11 +676,8 @@ class CallActivity : AppCompatActivity() {
                     // The model may think it has enough evidence, but the app owns
                     // the minimum duration/turn floor. This prevents a Final Exam
                     // Speaking paper from ending after a handful of short questions.
-                    val endMarkerAllowed = rawEndMarkerFound &&
-                        userTurnCount >= speakingLimits.minUserTurns &&
-                        elapsedSeconds >= speakingLimits.minDurationSeconds &&
-                        cueCardStage == CueCardStage.FOLLOWED_UP &&
-                        (userTurnCount - speakingLimits.part3StartTurn + 1) >= speakingLimits.part3Turns
+                    val endMarkerAllowed = rawEndMarkerFound && isAssessmentCall &&
+                        if (examMode) minimumEvidenceReady else userTurnCount > 0
                     if (rawEndMarkerFound && !endMarkerAllowed) {
                         Log.d(TAG, "[Call] END OF CONVERSATION ignored — speaking minimum not reached")
                     } else if (rawEndMarkerFound) {
@@ -847,7 +844,7 @@ class CallActivity : AppCompatActivity() {
      * turn, the cue card, the redirect back to the target language, the discussion phase).
      */
     private fun buildSystemPrompt(flags: CallTurnFlags): String =
-        CallPrompts.buildSystemPrompt(promptContext(), isAssessmentCall, flags)
+        CallPrompts.buildSystemPrompt(promptContext(), isAssessmentCall, flags.copy(formalExam = examMode))
 
     /** The prompt context, built fresh each turn from the current settings. */
     private fun promptContext(): CallPromptContext = CallPromptContext(
