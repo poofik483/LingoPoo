@@ -1,0 +1,116 @@
+package com.lingopoo.app.ui.call
+
+import android.animation.ValueAnimator
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.View
+import android.view.animation.LinearInterpolator
+import androidx.core.graphics.ColorUtils
+import com.lingopoo.app.ui.common.appAccentColor
+import kotlin.math.PI
+import kotlin.math.cos
+
+/** The long-answer control, matching the web call's rounded square and animated five-bar wave. */
+class MonologueButtonView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
+
+    private val density = resources.displayMetrics.density
+    private val accent = context.appAccentColor()
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val rect = RectF()
+    private var phase = 0f
+    private var active = false
+
+    private val animator = ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = 900L
+        repeatCount = ValueAnimator.INFINITE
+        interpolator = LinearInterpolator()
+        addUpdateListener {
+            phase = it.animatedValue as Float
+            invalidate()
+        }
+    }
+
+    init {
+        isClickable = true
+        isFocusable = true
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+    }
+
+    fun setActive(value: Boolean) {
+        if (active == value) return
+        active = value
+        isSelected = value
+        if (value) animator.start() else {
+            animator.cancel()
+            phase = 0f
+        }
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val size = 48f * density
+        val left = (width - size) / 2f
+        val top = (height - size) / 2f
+        rect.set(left, top, left + size, top + size)
+
+        paint.style = Paint.Style.FILL
+        paint.color = if (active) accent else 0x0FFFFFFF
+        canvas.drawRoundRect(rect, 18f * density, 18f * density, paint)
+
+        if (active) {
+            val pulse = ((1f - cos(phase * 2f * PI).toFloat()) / 2f)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = (2f + pulse * 3f) * density
+            paint.color = ColorUtils.setAlphaComponent(accent, (38f - pulse * 23f).toInt())
+            val inset = paint.strokeWidth / 2f + 1f * density
+            rect.inset(-inset, -inset)
+            canvas.drawRoundRect(rect, 20f * density, 20f * density, paint)
+            rect.inset(inset, inset)
+        } else {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.5f * density
+            paint.color = 0x4DFFFFFF
+            canvas.drawRoundRect(rect, 18f * density, 18f * density, paint)
+        }
+
+        // Match the web SVG's 24×24 viewBox and 22dp content box exactly.
+        val scale = 22f * density / 24f
+        val startX = (width - 22f * density) / 2f
+        val centerY = height / 2f
+        val widths = floatArrayOf(2.6f, 2.6f, 2.6f, 2.6f, 2.6f)
+        val heights = floatArrayOf(6f, 12f, 18f, 12f, 6f)
+        val xs = floatArrayOf(2.5f, 6.75f, 11f, 15.25f, 19.5f)
+        val delays = floatArrayOf(0.333f, 0.167f, 0f, 0.167f, 0.333f)
+        paint.style = Paint.Style.FILL
+        paint.color = 0xFFFFFFFF.toInt()
+        for (i in heights.indices) {
+            val waveScale = if (active) {
+                val cycle = (phase + delays[i]) % 1f
+                0.725f - 0.275f * cos(cycle * 2f * PI).toFloat()
+            } else 1f
+            val h = heights[i] * scale * waveScale * density
+            val w = widths[i] * scale * density
+            val x = startX + xs[i] * scale * density
+            rect.set(x, centerY - h / 2f, x + w, centerY + h / 2f)
+            canvas.drawRoundRect(rect, w / 2f, w / 2f, paint)
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        animator.cancel()
+        super.onDetachedFromWindow()
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (active && !animator.isStarted) animator.start()
+    }
+}

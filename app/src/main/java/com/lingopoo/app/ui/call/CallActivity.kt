@@ -139,7 +139,8 @@ class CallActivity : AppCompatActivity() {
     private lateinit var btnCaptions: ImageView
     private lateinit var btnTranslate: ImageView
     private lateinit var btnLongAnswer: ImageView
-    private lateinit var btnMonologue: ImageView
+    private lateinit var btnMonologue: MonologueButtonView
+    private lateinit var connectingIndicator: View
 
     private val audioPlayer = CallAudioPlayer()
 
@@ -362,6 +363,7 @@ class CallActivity : AppCompatActivity() {
         btnTranslate = findViewById(R.id.btnTranslateToggle)
         btnLongAnswer = findViewById(R.id.callLongAnswerToggle)
         btnMonologue = findViewById(R.id.btnMonologue)
+        connectingIndicator = findViewById(R.id.callConnectingIndicator)
 
         findViewById<View>(R.id.callBackButton).setOnClickListener { endCall(userEnded = true) }
         findViewById<View>(R.id.btnEndCall).setOnClickListener { endCall(userEnded = true) }
@@ -446,7 +448,7 @@ class CallActivity : AppCompatActivity() {
     }
 
     private suspend fun runCallFlowBody() {
-        statusLabel.text = getString(R.string.call_status_connecting)
+        showCallStatus(R.string.call_status_connecting, connecting = true)
         avatarView.mode = CallAvatarView.Mode.IDLE
         // Nothing to say yet, so the avatar rests with its eyes
         // closed rather than idling wide awake for no reason —
@@ -504,7 +506,7 @@ class CallActivity : AppCompatActivity() {
                 // way in — see [setLongAnswerModeActive]'s doc for why
                 // this replaced a hidden, cue-card-only silence tweak.
                 if (isAssessmentCall && cueCardStage == CueCardStage.OFFERED) setLongAnswerModeActive(true)
-                statusLabel.text = getString(if (longAnswerModeActive) R.string.call_status_long_answer else R.string.call_status_your_turn)
+                showCallStatus(if (longAnswerModeActive) R.string.call_status_long_answer else R.string.call_status_your_turn)
                 avatarView.mode = CallAvatarView.Mode.LISTENING
                 director.setPhase(AvatarDirector.Phase.LISTENING)
                 triggerHapticTick()
@@ -534,7 +536,7 @@ class CallActivity : AppCompatActivity() {
                 continue
             }
 
-            statusLabel.text = getString(R.string.call_status_thinking)
+            showCallStatus(R.string.call_status_thinking)
             avatarView.mode = CallAvatarView.Mode.IDLE
             director.setPhase(AvatarDirector.Phase.THINKING)
             avatarView.setVoiceLevel(0f)
@@ -765,7 +767,7 @@ class CallActivity : AppCompatActivity() {
         var shown = false
         while (!isEnded && isMuted) {
             if (!shown) {
-                statusLabel.text = getString(R.string.call_status_muted)
+                showCallStatus(R.string.call_status_muted)
                 avatarView.mode = CallAvatarView.Mode.IDLE
                 director.setPhase(AvatarDirector.Phase.IDLE)
                 avatarView.setVoiceLevel(0f)
@@ -969,7 +971,7 @@ class CallActivity : AppCompatActivity() {
         // tutor look like it was silently stuck mid-sentence for that
         // whole stretch. The caption and the speaking state below only
         // appear once there's real audio about to play.
-        statusLabel.text = getString(R.string.call_status_thinking)
+        showCallStatus(R.string.call_status_thinking)
 
         // Almost always one segment (the reply is one language) — see
         // splitByScript's doc for the mixed-language case.
@@ -1031,7 +1033,7 @@ class CallActivity : AppCompatActivity() {
         lastTutorText = text
         phraseText.text = text
         findViewById<androidx.core.widget.NestedScrollView>(R.id.callCaptionScroll).scrollTo(0, 0)
-        statusLabel.text = getString(R.string.call_status_ai_speaking_interruptible)
+        showCallStatus(R.string.call_status_ai_speaking_interruptible)
         // Idempotent once the call is past its very first line (see the
         // sleepy setter) — this is simply always the moment the tutor has
         // something real to say.
@@ -1257,7 +1259,7 @@ class CallActivity : AppCompatActivity() {
         lifecycleScope.launch {
             avatarView.mode = CallAvatarView.Mode.SPEAKING
             director.speak(lastTutorText)
-            statusLabel.text = getString(R.string.call_status_ai_speaking)
+            showCallStatus(R.string.call_status_ai_speaking)
             for (file in lastTutorAudioFiles) {
                 if (isEnded) break
                 playAndAwait(file)
@@ -1573,7 +1575,7 @@ class CallActivity : AppCompatActivity() {
                         // it's a @Volatile field write, not a view
                         // property that needs the main thread.
                         runOnUiThread {
-                            statusLabel.text = getString(R.string.call_status_your_turn)
+                            showCallStatus(R.string.call_status_your_turn)
                             avatarView.mode = CallAvatarView.Mode.LISTENING
                             triggerHapticTick()
                         }
@@ -1650,11 +1652,15 @@ class CallActivity : AppCompatActivity() {
     private fun setLongAnswerModeActive(active: Boolean) {
         longAnswerModeActive = active
         btnLongAnswer.setBackgroundResource(if (active) R.drawable.bg_circle_soft_active else R.drawable.bg_circle_soft)
-        btnMonologue.setBackgroundResource(if (active) R.drawable.bg_call_monologue_active else R.drawable.bg_call_monologue)
-        btnMonologue.isSelected = active
+        btnMonologue.setActive(active)
         if (avatarView.mode == CallAvatarView.Mode.LISTENING) {
-            statusLabel.text = getString(if (active) R.string.call_status_long_answer else R.string.call_status_your_turn)
+            showCallStatus(if (active) R.string.call_status_long_answer else R.string.call_status_your_turn)
         }
+    }
+
+    private fun showCallStatus(messageRes: Int, connecting: Boolean = false) {
+        statusLabel.setText(messageRes)
+        connectingIndicator.visibility = if (connecting) View.VISIBLE else View.GONE
     }
 
     private fun toggleTranscript() {
