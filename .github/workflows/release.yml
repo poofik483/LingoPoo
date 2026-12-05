@@ -1,0 +1,33 @@
+name: Build and publish debug-signed APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: bash ./gradlew assembleDebug -x lint
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0-debug \
+            app/build/outputs/apk/debug/app-debug.apk#LingoPoo-v0.1.0-debug.apk \
+            --title 'LingoPoo 0.1.0 (debug-signed)' \
+            --notes 'Debug-signed installable APK for Android 8.0+ (API 26). Signed with the standard Android debug key; it cannot update builds signed with another key. Lint was skipped because of existing missing default-locale string entries.' \
+            --prerelease \
+            --target "$GITHUB_SHA"
