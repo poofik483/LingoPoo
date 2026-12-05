@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of PracticeFragment's skill grid (practiceSkillGrid) — same shape as a Settings row: label + a short "N exercises" value + chevron. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SettingsRow">
+
+    <TextView
+        android:id="@+id/skillRowTitle"
+        style="@style/SettingsRowTitle"
+        tools:text="Grammar / Tests" />
+
+    <TextView
+        android:id="@+id/skillRowValue"
+        style="@style/SettingsRowValue"
+        tools:text="6 exercises" />
+
+    <ImageView
+        style="@style/SettingsRowChevron"
+        android:src="@drawable/ic_chevron_right" />
+</LinearLayout>

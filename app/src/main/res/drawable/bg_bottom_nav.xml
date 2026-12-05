@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat rectangle, like voicetts' bottom nav — the top divider line
+     is the separate <View> above bottomNavCard in activity_main.xml,
+     not rounded corners on this background. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/bottom_nav_bg" />
+</shape>

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profileRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/profileContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingBottom="@dimen/spacing_l">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/profile_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Avatar: the first, highlighted card (it used to be the last row and nobody found it) -->
+        <LinearLayout
+            android:id="@+id/rowAvatarPreview"
+            style="@style/SettingsCard"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_avatar_card"
+            android:foreground="@drawable/bg_ripple_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_avatar_badge">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_face"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_avatar_preview_row"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/settings_avatar_preview_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageView
+                style="@style/SettingsRowChevron"
+                android:src="@drawable/ic_chevron_right" />
+        </LinearLayout>
+
+        <!-- Learning -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_learning" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/rowInterfaceLanguage"
+                style="@style/SettingsRowTop">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_interface_language" />
+
+                <TextView
+                    android:id="@+id/interfaceLanguageValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="Русский" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowExplanationLanguage"
+                style="@style/SettingsRow">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_explanation_language" />
+
+                <TextView
+                    android:id="@+id/explanationLanguageValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="English" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTargetLanguage"
+                style="@style/SettingsRow">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_target_language" />
+
+                <TextView
+                    android:id="@+id/targetLanguageValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="🇬🇧 English" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowLevel"
+                style="@style/SettingsRowMiddle">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_level" />
+
+                <TextView
+                    android:id="@+id/levelValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="B1 · Intermediate" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <!-- Not part of the clickable row above — just clarifies that
+                 this is a self-assessed starting point, not a goal. -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_m"
+                android:layout_marginBottom="@dimen/spacing_s"
+                android:text="@string/settings_level_caption"
+                android:textColor="@color/text_hint"
+                android:textSize="12sp" />
+
+            <View style="@style/SettingsDivider" />
+
+            <!--
+                Read-only: the AI's own current estimate, never a click
+                target — kept visually distinct from the target-level row
+                above it (no chevron, no ripple) so the two are never
+                mistaken for the same setting. See
+                ProfileFragment.refreshCurrentLevelRow.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SettingsRowTitle"
+                        android:text="@string/settings_current_level" />
+
+                    <TextView
+                        android:id="@+id/currentLevelValue"
+                        style="@style/SettingsRowValue"
+                        android:layout_marginEnd="0dp"
+                        tools:text="B2 · Approx. IELTS 6.0" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/settings_current_level_disclaimer"
+                    android:textColor="@color/text_hint"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Voice & call -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_voice" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/rowVoice"
+                style="@style/SettingsRowTop">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_tutor_voice" />
+
+                <TextView
+                    android:id="@+id/voiceValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="Amara" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowElevenLabsVoice"
+                style="@style/SettingsRowMiddle">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_elevenlabs_voice" />
+
+                <TextView
+                    android:id="@+id/elevenLabsVoiceValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="Stephanie" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowSonicTtsVoice"
+                style="@style/SettingsRowMiddle">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_sonic_tts_voice" />
+
+                <TextView
+                    android:id="@+id/sonicTtsVoiceValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="M1" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout style="@style/SettingsRow">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_captions" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchCaptions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:track="@drawable/switch_track"
+                    android:thumb="@drawable/switch_thumb_circle"
+                    app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                    app:thumbTint="@null"
+                    android:thumbTint="@null" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout style="@style/SettingsRowBottom">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_haptics" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchHaptics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:track="@drawable/switch_track"
+                    android:thumb="@drawable/switch_thumb_circle"
+                    app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                    app:thumbTint="@null"
+                    android:thumbTint="@null" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

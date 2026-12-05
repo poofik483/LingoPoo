@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinguaCall</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Call</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+
+    <!-- Home -->
+    <string name="home_title">LinguaCall</string>
+    <string name="home_subtitle">Practice %1$s on a live call with your AI tutor</string>
+    <string name="home_call_setup_section_title">This call</string>
+    <string name="home_tutor_section_title">Your tutor</string>
+    <string name="home_scenario_row_title">Scenario</string>
+    <string name="home_personality_row_title">Personality</string>
+    <string name="home_corrections_row_title">Corrections</string>
+    <string name="home_live_hints_row_title">Live hints</string>
+    <string name="home_live_hints_row_subtitle">Suggests what to say when you get stuck</string>
+    <string name="personality_friendly_label">Friendly</string>
+    <string name="personality_neutral_label">Neutral</string>
+    <string name="personality_playful_label">Playful</string>
+    <string name="personality_professional_label">Professional</string>
+    <string name="personality_custom_label">Custom…</string>
+    <string name="home_personality_custom_title">Custom personality</string>
+    <string name="home_personality_custom_message">Describe who your tutor should be. They\'ll stay in this persona for the whole call.</string>
+    <string name="home_personality_custom_hint">A busy café barista who talks fast and never repeats himself</string>
+    <string name="home_personality_custom_empty">Describe the personality first</string>
+    <string name="home_personality_custom_preview_format">%1$s…</string>
+    <string name="home_personality_picker_hint">Tap one to use it. Personalities you write are saved here.</string>
+    <string name="home_personality_add_custom">Write a new personality…</string>
+    <string name="home_personality_delete_content_description">Delete this personality</string>
+    <string name="home_personality_delete_confirm_title">Delete personality?</string>
+    <string name="home_personality_delete_confirm_message_format">“%1$s” will be removed. This can\'t be undone.</string>
+    <string name="home_scenario_picker_hint">Tap one to use it. Scenarios you write are saved here.</string>
+    <string name="home_scenario_add_custom">Write a new scenario…</string>
+    <string name="home_scenario_custom_title">Custom scenario</string>
+    <string name="home_scenario_custom_message">Describe the situation your tutor should roleplay with you.</string>
+    <string name="home_scenario_custom_hint">Ordering coffee at a busy airport café before a flight</string>
+    <string name="home_scenario_custom_empty">Describe the scenario first</string>
+    <string name="home_scenario_delete_confirm_title">Delete scenario?</string>
+    <string name="home_scenario_delete_confirm_message_format">“%1$s” will be removed. This can\'t be undone.</string>
+    <string name="home_ai_service_row_title">AI service</string>
+    <string name="home_ai_service_auto">Auto (%1$s)</string>
+    <string name="home_ai_service_not_configured">Not set up yet</string>
+    <string name="home_ai_service_dialog_title">Which service runs the call?</string>
+    <string name="home_ai_service_option_auto_format">Auto — pick automatically (%1$s)</string>
+    <!-- Language row value: name first, flag after it. %1$s = language name, %2$s = flag emoji. -->
+    <string name="home_language_value_format" translatable="false">%1$s %2$s</string>
+    <string name="home_ai_service_option_unavailable_format">%1$s — needs a key and a chosen model in Settings first</string>
+    <string name="home_call_button_hint">Tap to call your tutor</string>
+    <string name="home_call_button_content_description">Start a practice call</string>
+    <string name="home_level_prefix">Level: %1$s</string>
+    <string name="home_current_level_format">Estimated: %1$s</string>
+    <string-array name="home_call_hints_progress">
+        <item>Ready for another conversation?</item>
+        <item>Let\'s check your progress.</item>
+        <item>Continue your learning.</item>
+    </string-array>
+    <string name="home_call_no_key_title">No AI key configured</string>
+    <string name="home_call_no_key_message">Add an OpenAI, OpenRouter, Groq or Gemini key in Settings before starting a call.</string>
+    <string name="home_call_provider_no_key_format">You\'ve pinned %1$s as the AI service, but it has no key yet — add one in Settings, or switch the AI service back to Auto.</string>
+    <string name="home_call_checking_key">Checking your key…</string>
+    <string name="home_call_key_failed_title">Key check failed</string>
+    <string name="home_call_key_failed_message_format">%1$s key didn\'t pass its check — %2$s</string>
+    <string name="home_call_open_settings">Open Settings</string>
+    <string name="home_call_missing_voice_keys_format">A call also needs %1$s — add a key for it in Settings before starting a call.</string>
+    <string name="home_call_missing_model_format">Pick a model for %1$s in Settings before starting a call — a call needs to know which one to use, not just that a key exists.</string>
+    <string name="call_status_thinking">Tutor is thinking…</string>
+    <string name="call_permission_mic_title">Microphone access needed</string>
+    <string name="call_permission_mic_message">LinguaCall needs the microphone to hear what you say during the call.</string>
+    <string name="call_permission_mic_denied">Without microphone access the tutor can\'t hear you — the call has ended.</string>
+    <string name="call_error_stt_format">Couldn\'t understand that — %1$s</string>
+    <string name="call_error_chat_format">Tutor couldn\'t reply — %1$s</string>
+    <string name="call_error_tts_format">Couldn\'t speak the reply — %1$s</string>
+    <string name="call_error_unexpected">Something went wrong — ending the call. Anything you\'ve said so far will still be used.</string>
+    <string name="call_transcript_prefix_format">You: %1$s</string>
+
+    <!-- Scenarios -->
+    <string name="scenario_small_talk">Small talk</string>
+    <string name="scenario_restaurant">At a restaurant</string>
+    <string name="scenario_airport">At the airport</string>
+    <string name="scenario_job_interview">Job interview</string>
+    <string name="scenario_shopping">Shopping</string>
+    <string name="scenario_directions">Asking for directions</string>
+
+    <!-- Call screen -->
+    <string name="call_status_connecting">Connecting your tutor…</string>
+    <string name="call_status_ai_speaking">Tutor is speaking</string>
+    <string name="call_status_ai_speaking_interruptible">Tutor is speaking · tap the avatar to cut in</string>
+    <string name="call_status_listening">Listening…</string>
+    <string name="call_status_your_turn">Your turn — try saying it</string>
+    <string name="call_status_long_answer">Take your time — tap the avatar when you\'re done</string>
+    <string name="call_status_muted">Microphone muted</string>
+    <string name="call_translation_label">Translation</string>
+    <string name="call_show_translation">Show translation</string>
+    <string name="call_hide_translation">Hide translation</string>
+    <string name="call_mute_content_description">Mute microphone</string>
+    <string name="call_unmute_content_description">Unmute microphone</string>
+    <string name="call_end_content_description">End call</string>
+    <string name="call_repeat_content_description">Repeat phrase</string>
+    <string name="call_captions_content_description">Toggle captions</string>
+    <string name="call_long_answer_content_description">Long answer mode — don\'t stop recording during pauses</string>
+    <string name="call_scenario_prefix">Scenario: %1$s</string>
+    <string name="call_feedback_correct">Nice pronunciation!</string>
+    <string name="call_feedback_try_again">Close — let\'s try that again</string>
+    <string name="call_ended_title">Call summary</string>
+    <string name="call_ended_phrases_practiced">%1$d phrases practiced</string>
+    <string name="call_ended_new_words">%1$d new words</string>
+    <string name="call_ended_duration">%1$s duration</string>
+    <string name="call_ended_close">Done</string>
+
+    <!-- Practice (chat) screen -->
+    <string name="practice_title">Practice</string>
+    <string name="practice_progress_format">Phrase %1$d of %2$d</string>
+    <string name="practice_new_word_label">New word</string>
+    <string name="practice_quick_reply_hint">Tap a reply, or type your own</string>
+    <string name="practice_input_hint">Type in %1$s…</string>
+    <string name="practice_send_content_description">Send</string>
+    <string name="practice_correction_label">Suggestion</string>
+    <string name="practice_play_content_description">Play pronunciation</string>
+    <string name="practice_reveal_translation">Tap to reveal translation</string>
+    <string name="practice_scenario_section_title">Topic</string>
+    <string name="practice_empty_state">Pick a topic above to start practicing</string>
+    <string name="practice_restart">Restart topic</string>
+    <string name="practice_topic_complete">Nice work! You\'ve completed this topic.</string>
+    <string name="practice_quick_reply_said_it">I said this out loud</string>
+    <string name="practice_feedback_correct">Great! That\'s exactly right.</string>
+
+    <!-- Practice (personalized exercises) -->
+    <string name="practice_mode_topics">Topics</string>
+    <string name="practice_mode_personalized">Personalized</string>
+    <string name="practice_personalized_locked_title">Personalized practice</string>
+    <string name="practice_personalized_locked_message">Have your first AI conversation to unlock exercises tailored to your level and weaknesses.</string>
+    <string name="practice_personalized_empty_message">No exercises yet — tap Generate to get a set tailored to you.</string>
+    <string name="practice_personalized_generate">Generate exercises</string>
+    <string name="practice_personalized_regenerate">New set</string>
+    <string name="practice_personalized_generating">Preparing your personalized practice…</string>
+    <string name="practice_personalized_generate_failed_format">Couldn\'t generate exercises — %1$s</string>
+    <string name="practice_personalized_no_key_message">Add an OpenAI, OpenRouter, Groq or Gemini key in Settings before generating exercises.</string>
+    <string name="practice_personalized_check_answers">Check answers</string>
+    <string name="practice_personalized_score_format">%1$d of %2$d correct</string>
+    <string name="practice_personalized_cta">Have another conversation to reassess your level and get a fresh set.</string>
+    <string name="exercise_answer_hint">Your answer</string>
+    <string name="exercise_word_form_base_format">(%1$s)</string>
+    <string name="exercise_correct_label">Correct</string>
+    <string name="exercise_incorrect_label">Incorrect</string>
+    <string name="exercise_correct_answer_format">Correct answer: %1$s</string>
+    <string name="exercise_reading_passage_label">Reading</string>
+    <string name="exercise_true_false_true">True</string>
+    <string name="exercise_true_false_false">False</string>
+    <string name="exercise_true_false_yes">Yes</string>
+    <string name="exercise_true_false_no">No</string>
+    <string name="exercise_matching_choose">Choose…</string>
+    <string name="exercise_matching_use_once">You may use each letter once only.</string>
+    <string name="exercise_matching_may_repeat">You may use any letter more than once.</string>
+    <string name="exercise_matching_default_instruction">Match each item below with the correct letter from the list.</string>
+    <string name="exercise_short_answer_default_instruction">Answer the questions below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.</string>
+    <string name="exercise_reading_yesno_default_instruction">Do the following statements agree with the views of the writer? Answer YES if the statement agrees with the writer&#8217;s views, NO if it contradicts them, or NOT GIVEN if it is impossible to say what the writer thinks.</string>
+    <string name="exercise_true_false_not_given">Not Given</string>
+    <!-- A reading section's question groups: "Questions 1-7" over a single question, "Questions 8-13" over a range, then the group's own rubric. -->
+    <string name="exercise_questions_range_format">Questions %1$d–%2$d</string>
+    <string name="exercise_question_single_format">Question %1$d</string>
+    <string name="exercise_question_number_format">%1$d.</string>
+    <!-- Fallback rubrics, used only when the generated section didn't supply its own instruction line for a group. -->
+    <string name="exercise_reading_gaps_default_instruction">Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.</string>
+    <string name="exercise_reading_questions_default_instruction">Choose the correct answer.</string>
+    <string name="exercise_reading_statements_default_instruction">Do the following statements agree with the information given in the passage? Answer TRUE if the statement agrees, FALSE if it contradicts, or NOT GIVEN if there is no information on this.</string>
+    <string name="exercise_writing_min_words_format">At least %1$d words</string>
+    <string name="exercise_writing_task1_label">Task 1 — Describe the data</string>
+    <string name="exercise_writing_task2_label">Task 2 — Essay</string>
+    <string name="exercise_writing_done">Nice work — that\'s a complete attempt.</string>
+    <string name="exercise_writing_too_short_format">Try to write at least %1$d words for a fuller answer.</string>
+    <string name="exercise_writing_sample_format">Sample answer: %1$s</string>
+    <string name="exercise_listening_label">Listening</string>
+    <string name="exercise_listening_blanks_label">Complete the notes</string>
+    <string name="exercise_listening_play_content_description">Play the listening passage</string>
+    <string name="exercise_listening_failed_format">Couldn\'t play the audio — %1$s</string>
+    <string name="exercise_listening_time_placeholder">0:00 / 0:00</string>
+    <string name="exam_entry_title">Take an exam</string>
+    <string name="exam_entry_message">A graded assessment across Reading, Language Use, Listening, Writing and Speaking — real exam formats at about half the length of the full paper, in one sitting. Around an hour.</string>
+    <string name="exam_entry_start">Start exam</string>
+    <string name="exam_title">Exam</string>
+    <string name="exam_intro_title">Ready for your exam?</string>
+    <string name="exam_intro_message">Reading &amp; Language Use, Listening, Writing and a short Speaking interview, one section at a time — about 45 minutes in one sitting. There are more tasks than in practice and they use real exam formats, so several answers will often look possible and only one will fit. You also get less feedback along the way, because the point is to measure where you are, not to teach. Your result is an AI estimate, never an official IELTS score.</string>
+    <string name="exam_intro_start">Begin exam</string>
+    <string name="exam_generating">Preparing your exam…</string>
+    <string name="exam_generating_reading">Writing the Reading section…</string>
+    <string name="exam_generating_listening">Writing the Listening section…</string>
+    <string name="exam_generating_writing">Writing the Writing section…</string>
+    <string name="exam_evaluating_writing">Reviewing your writing…</string>
+    <string name="exam_writing_review_blank">No response was submitted for this task.</string>
+    <string name="exam_writing_review_unscored">Couldn\'t grade this response automatically — scored from length only.</string>
+    <string name="exam_generate_failed_format">Couldn\'t prepare the exam — %1$s</string>
+    <string name="exam_section_reading">Reading &amp; Language Use</string>
+    <string name="exam_section_listening">Listening</string>
+    <string name="exam_section_writing">Writing</string>
+    <string name="exam_section_speaking">Speaking</string>
+    <string name="exam_next_section">Next section</string>
+    <string name="exam_speaking_intro_title">Last section: Speaking</string>
+    <string name="exam_speaking_intro_message">A short spoken interview in three parts: a few familiar questions, one topic you speak about on your own for a minute or two, then some broader discussion. It ends automatically once the examiner has enough to go on.</string>
+    <string name="exam_speaking_start">Start speaking interview</string>
+    <string name="exam_speaking_waiting">Finishing up your speaking assessment…</string>
+    <string name="exam_speaking_skipped_note">The speaking interview didn\'t produce a result (the call ended too early), so this estimate is based on Reading, Listening and Writing only.</string>
+    <string name="exam_result_title">Your exam result</string>
+    <string name="exam_result_disclaimer">AI estimate only — not an official IELTS score.</string>
+    <string name="exam_result_ielts_format">Approx. IELTS %1$s</string>
+    <string name="exam_result_overall_score_format">Overall score: %1$d/100</string>
+    <string name="exam_result_strengths">Strengths</string>
+    <string name="exam_result_weaknesses">Areas to work on</string>
+    <string name="exam_result_section_score_format">%1$s: %2$d of %3$d correct</string>
+    <string name="exam_result_done">Back to Practice</string>
+    <string name="exam_exit_confirm_title">Leave the exam?</string>
+    <string name="exam_exit_confirm_message">Your progress in this exam won\'t be saved.</string>
+    <string name="exam_exit_confirm_leave">Leave</string>
+    <string name="exam_exit_confirm_stay">Stay</string>
+    <string name="practice_results_entry_title">Exam results</string>
+    <string name="practice_results_entry_message">Review your past exams’ scores, AI decisions and correct answers.</string>
+    <string name="practice_results_entry_open">View results</string>
+    <string name="exam_results_title">Results</string>
+    <string name="exam_results_empty_title">No exams yet</string>
+    <string name="exam_results_empty_message">Complete an exam to see your results here.</string>
+    <string name="exam_results_date_label">Completed %1$s</string>
+    <string name="exam_results_decision_label">AI teacher’s decision</string>
+    <string name="exam_results_section_percent_format">%1$s: %2$d/100</string>
+    <string name="exam_results_review_show">Review answers</string>
+    <string name="exam_results_review_hide">Hide answers</string>
+    <string name="exam_results_review_reading_header">Reading &amp; Language Use</string>
+    <string name="exam_results_review_listening_header">Listening</string>
+    <string name="exam_results_review_writing_header">Writing</string>
+    <string name="exam_results_review_speaking_header">Speaking</string>
+    <string name="exam_results_speaking_you_label">You</string>
+    <string name="exam_results_speaking_teacher_label">Teacher</string>
+    <string name="exam_results_review_correct_answer_format">Correct answer: %1$s</string>
+    <string name="exam_results_review_model_answer_format">Model answer: %1$s</string>
+    <string name="exam_writing_review_your_answer_label">Your response</string>
+    <string name="exam_writing_review_score_format">Score: %1$d/100</string>
+    <string name="exam_writing_review_problems_label">Problems found</string>
+    <string name="exam_writing_review_sample_label">Sample answer (reference only — not your submission)</string>
+    <string name="exam_results_delete_content_description">Delete this exam result</string>
+    <string name="exam_results_delete_confirm_title">Delete this result?</string>
+    <string name="exam_results_delete_confirm_message">This exam result will be permanently deleted. This can\'t be undone.</string>
+    <string name="exam_results_delete_confirm_cancel">Cancel</string>
+    <string name="exam_results_delete_confirm_delete">Delete</string>
+    <string name="exam_results_language_breakdown_format">Measured non-target speech: %1$s — this lowered your Speaking score.</string>
+    <string name="exam_results_language_uncertain_label">Uncertain</string>
+    <string name="exam_results_title_format">Exam #%1$d</string>
+
+    <!-- Final Exam (FinalExamActivity) — the long, resumable, full IELTS-like assessment. -->
+    <string name="final_exam_entry_title">Final exam</string>
+    <string name="final_exam_entry_message">A complete IELTS Academic simulation: Listening, Reading, Writing and Speaking at genuine exam length — about 2–3 hours. Take it one section at a time — your progress is saved, so you can stop and come back whenever you like.</string>
+    <string name="final_exam_entry_start">Open final exam</string>
+    <string name="final_exam_entry_resume">Continue final exam</string>
+    <string name="final_exam_title">Final exam</string>
+    <string name="final_exam_intro_title">The full assessment</string>
+    <string name="final_exam_intro_message">A full IELTS Academic paper: Listening (4 parts, 40 questions), Reading (3 passages, 40 questions), Writing (2 tasks) and Speaking (3 parts) — roughly 2–3 hours in total. Each section is prepared and marked on its own and saved as soon as you finish it, so you can leave at any point and pick up exactly where you stopped. You\'ll get your level once every section is done.</string>
+    <string name="final_exam_start">Begin final exam</string>
+    <string name="final_exam_resume_title">Your final exam</string>
+    <string name="final_exam_resume_message_format">%1$d of %2$d sections completed. Finished sections are kept exactly as you answered them and are never repeated.</string>
+    <string name="final_exam_continue_format">Continue: %1$s</string>
+    <string name="final_exam_see_result">See your result</string>
+    <string name="final_exam_section_reading">Reading</string>
+    <string name="final_exam_section_listening">Listening</string>
+    <string name="final_exam_section_writing">Writing</string>
+    <string name="final_exam_section_speaking">Speaking</string>
+    <string name="final_exam_section_hint">Answer everything, then finish the section. You can leave and come back — your answers are saved.</string>
+    <string name="final_exam_finish_section">Finish section</string>
+    <string name="final_exam_generating">Preparing the next section…</string>
+    <string name="final_exam_status_not_started">Not started</string>
+    <string name="final_exam_status_in_progress">In progress</string>
+    <string name="final_exam_status_completed">Completed</string>
+    <string name="final_exam_status_score_format">%1$d / %2$d</string>
+    <!-- Overview rows: what a section IS, shown before it's started, so the shape of the paper is visible up front. -->
+    <string name="final_exam_shape_questions_format">%1$d parts · %2$d questions</string>
+    <string name="final_exam_shape_questions_time_format">%1$d parts · %2$d questions · %3$d min</string>
+    <string name="final_exam_status_score_timed_out_format">%1$d / %2$d · timed out</string>
+    <string name="final_exam_shape_tasks_format">%1$d tasks · 60 min</string>
+    <string name="final_exam_shape_speaking">3 parts · 11–14 min</string>
+    <string name="final_exam_status_in_progress_part_format">Part %1$d of %2$d</string>
+    <string name="final_exam_status_grade_format">Graded %1$d / 100</string>
+    <!-- Inside a section: which part of the paper this is, and which questions it covers. -->
+    <string name="final_exam_part_title_format">%1$s — Part %2$d of %3$d</string>
+    <string name="final_exam_part_questions_format">Questions %1$d–%2$d</string>
+    <string name="final_exam_next_part">Next part</string>
+    <string name="final_exam_time_up_format">Time\'s up — your %1$s answers have been submitted.</string>
+    <string name="final_exam_timed_out_note">Submitted when time ran out</string>
+    <string name="final_exam_generating_part_format">Preparing %1$s, part %2$d of %3$d…</string>
+    <string name="exercise_listening_blanks_default_instruction">Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</string>
+    <string name="final_exam_speaking_intro_title">Final section: Speaking</string>
+    <string name="final_exam_speaking_intro_message">A full spoken interview in three parts: familiar questions to warm up, then one topic you speak about on your own for a minute or two, then a discussion of broader questions around it. Around 12–15 minutes. This is the last section — your overall result is worked out as soon as it\'s assessed.</string>
+    <string name="final_exam_speaking_no_result">The interview didn\'t produce an assessment, so Speaking is still unfinished. You can start that section again.</string>
+    <string name="final_exam_result_title">Your final exam result</string>
+    <string name="final_exam_summary_fallback">This level is based on every section you completed. The section scores below show how it was reached.</string>
+    <string name="final_exam_abandon">Discard this attempt</string>
+    <string name="final_exam_abandon_confirm_title">Discard the final exam?</string>
+    <string name="final_exam_abandon_confirm_message">Every section you\'ve completed will be deleted and the exam will start from scratch next time. This can\'t be undone.</string>
+    <string name="final_exam_abandon_confirm_discard">Discard</string>
+    <string name="exam_results_mode_final">Final exam</string>
+    <string-array name="exam_ordinal_names">
+        <item>First Exam</item>
+        <item>Second Exam</item>
+        <item>Third Exam</item>
+        <item>Fourth Exam</item>
+        <item>Fifth Exam</item>
+        <item>Sixth Exam</item>
+    </string-array>
+
+    <!-- Practice skill sections -->
+    <string name="practice_skill_grammar">Grammar / Tests</string>
+    <string name="practice_skill_word_form">Correct Form</string>
+    <string name="practice_skill_reading">Reading</string>
+    <string name="practice_skill_writing">Writing / Spelling</string>
+    <string name="practice_skill_true_false">True / False</string>
+    <string name="practice_skill_listening">Listening</string>
+    <string name="practice_skill_empty_message">No %1$s exercises in your current set yet — tap New set to generate a fresh mix.</string>
+    <string name="practice_skill_back_content_description">Back to Practice sections</string>
+    <string name="practice_skill_count_format">%1$d exercises</string>
+    <string name="practice_skill_count_empty">No exercises yet</string>
+    <string name="practice_skill_generate">Generate</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_learning">Learning</string>
+    <string name="settings_interface_language">Interface language</string>
+    <string name="settings_target_language">Target language</string>
+    <string name="settings_explanation_language">Explanation language</string>
+    <string name="settings_level">Your level</string>
+    <string name="settings_level_caption">What you\'d say you are right now — not a goal. Exercises are generated for this level until the AI has assessed you itself.</string>
+    <string name="cefr_a1">A1 · Beginner</string>
+    <string name="cefr_a2">A2 · Elementary</string>
+    <string name="cefr_b1">B1 · Intermediate</string>
+    <string name="cefr_b2">B2 · Upper-Intermediate</string>
+    <string name="cefr_c1">C1 · Advanced</string>
+    <string name="cefr_c2">C2 · Proficient</string>
+    <string name="settings_current_level">Current estimated level</string>
+    <string name="settings_current_level_not_assessed">Not assessed yet</string>
+    <string name="settings_current_level_format_ielts">%1$s · Approx. IELTS %2$s</string>
+    <string name="settings_current_level_disclaimer">AI estimate from your conversations — not an official exam score.</string>
+    <string name="settings_correction_style">Correction style</string>
+    <string name="correction_style_light_label">Light</string>
+    <string name="correction_style_light_description">Light — only fix mistakes that would genuinely confuse a listener</string>
+    <string name="correction_style_balanced_label">Balanced</string>
+    <string name="correction_style_balanced_description">Balanced — fix mistakes worth fixing, briefly, without breaking the flow</string>
+    <string name="correction_style_strict_label">Strict</string>
+    <string name="correction_style_strict_description">Strict — correct nearly every mistake, even small ones</string>
+    <string name="settings_section_voice">Voice &amp; call</string>
+    <string name="settings_voice_edit_title">Edit voice</string>
+    <string name="settings_voice_edit_content_description">Edit this voice</string>
+    <string name="settings_voice_add_language_hint">Language tag — EN, RU, KR… (optional)</string>
+    <string name="settings_voice_delete_last">You need at least one voice</string>
+    <string name="settings_voice_add_custom">Add a voice by ID…</string>
+    <string name="settings_voice_add_message">Paste a voice\'s reference ID from fish.audio and give it a name. Use the play button afterwards to check it works.</string>
+    <string name="settings_voice_add_id_hint">Reference ID</string>
+    <string name="settings_voice_add_name_hint">Name</string>
+    <string name="settings_voice_add_incomplete">Enter both an ID and a name</string>
+    <string name="settings_voice_add_duplicate">That voice is already in the list</string>
+    <string name="settings_voice_delete_content_description">Delete this voice</string>
+    <string name="settings_voice_delete_confirm_title">Delete voice?</string>
+    <string name="settings_voice_delete_confirm_message_format">“%1$s” will be removed from your voice list.</string>
+    <string name="settings_tutor_voice">Fish Audio voice</string>
+    <string name="settings_elevenlabs_voice">ElevenLabs voice</string>
+    <string name="settings_elevenlabs_voice_add_message">Paste a voice\'s voice_id from elevenlabs.io (Voices → the voice → ID) and give it a name. Use the play button afterwards to check it works.</string>
+    <string name="settings_elevenlabs_voice_add_id_hint">Voice ID</string>
+    <string name="settings_elevenlabs_voice_preview_hint">Tap play to preview a voice. Voices from the public Voice Library play without a key.</string>
+    <string name="settings_sonic_tts_voice">SonicTTS voice</string>
+    <string name="settings_sonic_tts_voice_default">Engine default</string>
+    <string name="settings_sonic_tts_voice_unavailable">Download the SonicTTS model in Settings first, then return here to choose a voice.</string>
+    <string name="settings_sonic_tts_voice_title">Choose SonicTTS voice</string>
+    <string name="settings_sonic_tts_voice_preview_hint">Tap a voice to select it. Press play to hear a short local preview.</string>
+    <string name="settings_sonic_tts_voice_none">No SonicTTS voices were found</string>
+    <string name="settings_voice_preview_hint">Tap play to preview a voice.</string>
+    <string name="settings_voice_preview_playing">Playing preview…</string>
+    <string name="settings_voice_preview_failed_format">Preview failed: %1$s</string>
+    <string name="settings_captions">Show captions during calls</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_app_background">Background</string>
+    <string name="background_system_label">Follow system</string>
+    <string name="background_light_label">White</string>
+    <string name="background_dark_label">Dark</string>
+    <string name="settings_accent_theme">Colour theme</string>
+    <string name="settings_accent_theme_caption">Tints the call button, its glow and your avatar.</string>
+    <string name="theme_default_label">Default — blue &amp; purple</string>
+    <string name="theme_red_label">Red</string>
+    <string name="theme_green_label">Green</string>
+    <string name="theme_blue_label">Blue</string>
+    <string name="theme_purple_label">Purple</string>
+    <string name="settings_section_avatar">Avatar</string>
+    <string name="settings_avatar_preview_row">Avatar</string>
+    <string name="settings_avatar_preview_subtitle">Open the full editor: face, hair, accessories, eyewear, effects and custom variants</string>
+    <string name="settings_avatar_accessory">Accessory</string>
+    <string name="avatar_accessory_none">None</string>
+    <string name="avatar_accessory_glasses">Glasses</string>
+    <string name="avatar_accessory_halo">Halo</string>
+    <string name="settings_section_sonic_tts">SonicTTS</string>
+    <string name="settings_sonic_tts_model_status">SonicTTS model</string>
+    <string name="settings_sonic_tts_model_description">Free local Supertonic voice model. Downloaded after installation and stored only on this device.</string>
+    <string name="settings_sonic_tts_model_installed">Installed</string>
+    <string name="settings_sonic_tts_model_not_installed">Not installed</string>
+    <string name="settings_sonic_tts_model_download">Download</string>
+    <string name="settings_sonic_tts_model_reinstall">Download again</string>
+    <string name="settings_sonic_tts_model_download_title">Download SonicTTS model</string>
+    <string name="settings_sonic_tts_model_download_message">LinguaCall downloads the Supertonic 3 voice model directly to this device. The APK does not contain the model.</string>
+    <string name="settings_sonic_tts_model_progress_format">%1$s / %2$s</string>
+    <string name="settings_sonic_tts_model_progress_single_format">%1$s downloaded</string>
+    <string name="settings_sonic_tts_model_ready_title">SonicTTS is ready</string>
+    <string name="settings_sonic_tts_model_ready_message">The local SonicTTS model is installed. You can now select SonicTTS on the Call screen and choose its voices in Profile.</string>
+    <string name="settings_sonic_tts_model_failed_title">SonicTTS download failed</string>
+    <string name="settings_sonic_tts_model_failed_message">The model could not be downloaded. Check your connection and try again.</string>
+
+    <!-- Task pool -->
+    <string name="settings_section_task_pool">Task pool</string>
+    <string name="settings_task_pool_description">Every exam, final exam and practice task the AI writes is kept on this device and can be served again later, so the same tasks are not paid for twice. You can also fill the pool with the tasks of the web version.</string>
+    <string name="settings_task_pool_status_format">%1$d tasks stored (%2$d active), served again %3$d times</string>
+    <string name="settings_task_pool_reuse">Reuse stored tasks</string>
+    <string name="settings_task_pool_reuse_hint">Mix tasks from the pool into new exams and practice sets</string>
+    <string name="settings_task_pool_unique">Only new tasks</string>
+    <string name="settings_task_pool_unique_hint">Never reuse; keep generating new tasks (they are still stored)</string>
+    <string name="settings_task_pool_import_file">Import tasks from a file…</string>
+    <string name="settings_task_pool_pull_d1">Download tasks from Cloudflare D1…</string>
+    <string name="settings_task_pool_clear">Clear task pool</string>
+    <string name="settings_task_pool_clear_title">Clear the task pool?</string>
+    <string name="settings_task_pool_clear_message">All stored tasks are deleted from this device. Your progress and results are not affected.</string>
+    <string name="settings_task_pool_cleared">Task pool cleared</string>
+    <string name="settings_task_pool_importing">Importing… %1$d tasks so far</string>
+    <string name="settings_task_pool_import_title">Importing tasks</string>
+    <string name="settings_task_pool_import_done_format">Imported %1$d tasks, skipped %2$d (invalid or already in the pool).</string>
+    <string name="settings_task_pool_import_failed_format">Import failed: %1$s</string>
+    <string name="settings_task_pool_d1_title">Cloudflare D1</string>
+    <string name="settings_task_pool_d1_message">Reads the tasks table of the web version\'s D1 database through Cloudflare\'s API. Create an API token with the "D1 Read" permission (Cloudflare dashboard → My Profile → API Tokens). Everything stays on this device.</string>
+    <string name="settings_task_pool_d1_account">Account ID</string>
+    <string name="settings_task_pool_d1_database">Database ID</string>
+    <string name="settings_task_pool_d1_token">API token</string>
+    <string name="settings_task_pool_d1_missing">Fill in all three fields.</string>
+    <string name="settings_task_pool_d1_download">Download</string>
+    <string name="settings_section_api">API keys</string>
+    <string name="settings_api_description">Add your own provider keys to power real AI conversations and voices. Keys are encrypted and stored only on this device.</string>
+    <string name="settings_api_key_hint">Paste API key</string>
+    <string name="settings_api_key_save">Save</string>
+    <string name="settings_api_key_saved">Key saved</string>
+    <string name="settings_api_key_clear">Remove</string>
+    <string name="settings_api_key_cleared">Key removed</string>
+    <string name="settings_api_key_show">Show key</string>
+    <string name="settings_api_key_hide">Hide key</string>
+    <string name="settings_api_model_label">Model</string>
+    <string name="settings_api_model_not_selected">Not selected</string>
+    <string name="settings_api_model_no_key">Add a key first to load its model list</string>
+    <string name="settings_api_model_loading">Loading models…</string>
+    <string name="settings_api_model_empty">This key returned no models</string>
+    <string name="settings_api_model_fetch_failed_format">Couldn\'t load models — %1$s</string>
+    <string name="settings_api_add_backup_key">+ Add backup key</string>
+    <string name="settings_api_backup_key_hint">Backup API key</string>
+    <string name="settings_api_check_connection">Check connection</string>
+    <string name="settings_api_checking">Checking…</string>
+    <string name="settings_api_check_ok_format">Connected — %1$s</string>
+    <string name="settings_api_check_failed_format">Failed — %1$s</string>
+    <string name="settings_api_no_key_to_check">Add a key first</string>
+    <string name="settings_api_region_block_title">Looks like a regional block</string>
+    <string name="settings_api_region_block_message_format">%1$s received the request but refused it because of WHERE it came from — not because of the key.\n\nProvider\'s reply: %2$s\n\nA wrong key gives a different answer than this one. If the same key works in another app on this phone, then only that app is going through your VPN/proxy: almost every proxy client on Android routes traffic per app, and a newly installed app is never added to that list automatically. Add LinguaCall to your VPN/proxy app list.\n\nQuick way to confirm: turn the VPN off completely. If the other app then fails the same way, this is exactly what\'s happening.</string>
+    <string name="action_ok">Got it</string>
+    <string name="action_continue">Continue</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_version_format">Version %1$s</string>
+    <string name="settings_reset_progress">Reset progress</string>
+    <string name="settings_reset_progress_confirm_title">Reset progress?</string>
+    <string name="settings_reset_progress_confirm_message">This clears your streak, minutes practiced, saved words, current estimated level and exercise history. This can\'t be undone.</string>
+    <string name="settings_reset_progress_done">Progress reset</string>
+
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_done">Done</string>
+    <string name="action_confirm">Reset</string>
+
+    <!-- Avatar preview screen (Settings → Avatar) -->
+    <string name="avatar_preview_title">Avatar preview</string>
+    <string name="avatar_preview_mode_label">Mode</string>
+    <string name="avatar_preview_mode_idle">Idle</string>
+    <string name="avatar_preview_mode_listening">Listening</string>
+    <string name="avatar_preview_mode_speaking">Speaking</string>
+    <string name="avatar_preview_amplitude_label">Simulated voice level — moves the pulse the same way real mic/playback audio does on a call</string>
+    <string name="avatar_preview_sleepy_section">Sleepy</string>
+    <string name="avatar_preview_sleepy_label">Sleepy (before the call has anything to say)</string>
+    <string name="avatar_preview_expression_label">Expressions</string>
+    <string name="avatar_preview_expression_hint">Curious and Confused already happen in real calls (see their own moments). The rest only exist here, to show more of what this face can do.</string>
+    <string name="avatar_preview_expression_curious">Curious</string>
+    <string name="avatar_preview_expression_confused">Confused</string>
+    <string name="avatar_preview_expression_surprised">Surprised</string>
+    <string name="avatar_preview_expression_wink">Wink</string>
+    <string name="avatar_preview_expression_playful">Playful</string>
+    <string name="avatar_preview_expression_angry">Angry</string>
+    <string name="avatar_preview_accessory_label">Accessory (shows in real calls too)</string>
+    <string name="avatar_preview_tap_section">Tap, hold or drag the avatar</string>
+    <string name="avatar_preview_tap_hint">Touch the avatar above — the hit-area here is larger than in a real call, to make testing easier. Hold and drag your finger anywhere on screen and the eyes will keep following it; lifting your finger fires the same tap reaction as a real call (face pokes vs. a plainer tap elsewhere), based on where you first touched down. What that tap would DO in a real call depends on the mode selected above.</string>
+    <string name="avatar_preview_tap_status_format">Taps registered: %1$d — %2$s</string>
+    <string name="avatar_preview_tap_status_empty">No taps yet</string>
+    <string name="avatar_preview_tap_meaning_idle">in a real call: the tutor isn\'t busy right now, so this wouldn\'t stop anything</string>
+    <string name="avatar_preview_tap_meaning_speaking">in a real call: this would cut the tutor off and start listening</string>
+    <string name="avatar_preview_tap_meaning_listening">in a real call: this would end your recording early and send what you already said</string>
+
+    <!-- Languages -->
+    <string name="language_english">English</string>
+    <string name="language_spanish">Spanish</string>
+    <string name="language_french">French</string>
+    <string name="language_german">German</string>
+    <string name="language_russian">Russian</string>
+    <string name="interface_language_system">System default</string>
+    <string name="interface_language_name_ru" translatable="false">Русский</string>
+    <string name="interface_language_name_en" translatable="false">English</string>
+
+    <!-- API providers (brand names, same in every language) -->
+    <string name="provider_openrouter" translatable="false">OpenRouter</string>
+    <string name="provider_groq" translatable="false">Groq</string>
+    <string name="provider_gemini" translatable="false">Gemini</string>
+    <string name="provider_openai" translatable="false">OpenAI</string>
+    <string name="provider_elevenlabs" translatable="false">ElevenLabs (TTS)</string>
+    <string name="provider_fish_audio" translatable="false">Fish Audio (TTS)</string>
+
+    <!-- Avatar editor -->
+    <string name="avatar_editor_title">Avatar</string>
+    <string name="avatar_editor_demo">Play all expressions</string>
+    <string name="avatar_editor_stop_demo">Stop</string>
+    <string name="avatar_editor_mode_idle">Idle</string>
+    <string name="avatar_editor_mode_listening">Listening</string>
+    <string name="avatar_editor_mode_speaking">Speaking</string>
+    <string name="avatar_editor_sleepy">Sleepy</string>
+    <string name="avatar_editor_all_expressions">Expressions</string>
+    <string name="avatar_editor_face">Face</string>
+    <string name="avatar_editor_hair">Hair</string>
+    <string name="avatar_editor_accessories">Accessories</string>
+    <string name="avatar_editor_eyewear">Eyewear</string>
+    <string name="avatar_editor_effects">Effects</string>
+    <string name="avatar_editor_customization">Item customization</string>
+    <string name="avatar_editor_close">Close</string>
+
+    <string name="avatar_editor_mode_sleep_title">Mode &amp; sleep</string>
+    <string name="avatar_editor_mode_sleep_summary">Idle, listening or speaking · voice level · sleep</string>
+    <string name="avatar_editor_amplitude_hint">Simulated voice level — moves the pulse like real mic/playback audio during a call</string>
+    <string name="avatar_editor_sleepy_label">Sleepy (before the tutor has anything to say)</string>
+    <string name="avatar_editor_sleepy_hint">While asleep, normal animations are disabled and only sleep animations are available. Sleep masks remove eyewear while the avatar sleeps.</string>
+    <string name="avatar_editor_face_title">Resting face</string>
+    <string name="avatar_editor_face_summary">Resting face: presets or your own eyes, mouth, brows and cheeks</string>
+    <string name="avatar_editor_face_hint">The face keeps blinking and looking around; the mouth moves while speaking and expressions return to it.</string>
+    <string name="avatar_editor_expressions_title">Expressions</string>
+    <string name="avatar_editor_expressions_summary">Emotions and reactions · play all in sequence</string>
+    <string name="avatar_editor_expressions_hint">Each reaction blends through preparation, action, hold and return. Rapid presses blend from the current pose.</string>
+    <string name="avatar_editor_hair_title">Hair</string>
+    <string name="avatar_editor_hair_summary">Hairstyles and color variants</string>
+    <string name="avatar_editor_hair_hint">Hair combines with headwear, masks, eyewear and effects; strands sway with movement.</string>
+    <string name="avatar_editor_accessories_title">Headwear</string>
+    <string name="avatar_editor_accessories_summary">Ears, horns, hats, hoods and decorations</string>
+    <string name="avatar_editor_accessories_hint">One at a time; they react to voice and expressions and layer with hair. Colors and details are in the item editor.</string>
+    <string name="avatar_editor_hands_title">Hands</string>
+    <string name="avatar_editor_hands_summary">Static hand poses, always visible</string>
+    <string name="avatar_editor_hands_design">Design</string>
+    <string name="avatar_editor_hands_pose">Pose</string>
+    <string name="avatar_editor_hands_hint">Hands stay on screen and live with the avatar: they breathe, gesture while it speaks, react to emotions and rest while it sleeps. Expressions with their own hands borrow them for a moment. Touch them: a tap on a glove is a high five, hold and drag a glove to pull it (two fingers move both hands at once), hold anywhere else and a hand reaches for your finger. Glove colors are in the item editor.</string>
+    <string name="avatar_editor_neck_title">Neck</string>
+    <string name="avatar_editor_neck_summary">Scarf, snood and collars</string>
+    <string name="avatar_editor_neck_hint">A separate slot, so a scarf goes with a hat and a collar with horns. They turn with the head, the scarf end and the bell swing, knitted pieces puff with the voice.</string>
+    <string name="avatar_editor_mask_title">Masks &amp; mustaches</string>
+    <string name="avatar_editor_mask_summary">Face masks and mustaches — one at a time</string>
+    <string name="avatar_editor_mask_hint">Combine with hair, headwear and eyewear.</string>
+    <string name="avatar_editor_eyewear_title">Eyewear</string>
+    <string name="avatar_editor_eyewear_summary">Everyday and unusual eyewear</string>
+    <string name="avatar_editor_eyewear_hint">A separate slot that combines with any headwear.</string>
+    <string name="avatar_editor_effects_title">Effects</string>
+    <string name="avatar_editor_effects_summary">Sparkles, hearts, snow and other particles</string>
+    <string name="avatar_editor_effects_hint">A separate slot that combines with everything; particles react to expressions.</string>
+    <string name="avatar_editor_editor_title">Item editor</string>
+    <string name="avatar_editor_editor_summary">Colors and layers, custom variants, export and import</string>
+    <string name="avatar_editor_taps_title">Touches</string>
+    <string name="avatar_editor_taps_summary">Tap, hold or drag on the avatar</string>
+    <string name="avatar_editor_taps_hint">The touch area is enlarged for testing. Hold and drag to make the eyes follow your finger. With hands on: tap a glove for a high five, drag a glove to pull it and use two fingers to move both at once, hold elsewhere and the nearest hand reaches for your finger; a poke on the face gets rubbed.</string>
+
+    <string name="home_tts_service_row_title">TTS Service</string>
+    <string name="home_tts_service_sonic">SonicTTS (free, on-device)</string>
+    <string name="home_tts_service_fish">Fish Audio</string>
+    <string name="home_tts_service_elevenlabs">ElevenLabs</string>
+    <string name="home_tts_service_sonic_settings_hint">SonicTTS is selected. Download its model in Settings before starting a SonicTTS call.</string>
+    <string name="home_tts_service_picker_hint">Choose which service speaks the tutor during calls.</string>
+    <string name="home_tts_service_sonic_unavailable">Download the SonicTTS model in Settings first, or choose Fish Audio.</string>
+    <string name="home_teacher_mode_row_title">Teacher mode</string>
+    <string name="home_teacher_mode_row_subtitle">Teaches, corrects and guides you during the call</string>
+
+
+    <!-- Provider links, model rotation, model log, clear all keys -->
+    <string name="settings_api_get_key">Get API key ↗</string>
+    <string name="settings_api_clear_all">Clear all my keys</string>
+    <string name="settings_api_clear_all_title">Clear all keys?</string>
+    <string name="settings_api_clear_all_message">Every API key, backup key, saved model choice and Cloudflare credential on this device will be removed. This cannot be undone.</string>
+    <string name="settings_api_clear_all_done">All keys removed</string>
+    <string name="rotation_row_label">Model rotation</string>
+    <string name="rotation_value_off">Off</string>
+    <string name="rotation_value_on_format">On · %1$d models</string>
+    <string name="rotation_title_format">%1$s models</string>
+    <string name="rotation_dev_hint">Models are tried from the top. When one is unavailable, overloaded or out of quota, the next one answers. Type a new model id the day it is released. Off keeps the single model chosen above.</string>
+    <string name="rotation_enable">Rotate through these models</string>
+    <string name="rotation_empty">No models yet.</string>
+    <string name="rotation_move_up">Move up</string>
+    <string name="rotation_move_down">Move down</string>
+    <string name="rotation_invalid_id">Not a valid model id</string>
+    <string name="rotation_add_hint">Model id, e.g. gemini-3.9-flash</string>
+    <string name="rotation_add">Add</string>
+    <string name="rotation_pick_from_list">Pick from the provider\'s list…</string>
+    <string name="rotation_no_catalog">No model list available. Type a model id above.</string>
+    <string name="rotation_order_label">ORDER (TOP IS TRIED FIRST)</string>
+    <string name="modellog_row_label">Model log</string>
+    <string name="modellog_row_description">Which models answered your AI requests on this device, including the ones that failed before the rotation moved on. Stored only on this device.</string>
+    <string name="modellog_open">Open model log</string>
+    <string name="modellog_title">Model log</string>
+    <string name="modellog_empty">No requests yet.</string>
+    <string name="modellog_clear">Clear</string>
+    <string name="modellog_ok">OK</string>
+    <string name="modellog_failed">Failed</string>
+    <string name="modellog_purpose_call">Call</string>
+    <string name="modellog_purpose_practice">Practice</string>
+    <string name="modellog_purpose_assessment">Level check</string>
+    <string name="modellog_purpose_exam">Exam</string>
+    <string name="modellog_purpose_writing">Writing check</string>
+
+    <!-- Call: closing lines, why a call stopped, post-call notes -->
+    <string name="call_wrapup_closing">That’s all for now — thank you! I’ll go over our conversation and get everything ready for you.</string>
+    <string name="call_ended_early_title">The call ended</string>
+    <string name="call_ended_reason_format">Why: %1$s</string>
+    <string name="call_ended_limit">The time for this call is up.</string>
+    <string name="call_results_ready">Your level estimate and practice exercises are ready.</string>
+    <string name="practice_auto_failed_format">Your exercises could not be prepared automatically: %1$s. Open a section and tap Generate.</string>
+    <string name="practice_assessment_failed_format">The level estimate after your call could not be made: %1$s. You can still generate exercises in any section.</string>
+    <string name="language_thai">Thai</string>
+    <string name="language_indonesian">Indonesian</string>
+    <string name="language_malay">Malay</string>
+    <string name="interface_language_name_th" translatable="false">ไทย</string>
+    <string name="interface_language_name_id" translatable="false">Bahasa Indonesia</string>
+    <string name="interface_language_name_ms" translatable="false">Bahasa Melayu</string>
+
+    <string name="avatar_editor_look_title">Body &amp; aura</string>
+    <string name="avatar_editor_look_summary">Free colours for the glow and the body</string>
+    <string name="avatar_editor_look_hint">Tap a row to pick a colour; "Default" returns it to the accent theme. Saved with the avatar.</string>
+    <string name="avatar_editor_look_aura_bright">Aura, bright</string>
+    <string name="avatar_editor_look_aura_soft">Aura, soft</string>
+    <string name="avatar_editor_look_body">Body</string>
+    <string name="avatar_editor_look_default">Default</string>
+
+    <string name="avatar_anim_my">My animations</string>
+    <string name="avatar_anim_import">Paste JSON…</string>
+    <string name="avatar_anim_import_hint">Animations written by an AI. They stay on this device.</string>
+    <string name="avatar_anim_import_title">Import animations</string>
+    <string name="avatar_anim_import_message">JSON of animations, for example written by an AI.</string>
+    <string name="avatar_anim_import_placeholder">Paste the JSON here</string>
+    <string name="avatar_anim_import_add">Add</string>
+    <string name="avatar_anim_added_one_format">Added “%1$s”</string>
+    <string name="avatar_anim_added_many_format">Added %1$d animations</string>
+    <string name="avatar_anim_notes_title_none">Nothing was added</string>
+    <string name="avatar_anim_notes_title_some_format">Added %1$d, with notes</string>
+    <string name="avatar_anim_notes_message">You can copy this and send it back to the AI.</string>
+    <string name="avatar_anim_notes_fix">Please fix these and send the complete JSON again:</string>
+    <string name="avatar_anim_notes_warnings">Notes (imported anyway, but these probably do not do what was intended):</string>
+    <string name="avatar_anim_json_error_title">Could not read the JSON</string>
+    <string name="avatar_anim_copy">Copy</string>
+    <string name="avatar_anim_copied">Copied</string>
+    <string name="avatar_anim_delete_title_format">Delete “%1$s”?</string>
+    <string name="avatar_anim_delete_message">It is only on this device.</string>
+    <string name="avatar_anim_dropped_format">⚠ %1$d saved animation(s) could not be read: %2$s</string>
+    <string name="avatar_anim_tap_hint">Tap a name to test it; ✕ deletes it.</string>
+    <string name="avatar_editor_preview">Preview</string>
+    <string name="avatar_editor_edit">Edit</string>
+    <string name="rotation_search_hint">Search or type a model id</string>
+    <string name="rotation_add_typed_format">Add "%1$s"</string>
+    <string name="rotation_no_match">No matching models.</string>
+    <string name="rotation_models_label">ALL MODELS — TAP TO ADD OR REMOVE</string>
+    <string name="rotation_enable_on">On: the models below are tried in order.</string>
+    <string name="rotation_enable_off">Off: only the single model chosen in Settings is used.</string>
+    <string name="rotation_need_one">Add at least one model.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Brand mascot: the same two "eyes" used on the in-call avatar. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,49 L36,59 A8,8 0 0 1 52,59 L52,49 A8,8 0 0 0 36,49 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,49 L56,59 A8,8 0 0 1 72,59 L72,49 A8,8 0 0 0 56,49 Z" />
+</vector>

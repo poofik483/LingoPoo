@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg">
+
+    <ImageView
+        android:id="@+id/heroBackground"
+        android:layout_width="0dp"
+        android:layout_height="380dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_home_hero"
+        android:contentDescription="@null"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollRoot"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/homeContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingBottom="@dimen/spacing_l">
+
+            <TextView
+                android:id="@+id/homeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:text="@string/home_title"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/homeSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                tools:text="Practice English on a live call with your AI tutor" />
+
+            <!-- What this call will be: the shape of the conversation. -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/home_call_setup_section_title"
+                android:textAppearance="@style/TextAppearance.LinguaCall.SectionLabel"
+                android:textColor="@color/text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowTargetLanguage"
+                    style="@style/HomeRow"
+                    android:background="@drawable/bg_ripple_home_row_top">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_globe_small"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/settings_target_language" />
+
+                    <TextView
+                        android:id="@+id/homeTargetLanguageValue"
+                        style="@style/HomeRowValue"
+                        tools:text="English 🇬🇧" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowExplanationLanguage"
+                    style="@style/HomeRow">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_explain_bubbles"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/settings_explanation_language" />
+
+                    <TextView
+                        android:id="@+id/homeExplanationLanguageValue"
+                        style="@style/HomeRowValue"
+                        tools:text="Russian 🇷🇺" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowScenario"
+                    style="@style/HomeRow">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_book"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/home_scenario_row_title" />
+
+                    <TextView
+                        android:id="@+id/homeScenarioValue"
+                        style="@style/HomeRowValue"
+                        tools:text="Small talk" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowAiService"
+                    style="@style/HomeRow"
+                    android:background="@drawable/bg_ripple_home_row_bottom">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_key"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/home_ai_service_row_title" />
+
+                    <TextView
+                        android:id="@+id/homeAiServiceValue"
+                        style="@style/HomeRowValue"
+                        tools:text="OpenRouter" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Who the tutor is while that conversation happens. -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/home_tutor_section_title"
+                android:textAppearance="@style/TextAppearance.LinguaCall.SectionLabel"
+                android:textColor="@color/text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_card"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowPersonality"
+                    style="@style/HomeRow"
+                    android:background="@drawable/bg_ripple_home_row_top">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_face"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/home_personality_row_title" />
+
+                    <TextView
+                        android:id="@+id/homePersonalityValue"
+                        style="@style/HomeRowValue"
+                        tools:text="Friendly" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowCorrectionStyle"
+                    style="@style/HomeRow">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_tune"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/home_corrections_row_title" />
+
+                    <TextView
+                        android:id="@+id/homeCorrectionStyleValue"
+                        style="@style/HomeRowValue"
+                        tools:text="Balanced" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowTtsService"
+                    style="@style/HomeRow">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_play"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <TextView
+                        style="@style/HomeRowTitle"
+                        android:text="@string/home_tts_service_row_title" />
+
+                    <TextView
+                        android:id="@+id/homeTtsServiceValue"
+                        style="@style/HomeRowValue"
+                        tools:text="SonicTTS (free, on-device)" />
+
+                    <ImageView
+                        style="@style/HomeRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowTeacherMode"
+                    style="@style/HomeRow">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_book"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_teacher_mode_row_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/home_teacher_mode_row_subtitle"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchTeacherMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:focusable="false"
+                        app:track="@drawable/switch_track"
+                        android:thumb="@drawable/switch_thumb_circle"
+                        app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                        app:thumbTint="@null"
+                        android:thumbTint="@null" />
+                </LinearLayout>
+
+                <View style="@style/HomeRowDivider" />
+
+                <LinearLayout
+                    android:id="@+id/rowLiveHints"
+                    style="@style/HomeRow"
+                    android:background="@drawable/bg_ripple_home_row_bottom">
+
+                    <ImageView
+                        style="@style/HomeRowIcon"
+                        android:src="@drawable/ic_bulb"
+                        android:contentDescription="@null"
+                        app:tint="?attr/appAccentBright" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_live_hints_row_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/home_live_hints_row_subtitle"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchLiveHints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:focusable="false"
+                        app:track="@drawable/switch_track"
+                        android:thumb="@drawable/switch_thumb_circle"
+                        app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                        app:thumbTint="@null"
+                        android:thumbTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/homeLevelLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                tools:text="Target: A1 · Beginner" />
+
+            <!-- Hidden until an assessment exists — see HomeFragment.refreshDynamicText. -->
+            <TextView
+                android:id="@+id/homeCurrentLevelLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="Estimated: B2 · Approx. IELTS 6.0"
+                tools:visibility="visible" />
+
+            <FrameLayout
+                android:id="@+id/callButtonContainer"
+                android:layout_width="@dimen/call_button_size"
+                android:layout_height="@dimen/call_button_size"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_s">
+
+                <com.linguacall.app.ui.home.CallSoundButton
+                    android:id="@+id/callSoundButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <ImageView
+                    android:id="@+id/callButton"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_call_center"
+                    android:contentDescription="@string/home_call_button_content_description"
+                    android:clickable="true"
+                    android:elevation="6dp"
+                    android:focusable="true"
+                    android:foreground="@drawable/ripple_circle"
+                    android:padding="22dp"
+                    android:src="@drawable/ic_nav_call"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/homeCallButtonHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="2dp"
+                android:text="@string/home_call_button_hint"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

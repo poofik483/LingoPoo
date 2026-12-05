@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home rows are clipped by their rounded parent card. Keep the row ripple
+     square so it fills the whole row; the parent supplies the outer corners. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33808080">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

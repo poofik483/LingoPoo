@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.LinguaCall" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="appAccent">@color/accent</item>
+        <item name="appAccentDeep">@color/accent_violet</item>
+        <item name="appAccentMid">@color/accent_magenta</item>
+        <item name="appAccentBright">@color/accent</item>
+        <item name="appAccentLight">@color/accent_cyan</item>
+        <item name="appAccentRipple">@color/theme_default_ripple</item>
+        <item name="appFillStart">@color/fill_default_start</item>
+        <item name="appFillMid">@color/fill_default_mid</item>
+        <item name="appFillEnd">@color/fill_default_end</item>
+        <item name="appAccentWash">#175EB5F7</item>
+        <item name="appAccentLine">#525EB5F7</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/accent_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent_violet</item>
+        <item name="colorSecondaryVariant">@color/accent_magenta</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="colorSurface">@color/surface_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/surface_bg</item>
+        <item name="android:navigationBarColor">@color/surface_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:navigationBarDividerColor" tools:targetApi="28">@color/surface_stroke</item>
+        <item name="fontFamily">sans-serif</item>
+        <!--
+            The launch window is drawn *before* this process starts, so it
+            resolves day/night from the device — it cannot know the saved
+            Background setting, which is why cold start flashed the wrong
+            colours. windowDisablePreview removes that window on API < 31;
+            from 31 it is ignored, because the SplashScreen API replaced
+            it, so that one needs its own fixed colour below.
+
+            The splash colour can be day/night-aware again because
+            UiModeManager.setApplicationNightMode (see applyAppBackground)
+            now tells the platform which mode this app wants, so the launch
+            window resolves the same values/ vs values-night/ the app does.
+        -->
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/surface_bg</item>
+        <item name="alertDialogTheme">@style/CustomAlertDialog</item>
+        <item name="materialAlertDialogTheme">@style/CustomAlertDialog</item>
+    </style>
+
+    <!-- Full-screen editor pages (a Dialog filling the screen, like the web's). -->
+    <style name="Theme.LinguaCall.Page" parent="Theme.LinguaCall">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/surface_bg</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <!-- Экран звонка и главный экран (набор звонка) всегда рисуются на
+         тёмном "холсте" — как и в большинстве звонковых приложений,
+         независимо от системной темы устройства. -->
+    <style name="Theme.LinguaCall.Call" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="appAccent">@color/accent</item>
+        <item name="appAccentDeep">@color/accent_violet</item>
+        <item name="appAccentMid">@color/accent_magenta</item>
+        <item name="appAccentBright">@color/accent</item>
+        <item name="appAccentLight">@color/accent_cyan</item>
+        <item name="appAccentRipple">@color/theme_default_ripple</item>
+        <item name="appFillStart">@color/fill_default_start</item>
+        <item name="appFillMid">@color/fill_default_mid</item>
+        <item name="appFillEnd">@color/fill_default_end</item>
+        <item name="appAccentWash">#175EB5F7</item>
+        <item name="appAccentLine">#525EB5F7</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorSecondary">@color/accent_violet</item>
+        <item name="android:colorBackground">@color/call_canvas</item>
+        <item name="colorSurface">@color/call_canvas</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/call_canvas</item>
+        <item name="android:navigationBarColor">@color/call_canvas</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="alertDialogTheme">@style/CustomAlertDialog.Call</item>
+        <item name="materialAlertDialogTheme">@style/CustomAlertDialog.Call</item>
+    </style>
+
+    <!--
+        Accent themes, applied per-Activity with Theme.applyStyle (see
+        Activity.applyAccentThemeOverlay) rather than in the manifest,
+        because the choice is a runtime setting. Overriding colorPrimary/
+        colorSecondary alongside appAccent is what makes Material's own
+        widgets — switches, dialog buttons, text selection — follow along
+        instead of staying blue.
+    -->
+    <style name="ThemeOverlay.LinguaCall.Accent.Default" parent="">
+        <item name="appAccent">@color/accent</item>
+        <item name="appAccentDeep">@color/accent_violet</item>
+        <item name="appAccentMid">@color/accent_magenta</item>
+        <item name="appAccentBright">@color/accent</item>
+        <item name="appAccentLight">@color/accent_cyan</item>
+        <item name="appAccentRipple">@color/theme_default_ripple</item>
+        <item name="appFillStart">@color/fill_default_start</item>
+        <item name="appFillMid">@color/fill_default_mid</item>
+        <item name="appFillEnd">@color/fill_default_end</item>
+        <item name="appAccentWash">#175EB5F7</item>
+        <item name="appAccentLine">#525EB5F7</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorSecondary">@color/accent_violet</item>
+    </style>
+
+    <style name="ThemeOverlay.LinguaCall.Accent.Blue" parent="">
+        <item name="appAccent">@color/theme_blue_bright</item>
+        <item name="appAccentDeep">@color/theme_blue_deep</item>
+        <item name="appAccentMid">@color/theme_blue_mid</item>
+        <item name="appAccentBright">@color/theme_blue_bright</item>
+        <item name="appAccentLight">@color/theme_blue_light</item>
+        <item name="appAccentRipple">@color/theme_blue_ripple</item>
+        <item name="appFillStart">@color/theme_blue_bright</item>
+        <item name="appFillMid">@color/theme_blue_bright</item>
+        <item name="appFillEnd">@color/theme_blue_bright</item>
+        <item name="appAccentWash">#175EB5F7</item>
+        <item name="appAccentLine">#525EB5F7</item>
+        <item name="colorPrimary">@color/theme_blue_bright</item>
+        <item name="colorSecondary">@color/theme_blue_mid</item>
+    </style>
+
+    <style name="ThemeOverlay.LinguaCall.Accent.Purple" parent="">
+        <item name="appAccent">@color/theme_purple_bright</item>
+        <item name="appAccentDeep">@color/theme_purple_deep</item>
+        <item name="appAccentMid">@color/theme_purple_mid</item>
+        <item name="appAccentBright">@color/theme_purple_bright</item>
+        <item name="appAccentLight">@color/theme_purple_light</item>
+        <item name="appAccentRipple">@color/theme_purple_ripple</item>
+        <item name="appFillStart">@color/theme_purple_bright</item>
+        <item name="appFillMid">@color/theme_purple_bright</item>
+        <item name="appFillEnd">@color/theme_purple_bright</item>
+        <item name="appAccentWash">#17A855F7</item>
+        <item name="appAccentLine">#52A855F7</item>
+        <item name="colorPrimary">@color/theme_purple_bright</item>
+        <item name="colorSecondary">@color/theme_purple_mid</item>
+    </style>
+
+    <style name="ThemeOverlay.LinguaCall.Accent.Red" parent="">
+        <item name="appAccent">@color/theme_red_bright</item>
+        <item name="appAccentDeep">@color/theme_red_deep</item>
+        <item name="appAccentMid">@color/theme_red_mid</item>
+        <item name="appAccentBright">@color/theme_red_bright</item>
+        <item name="appAccentLight">@color/theme_red_light</item>
+        <item name="appAccentRipple">@color/theme_red_ripple</item>
+        <item name="appFillStart">@color/theme_red_bright</item>
+        <item name="appFillMid">@color/theme_red_bright</item>
+        <item name="appFillEnd">@color/theme_red_bright</item>
+        <item name="appAccentWash">#17F05252</item>
+        <item name="appAccentLine">#52F05252</item>
+        <item name="colorPrimary">@color/theme_red_bright</item>
+        <item name="colorSecondary">@color/theme_red_mid</item>
+    </style>
+
+    <style name="ThemeOverlay.LinguaCall.Accent.Green" parent="">
+        <item name="appAccent">@color/theme_green_bright</item>
+        <item name="appAccentDeep">@color/theme_green_deep</item>
+        <item name="appAccentMid">@color/theme_green_mid</item>
+        <item name="appAccentBright">@color/theme_green_bright</item>
+        <item name="appAccentLight">@color/theme_green_light</item>
+        <item name="appAccentRipple">@color/theme_green_ripple</item>
+        <item name="appFillStart">@color/theme_green_bright</item>
+        <item name="appFillMid">@color/theme_green_bright</item>
+        <item name="appFillEnd">@color/theme_green_bright</item>
+        <item name="appAccentWash">#1734D399</item>
+        <item name="appAccentLine">#5234D399</item>
+        <item name="colorPrimary">@color/theme_green_bright</item>
+        <item name="colorSecondary">@color/theme_green_mid</item>
+    </style>
+
+</resources>

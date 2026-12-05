@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Same structure as the main project's activity_avatar_preview.xml
+    (Settings → Avatar → "Проверить анимации аватара") — just the
+    avatar plus its controls, nothing call-screen-specific. Top/bottom
+    system-bar insets are applied in code (see AvatarActivity and
+    common/SystemBarInsets.kt) exactly like every other screen in the
+    main project, so the top bar clears the status bar and the bottom
+    of the controls panel clears the navigation bar under edge-to-edge.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/labRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/call_canvas"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/labTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingTop="@dimen/spacing_m">
+
+        <ImageView
+            android:id="@+id/labBackButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/ripple_circle"
+            android:clickable="true"
+            android:contentDescription="@android:string/cancel"
+            android:focusable="true"
+            android:padding="9dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/avatar_editor_title"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Balances the back button so the title stays visually centered — same trick as activity_avatar_preview.xml. -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+    </LinearLayout>
+
+    <!-- Layout variants (A·Live, B·Item, C·Avatar, D·Classic) -->
+    <LinearLayout
+        android:id="@+id/labLayoutBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_l"
+        android:paddingTop="4dp">
+
+        <LinearLayout
+            android:id="@+id/labLayoutSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/labStage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.linguacall.app.avatar.ui.CallAvatarView
+            android:id="@+id/labAvatarView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
+
+        <LinearLayout
+            android:id="@+id/labPreviewButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_lab_preview"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="8dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_eye"
+                app:tint="?attr/appAccent" />
+
+            <TextView
+                android:id="@+id/labPreviewText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/avatar_editor_preview"
+                android:textColor="?attr/appAccent"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/labTabsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/spacing_l"
+        android:paddingVertical="8dp"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/labTabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/labControlsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <!-- Every child with a "section:<key>" tag is a collapsible card: header (title, summary, chevron) + body.
+             AvatarActivity.setupSections wires them and remembers which ones are open. -->
+        <LinearLayout
+            android:id="@+id/labControlsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_l"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xl">
+
+            <!-- Режим и сон -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:mode">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_mode_sleep_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_mode_sleep_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/labModeIdle"
+                            style="@style/SettingsSegmentButton"
+                            android:text="@string/avatar_editor_mode_idle" />
+
+                        <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                        <TextView
+                            android:id="@+id/labModeListening"
+                            style="@style/SettingsSegmentButton"
+                            android:text="@string/avatar_editor_mode_listening" />
+
+                        <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                        <TextView
+                            android:id="@+id/labModeSpeaking"
+                            style="@style/SettingsSegmentButton"
+                            android:text="@string/avatar_editor_mode_speaking" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_m"
+                        android:text="@string/avatar_editor_amplitude_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <SeekBar
+                        android:id="@+id/labAmplitudeSeekBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        android:progress="55" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_s"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SettingsRowTitle"
+                            android:text="@string/avatar_editor_sleepy_label" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/labSleepySwitch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:track="@drawable/switch_track"
+                            android:thumb="@drawable/switch_thumb_circle"
+                            app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                            app:thumbTint="@null"
+                            android:thumbTint="@null" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:text="@string/avatar_editor_sleepy_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Статичный вид -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:face">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_face_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_face_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_face_hint" />
+
+                    <!-- Generated in AvatarActivity from AvatarFacePresets and AvatarFace parts. -->
+                    <LinearLayout
+                        android:id="@+id/labFaceGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Анимации -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:expressions">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_expressions_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_expressions_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_expressions_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from CallAvatarView.Expression. -->
+                    <LinearLayout
+                        android:id="@+id/labExpressionGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <View android:layout_width="1dp" android:layout_height="@dimen/spacing_s" />
+
+                    <TextView
+                        android:id="@+id/labExpressionDemo"
+                        style="@style/SettingsSegmentButton"
+                        android:layout_width="match_parent"
+                        android:layout_weight="0"
+                        android:text="@string/avatar_editor_demo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Волосы -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:hair">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_hair_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_hair_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_hair_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarHair. -->
+                    <LinearLayout
+                        android:id="@+id/labHairGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- На голове -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:head">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_accessories_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_accessories_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_accessories_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarAccessory. -->
+                    <LinearLayout
+                        android:id="@+id/labAccessoryGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- На шее -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:neck">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_neck_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_neck_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_neck_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarNeck. -->
+                    <LinearLayout
+                        android:id="@+id/labNeckGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Руки и туловище -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:hands">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_hands_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_hands_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_hands_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarHands. -->
+                    <LinearLayout
+                        android:id="@+id/labHandsGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Маски и усы -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:masks">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_mask_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_mask_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_mask_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarMask. -->
+                    <LinearLayout
+                        android:id="@+id/labMaskGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Очки -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:eyewear">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_eyewear_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_eyewear_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_eyewear_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarEyewear. -->
+                    <LinearLayout
+                        android:id="@+id/labEyewearGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Эффекты -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:effects">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_effects_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_effects_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_effects_hint" />
+
+                    <!-- Buttons are generated in AvatarActivity from AvatarEffect. -->
+                    <LinearLayout
+                        android:id="@+id/labEffectGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Тело и аура -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:look">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_look_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_look_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        style="@style/LabSectionHint"
+                        android:text="@string/avatar_editor_look_hint" />
+
+                    <!-- Rows are generated in AvatarActivity (buildLookSection). -->
+                    <LinearLayout
+                        android:id="@+id/labLookRows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Редактор предметов -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:editor">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_editor_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_editor_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <!-- Built in code by lab/ItemEditorPanel: slot tabs, colors, layers, size (effects), save / export. -->
+                    <LinearLayout
+                        android:id="@+id/labEditorPanel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Касания -->
+            <LinearLayout
+                style="@style/LabSection"
+                android:tag="section:touch">
+
+                <LinearLayout style="@style/LabSectionHeader">
+
+                    <LinearLayout style="@style/LabSectionTexts">
+
+                        <TextView
+                            style="@style/LabSectionTitle"
+                            android:text="@string/avatar_editor_taps_title" />
+
+                        <TextView
+                            style="@style/LabSectionSummary"
+                            android:text="@string/avatar_editor_taps_summary" />
+                    </LinearLayout>
+
+                    <ImageView style="@style/LabSectionArrow" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/LabSectionBody">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/avatar_editor_taps_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/labTapStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_s"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:id="@+id/labDoneBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/spacing_l"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/labDoneButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_lab_done"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/action_done"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+</LinearLayout>

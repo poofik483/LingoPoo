@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Like voicetts: the selected tab is shown ONLY by tinting its icon
+     and label (see MainActivity.updateNavHighlight) — no persistent
+     background/pill behind it. This drawable only supplies the press
+     ripple, masked to rounded corners instead of the item's full sharp
+     rectangle (?attr/selectableItemBackground's old look). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/appAccentRipple">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/white" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</ripple>

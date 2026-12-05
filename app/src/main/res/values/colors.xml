@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Основной акцент приложения — тот же синий, что и в опорном
+         проекте, чтобы бренд не терялся при переходе на новый дизайн. -->
+    <color name="accent">#5EB5F7</color>
+    <color name="fill_default_start">#5B8DEF</color>
+    <color name="fill_default_mid">#8B5CF6</color>
+    <color name="fill_default_end">#C74FC0</color>
+    <color name="accent_dark">#3B82F6</color>
+
+    <!-- Неоновая пара для звонка и аватара — вдохновлено референсным
+         скрином (светящийся фиолетово-розовый блик + кольцо вызова). -->
+    <color name="accent_violet">#8B5CF6</color>
+    <color name="accent_magenta">#D946B4</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_amber">#F5B93D</color>
+
+    <!-- Accent themes (see model/AccentTheme.kt). Four stops each, deep ->
+         light, used for the call button's halo, its orb fill and the
+         avatar's glow so one choice re-tints all three together. -->
+    <color name="theme_default_light">#7FCBFF</color>
+    <!-- Top of the Call tab's hero wash, fading down into call_canvas. -->
+    <color name="theme_default_hero">#E7E0FA</color>
+    <color name="theme_blue_hero">#DCEBFF</color>
+    <color name="theme_purple_hero">#EDE0FB</color>
+    <color name="theme_green_hero">#DCF5EA</color>
+    <color name="theme_red_hero">#FBE0E3</color>
+
+    <!-- Base tone for the avatar's gloves when no colour has been picked
+         for them by hand. theme_default_glove is the exact violet the
+         gloves always had, so the Default theme is unchanged. -->
+    <color name="theme_default_glove">#A78BFA</color>
+    <color name="theme_blue_glove">#5B9BF8</color>
+    <color name="theme_purple_glove">#A855F7</color>
+    <color name="theme_green_glove">#4ADE9E</color>
+    <color name="theme_red_glove">#F87171</color>
+
+    <color name="theme_blue_deep">#16327A</color>
+    <color name="theme_blue_mid">#2563EB</color>
+    <color name="theme_blue_bright">#5EB5F7</color>
+    <color name="theme_blue_light">#9BD9FF</color>
+
+    <color name="theme_purple_deep">#3B1173</color>
+    <color name="theme_purple_mid">#7C3AED</color>
+    <color name="theme_purple_bright">#A855F7</color>
+    <color name="theme_purple_light">#D8B4FE</color>
+
+    <color name="theme_green_deep">#0B3B2B</color>
+    <color name="theme_green_mid">#0F9D6E</color>
+    <color name="theme_green_bright">#34D399</color>
+    <color name="theme_green_light">#A7F3D0</color>
+
+    <color name="theme_red_deep">#5B1212</color>
+    <color name="theme_red_mid">#DC2626</color>
+    <color name="theme_red_bright">#F05252</color>
+    <color name="theme_red_light">#FCA5A5</color>
+
+    <!-- Тёмный "звонковый" холст — те же значения, что и тёмная тема
+         опорного проекта (dark_blue/dark_cardView), экран звонка и
+         главная всегда рисуются на нём, независимо от системной темы,
+         как в большинстве звонковых приложений. -->
+    <color name="call_canvas">#11151D</color>
+    <color name="call_canvas_elevated">#181E28</color>
+    <color name="call_surface">#1A202A</color>
+    <color name="call_divider">#252D3A</color>
+    <color name="call_text_secondary">#8A93AC</color>
+
+    <!-- Светлая тема (по умолчанию) для чата/настроек -->
+    <!-- Page slightly grey, cards white: the reverse (white page, #F3F5FB
+         cards) left cards almost invisible against their own background. -->
+    <color name="surface_bg">#EDF0F7</color>
+    <color name="surface_card">@color/white</color>
+    <!-- Card outline. A white card on a near-white page is invisible
+         without one, and it is deliberately stronger than
+         surface_stroke, which only has to separate rows *inside* a card. -->
+    <color name="card_stroke">#D3DAE8</color>
+    <color name="surface_stroke">#E2E6EF</color>
+    <color name="text_primary">#1C2233</color>
+    <color name="text_secondary">#6B7A99</color>
+    <color name="text_hint">#9AA2B2</color>
+
+    <color name="status_success">#34C759</color>
+    <color name="status_error">#FF3B30</color>
+    <color name="status_warning">#FF9F0A</color>
+
+    <!-- Пузыри практики (чат) -->
+    <color name="bubble_tutor_bg">@color/surface_card</color>
+    <color name="bubble_tutor_stroke">@color/surface_stroke</color>
+    <color name="bubble_user_bg">@color/accent</color>
+    <color name="bubble_user_text">@color/white</color>
+
+    <color name="chip_bg">@color/surface_card</color>
+    <color name="chip_bg_selected">@color/accent</color>
+    <color name="chip_text">@color/text_secondary</color>
+    <color name="chip_text_selected">@color/white</color>
+
+    <color name="bottom_nav_bg">@color/surface_bg</color>
+    <color name="bottom_nav_selected">@color/accent</color>
+    <color name="bottom_nav_unselected">@color/text_hint</color>
+    <color name="bottom_nav_selected_bg">#265EB5F7</color>
+    <color name="nav_ripple_color">#335EB5F7</color>
+
+    <!-- Press ripples, one per accent theme. A ripple needs a colour
+         with alpha baked in, which an ?attr reference to the plain
+         accent cannot express. -->
+    <color name="theme_default_ripple">#335EB5F7</color>
+    <color name="theme_blue_ripple">#335EB5F7</color>
+    <color name="theme_purple_ripple">#33A855F7</color>
+    <color name="theme_green_ripple">#3334D399</color>
+    <color name="theme_red_ripple">#33F05252</color>
+
+    <!-- Switch (toggle) styling, ported from TestSmartLighto3's pattern -->
+    <color name="switch_track_on">@color/accent</color>
+    <color name="switch_track_off">#D9DEE8</color>
+    <color name="switch_thumb_color">@color/white</color>
+
+</resources>

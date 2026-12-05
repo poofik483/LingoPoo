@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        The app's "active" colour: selected rows and chips, switches, the
+        bottom nav's current tab, dialog buttons, links. Read as
+        ?attr/appAccent rather than @color/accent so the accent-theme
+        overlays (see themes.xml) can swap it for the whole Activity,
+        dialogs included, instead of every screen having to re-tint itself.
+    -->
+    <attr name="appAccent" format="color" />
+
+    <!--
+        The accent theme's four stops, deep -> light. Exposed as attributes
+        so layouts can tint from the palette directly: the Call tab's row
+        icons used to be a fixed rainbow (cyan/violet/amber/magenta) that
+        ignored the theme entirely.
+    -->
+    <attr name="appAccentDeep" format="color" />
+    <attr name="appAccentMid" format="color" />
+    <attr name="appAccentBright" format="color" />
+    <attr name="appAccentLight" format="color" />
+
+    <!-- Accent at ~20% alpha, for press ripples. -->
+    <attr name="appAccentRipple" format="color" />
+    <!-- Fill behind selected/active surfaces (web: accent-fill). DEFAULT sweeps blue -> violet -> magenta; the other themes use their flat accent for all three. -->
+    <attr name="appFillStart" format="color" />
+    <attr name="appFillMid" format="color" />
+    <attr name="appFillEnd" format="color" />
+    <!-- accent at 9% / 32% alpha: the web's color-mix(accent 9%, card) wash and color-mix(accent 32%, stroke) border of highlighted cards -->
+    <attr name="appAccentWash" format="color" />
+    <attr name="appAccentLine" format="color" />
+</resources>

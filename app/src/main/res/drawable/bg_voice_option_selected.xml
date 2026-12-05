@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The persistent "this voice is selected" state — a light accent fill
+     plus an accent-colored outline, replacing the plain gray press
+     ripple the row showed with nothing to mark selection at rest. Still
+     rounded + ripple-masked like the unselected row (bg_ripple_rounded_8)
+     so pressing a selected row still gives feedback. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/appAccentRipple">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/white" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Themed accent wash (?attr/appAccentRipple), not the fixed
+                 blue @color/bottom_nav_selected_bg this used to use — that
+                 left the selected row's fill blue under every accent while
+                 its outline correctly followed the theme. -->
+            <solid android:color="?attr/appAccentRipple" />
+            <stroke android:width="1.5dp" android:color="?attr/appAccent" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</ripple>

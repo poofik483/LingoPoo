@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark-canvas counterpart of bg_card, used for the Home screen's
+     language/scenario picker rows (Home always renders on the dark
+     call canvas, regardless of system theme). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/call_surface" />
+    <corners android:radius="@dimen/corner_radius_card" />
+</shape>

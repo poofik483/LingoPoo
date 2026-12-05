@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blue-to-violet, reading as a lit glass orb against the halo
+     CallSoundButton draws behind it. The highlight comes from the
+     off-centre radial origin, not a second overlay layer. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="44dp"
+        android:centerX="0.34"
+        android:centerY="0.26"
+        android:startColor="#7FCBFF"
+        android:centerColor="?attr/appAccent"
+        android:endColor="@color/accent_violet" />
+</shape>

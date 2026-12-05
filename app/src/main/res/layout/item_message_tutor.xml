@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="horizontal"
+    android:paddingVertical="6dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_bubble_tutor"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tutorPhraseText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Could I see the menu, please?" />
+
+            <ImageView
+                android:id="@+id/tutorPlayButton"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/ripple_circle"
+                android:clickable="true"
+                android:contentDescription="@string/practice_play_content_description"
+                android:focusable="true"
+                android:padding="5dp"
+                android:src="@drawable/ic_play"
+                app:tint="?attr/appAccent" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tutorTranslationReveal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_ripple_rounded_8"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/practice_reveal_translation"
+            android:textColor="?attr/appAccent"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tutorTranslationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Можно посмотреть меню, пожалуйста?"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:id="@+id/tutorNewWordChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_new_word_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/practice_new_word_label"
+                android:textColor="?attr/appAccent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tutorNewWordText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                tools:text="menu — меню" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

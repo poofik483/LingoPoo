@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_m"
+    android:background="@drawable/bg_card_inset"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/providerLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="OpenRouter" />
+
+    <!-- Always shown: opens the provider's own page where a key is created. -->
+    <TextView
+        android:id="@+id/btnGetKey"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ripple_rounded_8"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="4dp"
+        android:text="@string/settings_api_get_key"
+        android:textColor="?attr/appAccent"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Скрыт кодом для провайдеров без выбора модели (Fish Audio — там свой список голосов). -->
+    <LinearLayout
+        android:id="@+id/modelRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_ripple_rounded_8"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_api_model_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/modelValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            tools:text="GPT-4o mini" />
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/text_hint" />
+    </LinearLayout>
+
+    <!-- Model rotation: a priority list of models tried in order. Hidden for providers without chat models, and until a key exists. -->
+    <LinearLayout
+        android:id="@+id/rotationRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ripple_rounded_8"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/rotation_row_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/rotationValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            tools:text="Off" />
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/text_hint" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- saveEnabled=false: one row is inflated per ApiProvider from
+             this SAME layout resource, so all 4 rows' apiKeyInput share
+             one android:id. EditText always saves its text on instance
+             state (TextView.getFreezesText() is hardcoded true for
+             EditText). ViewGroup.dispatchSaveInstanceState recurses into
+             EVERY child regardless of the PARENT's own saveEnabled — a
+             child only skips saving via ITS OWN saveEnabled flag, which
+             is why putting this on the row container (a previous
+             attempt) did nothing: the flag has to sit on the EditText
+             itself. Without it, leaving and returning to this fragment
+             (which saves/restores view state) keys all 4 rows' saved
+             text by that one shared id in a single SparseArray, so
+             every row restores to whichever one saved last — i.e. every
+             provider's key field "becomes" the last-saved key.
+             ApiKeyStore already persists this field's real value, so
+             Android's own save/restore has nothing useful to add here
+             anyway. -->
+        <EditText
+            android:id="@+id/apiKeyInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_field"
+            android:hint="@string/settings_api_key_hint"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:saveEnabled="false"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/apiKeyToggleVisibility"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/ripple_circle"
+            android:clickable="true"
+            android:contentDescription="@string/settings_api_key_show"
+            android:focusable="true"
+            android:padding="8dp"
+            android:src="@drawable/ic_eye"
+            app:tint="@color/text_hint" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/fallbackKeysContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnAddFallbackKey"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_ripple_rounded_8"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:text="@string/settings_api_add_backup_key"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnRemoveKey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_ripple_rounded_8"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:text="@string/settings_api_key_clear"
+            android:textColor="@color/status_error"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnSaveKey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/bg_ripple_rounded_8"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="6dp"
+            android:text="@string/settings_api_key_save"
+            android:textColor="?attr/appAccent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnCheckConnection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_ripple_rounded_8"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="6dp"
+        android:text="@string/settings_api_check_connection"
+        android:textColor="?attr/appAccent"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/connectionStatusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:paddingHorizontal="6dp"
+        android:textSize="12sp"
+        android:visibility="gone"
+        tools:text="Connected — HTTP 200"
+        tools:visibility="visible" />
+
+</LinearLayout>

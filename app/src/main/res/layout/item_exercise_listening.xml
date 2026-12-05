@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exercise.ListeningTask — a Play button (the script itself is never shown
+     as text, that would defeat the point) synthesizing/playing on demand,
+     plus the same per-question container item_exercise_reading.xml uses.
+     See ExerciseAdapter.ListeningViewHolder. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_m"
+    android:background="@drawable/bg_card"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/exercise_listening_label"
+        android:textColor="?attr/appAccent"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- The part's setting ("A phone call to a letting agency"), shown
+         before playback the way a real paper introduces each part. -->
+    <TextView
+        android:id="@+id/exerciseListeningTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="A phone call to a holiday letting agency"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/exerciseListeningPlayButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_call_center"
+                android:clickable="true"
+                android:contentDescription="@string/exercise_listening_play_content_description"
+                android:focusable="true"
+                android:foreground="@drawable/ripple_circle"
+                android:padding="13dp"
+                android:src="@drawable/ic_play"
+                app:tint="@color/white" />
+
+            <ProgressBar
+                android:id="@+id/exerciseListeningLoading"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:indeterminateTint="?attr/appAccent"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+        <SeekBar
+            android:id="@+id/exerciseListeningSeekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:max="1000"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/exerciseListeningTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:minWidth="72dp"
+            android:text="@string/exercise_listening_time_placeholder"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/exerciseQuestionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:orientation="vertical" />
+
+    <!-- Note/form-completion gaps (Exercise.ListeningTask.blanks) — filled in code, see ExerciseAdapter.ListeningViewHolder. -->
+    <LinearLayout
+        android:id="@+id/exerciseBlanksContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:orientation="vertical" />
+
+</LinearLayout>

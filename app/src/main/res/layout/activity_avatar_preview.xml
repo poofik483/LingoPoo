@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/avatarPreviewRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/call_canvas">
+
+    <LinearLayout
+        android:id="@+id/avatarPreviewTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingTop="@dimen/spacing_m"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/avatarPreviewBackButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/ripple_circle"
+            android:clickable="true"
+            android:contentDescription="@android:string/cancel"
+            android:focusable="true"
+            android:padding="9dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/avatar_preview_title"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Balances the back button so the title stays visually centered. -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+    </LinearLayout>
+
+    <!--
+        Same idea as CallAvatarView's box in activity_call.xml: generous
+        bounds (full width, a fixed but sizeable height) so a tap near
+        the drawn circle's own edge has room for its ripple to finish
+        without getting clipped by this View's bounds — the circle
+        itself still stays a fixed size regardless (see
+        CallAvatarView.visualGeometry).
+    -->
+    <com.linguacall.app.avatar.ui.CallAvatarView
+        android:id="@+id/previewAvatarView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/avatarPreviewControlsScroll"
+        app:layout_constraintTop_toBottomOf="@id/avatarPreviewTopBar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/avatarPreviewControlsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/previewAvatarView">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_l"
+            android:paddingTop="@dimen/spacing_m"
+            android:paddingBottom="@dimen/spacing_xl">
+
+            <!-- Mode -->
+            <TextView
+                style="@style/SettingsSectionLabel"
+                android:layout_marginTop="0dp"
+                android:text="@string/avatar_preview_mode_label" />
+
+            <LinearLayout
+                style="@style/SettingsCard"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/avatarPreviewModeIdle"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_mode_idle" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewModeListening"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_mode_listening" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewModeSpeaking"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_mode_speaking" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_m"
+                    android:text="@string/avatar_preview_amplitude_label"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/avatarPreviewAmplitudeSeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="55" />
+            </LinearLayout>
+
+            <!-- Sleepy -->
+            <TextView
+                style="@style/SettingsSectionLabel"
+                android:text="@string/avatar_preview_sleepy_section" />
+
+            <LinearLayout
+                style="@style/SettingsCard"
+                android:orientation="vertical">
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsRowTitle"
+                        android:text="@string/avatar_preview_sleepy_label" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/avatarPreviewSleepySwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:track="@drawable/switch_track"
+                        android:thumb="@drawable/switch_thumb_circle"
+                        app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                        app:thumbTint="@null"
+                        android:thumbTint="@null" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Expressions -->
+            <TextView
+                style="@style/SettingsSectionLabel"
+                android:text="@string/avatar_preview_expression_label" />
+
+            <LinearLayout
+                style="@style/SettingsCard"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:text="@string/avatar_preview_expression_hint"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionCurious"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_curious" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionConfused"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_confused" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionSurprised"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_surprised" />
+                </LinearLayout>
+
+                <View android:layout_width="1dp" android:layout_height="@dimen/spacing_s" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionWink"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_wink" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionPlayful"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_playful" />
+
+                    <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                    <TextView
+                        android:id="@+id/avatarPreviewExpressionAngry"
+                        style="@style/SettingsSegmentButton"
+                        android:text="@string/avatar_preview_expression_angry" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Accessory -->
+            <TextView
+                style="@style/SettingsSectionLabel"
+                android:text="@string/avatar_preview_accessory_label" />
+
+            <LinearLayout
+                style="@style/SettingsCard"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_m">
+
+                <TextView
+                    android:id="@+id/avatarPreviewAccessoryNone"
+                    style="@style/SettingsSegmentButton"
+                    android:text="@string/avatar_accessory_none" />
+
+                <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/avatarPreviewAccessoryGlasses"
+                    style="@style/SettingsSegmentButton"
+                    android:text="@string/avatar_accessory_glasses" />
+
+                <View android:layout_width="@dimen/spacing_s" android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/avatarPreviewAccessoryHalo"
+                    style="@style/SettingsSegmentButton"
+                    android:text="@string/avatar_accessory_halo" />
+            </LinearLayout>
+
+            <!-- Tap feedback -->
+            <TextView
+                style="@style/SettingsSectionLabel"
+                android:text="@string/avatar_preview_tap_section" />
+
+            <LinearLayout
+                style="@style/SettingsCard"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/avatar_preview_tap_hint"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/avatarPreviewTapStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="Касаний: 0" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

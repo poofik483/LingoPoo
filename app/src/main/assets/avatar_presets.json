@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "p_cat_black",
+      "name": "Black cat",
+      "slot": "HEAD",
+      "base": "CAT_BEANIE",
+      "style": {
+        "colors": {
+          "main": "#FF3A3548",
+          "trim": "#FF2B2838",
+          "accent": "#FFFF6FB5"
+        }
+      }
+    },
+    {
+      "id": "p_horns_blue",
+      "name": "Blue horns",
+      "slot": "HEAD",
+      "base": "DEVIL_HORNS",
+      "style": {
+        "colors": {
+          "main": "#FF3B6CFF",
+          "accent": "#FF5CC8FF"
+        }
+      }
+    },
+    {
+      "id": "p_demon_ice",
+      "name": "Ice demon",
+      "slot": "HEAD",
+      "base": "DEMON_HORNS",
+      "style": {
+        "colors": {
+          "main": "#FF2F5BFF",
+          "accent": "#FF5CE1FF"
+        }
+      }
+    },
+    {
+      "id": "p_phones_pink",
+      "name": "Pink headphones",
+      "slot": "HEAD",
+      "base": "HEADPHONES",
+      "style": {
+        "colors": {
+          "main": "#FFFF6FB5",
+          "trim": "#FFFFFFFF",
+          "accent": "#FFFFD34D"
+        }
+      }
+    },
+    {
+      "id": "p_crown_silver",
+      "name": "Silver crown",
+      "slot": "HEAD",
+      "base": "CROWN",
+      "style": {
+        "colors": {
+          "main": "#FFD9DCE6",
+          "accent": "#FF2EBD73"
+        }
+      }
+    },
+    {
+      "id": "p_hair_black",
+      "name": "Black long hair",
+      "slot": "HAIR",
+      "base": "LONG",
+      "style": {
+        "colors": {
+          "hair": "#FF2E2A44"
+        }
+      }
+    },
+    {
+      "id": "p_hair_pink",
+      "name": "Pink pigtails",
+      "slot": "HAIR",
+      "base": "PIGTAILS",
+      "style": {
+        "colors": {
+          "hair": "#FFFF8FC8",
+          "accent": "#FF7B5CFF"
+        }
+      }
+    },
+    {
+      "id": "p_hair_sky",
+      "name": "Blue layered hair",
+      "slot": "HAIR",
+      "base": "LAYERED",
+      "style": {
+        "colors": {
+          "hair": "#FF8FD3FF"
+        }
+      }
+    },
+    {
+      "id": "p_mask_black",
+      "name": "Black mask",
+      "slot": "FACE",
+      "base": "MEDICAL",
+      "style": {
+        "colors": {
+          "main": "#FF2B2838",
+          "trim": "#FF4A4560"
+        }
+      }
+    },
+    {
+      "id": "p_mask_shy_dark",
+      "name": "Dark /// w ///",
+      "slot": "FACE",
+      "base": "SHY_W",
+      "style": {
+        "colors": {
+          "main": "#FF2B2838",
+          "accent": "#FF5CC8FF",
+          "extra": "#FFFFFFFF"
+        }
+      }
+    },
+    {
+      "id": "p_glasses_red",
+      "name": "Red round glasses",
+      "slot": "EYEWEAR",
+      "base": "ROUND_WIRE",
+      "style": {
+        "colors": {
+          "main": "#FFFF4D5E"
+        }
+      }
+    },
+    {
+      "id": "p_snow_pink",
+      "name": "Pink snow",
+      "slot": "EFFECT",
+      "base": "SNOW",
+      "style": {
+        "colors": {
+          "main": "#FFFFC4E1",
+          "color2": "#FFFF6FB5"
+        }
+      }
+    },
+    {
+      "id": "p_hearts_gold",
+      "name": "Golden hearts",
+      "slot": "EFFECT",
+      "base": "HEARTS",
+      "style": {
+        "colors": {
+          "main": "#FFFFC940",
+          "color2": "#FFFFF0B0"
+        }
+      }
+    },
+    {
+      "id": "p_hands_pink_paws",
+      "name": "Pink paws",
+      "slot": "HANDS",
+      "base": "PAWS",
+      "style": {
+        "colors": {
+          "main": "#FFFFE6F2",
+          "trim": "#FFFF9CCB",
+          "accent": "#FFFF5FA8"
+        }
+      }
+    },
+    {
+      "id": "p_hands_sweater",
+      "name": "Violet sweater",
+      "slot": "HANDS",
+      "base": "CLASSIC",
+      "style": {
+        "colors": {
+          "trim": "#FF7A5AE0"
+        }
+      }
+    },
+    {
+      "id": "p_hands_punk",
+      "name": "Punk",
+      "slot": "HANDS",
+      "base": "ROCK",
+      "style": {
+        "colors": {
+          "main": "#FF34303F",
+          "trim": "#FFFF4D8D"
+        }
+      }
+    },
+    {
+      "id": "p_hands_mint",
+      "name": "Mint gloves",
+      "slot": "HANDS",
+      "base": "WAVE",
+      "style": {
+        "colors": {
+          "main": "#FFC8F7E6",
+          "trim": "#FF4FCFA6"
+        }
+      }
+    },
+    {
+      "id": "p_winter_pink",
+      "name": "Pink pompom hat",
+      "slot": "HEAD",
+      "base": "WINTER_HAT",
+      "style": {
+        "colors": {
+          "main": "#FFFFB3D6",
+          "trim": "#FFFF8EC2",
+          "accent": "#FFFFFFFF"
+        }
+      }
+    },
+    {
+      "id": "p_beret_red",
+      "name": "Red beret",
+      "slot": "HEAD",
+      "base": "BERET",
+      "style": {
+        "colors": {
+          "main": "#FFC7334A",
+          "trim": "#FF2B2838",
+          "accent": "#FFFFD34D"
+        }
+      }
+    },
+    {
+      "id": "p_witch_night",
+      "name": "Night witch",
+      "slot": "HEAD",
+      "base": "WITCH_HAT",
+      "style": {
+        "colors": {
+          "main": "#FF1E1A3A",
+          "trim": "#FF7C5CFF",
+          "accent": "#FFBDE3FF"
+        }
+      }
+    },
+    {
+      "id": "p_catphones_cyber",
+      "name": "Cyber cat headphones",
+      "slot": "HEAD",
+      "base": "CAT_HEADPHONES",
+      "style": {
+        "colors": {
+          "main": "#FF1F2A44",
+          "accent": "#FF22D3EE",
+          "extra": "#FF67E8F9"
+        }
+      }
+    },
+    {
+      "id": "p_scarf_striped",
+      "name": "Striped scarf",
+      "slot": "NECK",
+      "base": "SCARF",
+      "style": {
+        "colors": {
+          "main": "#FFFF6F91",
+          "trim": "#FFFFFFFF"
+        },
+        "shown": [
+          "stripes"
+        ]
+      }
+    },
+    {
+      "id": "p_snood_mint",
+      "name": "Mint snood",
+      "slot": "NECK",
+      "base": "SNOOD",
+      "style": {
+        "colors": {
+          "main": "#FFB8F2DC",
+          "accent": "#FF2EBD73"
+        }
+      }
+    },
+    {
+      "id": "p_hair_bob_ink",
+      "name": "Ink bob",
+      "slot": "HAIR",
+      "base": "BOB",
+      "style": {
+        "colors": {
+          "hair": "#FF3E4A86"
+        }
+      }
+    },
+    {
+      "id": "p_hair_lob_honey",
+      "name": "Honey long bob",
+      "slot": "HAIR",
+      "base": "LOB",
+      "style": {
+        "colors": {
+          "hair": "#FFE0A860",
+          "accent": "#FF7B5CFF"
+        }
+      }
+    },
+    {
+      "id": "p_hair_dreads_night",
+      "name": "Night dreads",
+      "slot": "HAIR",
+      "base": "DREADS",
+      "style": {
+        "colors": {
+          "hair": "#FF4A3A56",
+          "accent": "#FF67E8F9"
+        }
+      }
+    },
+    {
+      "id": "p_hair_mohawk_acid",
+      "name": "Acid mohawk",
+      "slot": "HAIR",
+      "base": "MOHAWK",
+      "style": {
+        "colors": {
+          "hair": "#FF7B3CFF",
+          "accent": "#FFB6FF3C"
+        }
+      }
+    },
+    {
+      "id": "p_fx_notes_call",
+      "name": "Call notes",
+      "slot": "EFFECT",
+      "base": "NOTES",
+      "style": {
+        "colors": {
+          "main": "#FF8FD4FF",
+          "color2": "#FFFFA6E2"
+        }
+      }
+    }
+  ]
+}

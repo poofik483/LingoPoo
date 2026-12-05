@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AI-generated Practice only — no static/scripted mode. See PracticeFragment's class doc for the states this drives: locked -> generating -> skill grid -> one skill's exercise list. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/practiceRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/practiceTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:text="@string/practice_title"
+        android:textColor="@color/text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <!-- Only visible while a skill's exercise list is open (practiceSkillDetail) — a back row + which section this is. -->
+    <LinearLayout
+        android:id="@+id/practiceSkillDetailHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingVertical="@dimen/spacing_s"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/practiceSkillBackButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_ripple_rounded_8"
+            android:clickable="true"
+            android:contentDescription="@string/practice_skill_back_content_description"
+            android:focusable="true"
+            android:padding="6dp"
+            android:src="@drawable/ic_chevron_right"
+            android:rotation="180"
+            app:tint="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/practiceSkillDetailTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Grammar / Tests" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Shown before an estimate exists (locked) and before a set has been generated (empty) — see PracticeFragment. -->
+        <LinearLayout
+            android:id="@+id/personalizedMessageState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_xl">
+
+            <TextView
+                android:id="@+id/personalizedStateTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                tools:text="@string/practice_personalized_locked_title" />
+
+            <TextView
+                android:id="@+id/personalizedStateMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                tools:text="@string/practice_personalized_locked_message" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/personalizedGenerateChip"
+                style="@style/Widget.LinguaCall.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:checkable="false"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/practice_personalized_generate"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- The "generating" state — covers both CallActivity's automatic post-assessment generation and a manual regenerate. -->
+        <LinearLayout
+            android:id="@+id/personalizedLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminateTint="?attr/appAccent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:text="@string/practice_personalized_generating"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Once a set exists: one row per PracticeSkill, filled in code — see PracticeFragment.showSkillGrid. -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/practiceSkillGridScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingTop="@dimen/spacing_s"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Why the automatic generation after a call did not give a set (kept until something succeeds). -->
+                <TextView
+                    android:id="@+id/practiceNote"
+                    style="@style/SettingsCard"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:padding="@dimen/spacing_m"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <!-- Entry point into ExamActivity — a longer, comprehensive, IELTS-inspired assessment, distinct from the repeatable per-skill sets below. See PracticeFragment.bindPersonalizedMode. -->
+                <LinearLayout
+                    android:id="@+id/practiceExamCard"
+                    style="@style/SettingsCard"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_m">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/exam_entry_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/exam_entry_message"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/practiceExamStartChip"
+                        style="@style/Widget.LinguaCall.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_s"
+                        android:checkable="false"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="@string/exam_entry_start" />
+                </LinearLayout>
+
+                <!--
+                  Entry point into FinalExamActivity — the long-form, resumable,
+                  full IELTS-like assessment. A separate card from the Exam one
+                  above on purpose: the three levels (practice / exam / final
+                  exam) are different things, not three sizes of one thing.
+                -->
+                <LinearLayout
+                    android:id="@+id/practiceFinalExamCard"
+                    style="@style/SettingsCard"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_m">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/final_exam_entry_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/final_exam_entry_message"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/practiceFinalExamStartChip"
+                        style="@style/Widget.LinguaCall.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_s"
+                        android:checkable="false"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="@string/final_exam_entry_start" />
+                </LinearLayout>
+
+                <!-- Only visible once at least one exam has been completed — see PracticeFragment.refreshPersonalizedState. -->
+                <LinearLayout
+                    android:id="@+id/practiceResultsCard"
+                    style="@style/SettingsCard"
+                    android:layout_marginBottom="@dimen/spacing_m"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_m"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/practice_results_entry_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/practice_results_entry_message"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/practiceResultsOpenChip"
+                        style="@style/Widget.LinguaCall.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_s"
+                        android:checkable="false"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="@string/practice_results_entry_open" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/practiceSkillGrid"
+                    style="@style/SettingsCard"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/personalizedRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingTop="@dimen/spacing_s"
+            android:paddingBottom="@dimen/spacing_s"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/personalizedBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingVertical="@dimen/spacing_s"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/personalizedScoreText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_s"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="6 of 8 correct. Have another conversation to reassess your level and get a fresh set."
+            tools:visibility="visible" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/personalizedActionChip"
+            style="@style/Widget.LinguaCall.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="false"
+            android:clickable="true"
+            android:focusable="true"
+            tools:text="@string/practice_personalized_check_answers" />
+    </LinearLayout>
+
+</LinearLayout>

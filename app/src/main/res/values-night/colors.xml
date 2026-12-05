@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Практика/настройки в системной тёмной теме используют ту же
+         холст-палитру, что и экран звонка — единый тёмный фон во всём
+         приложении, только звонок/главная закреплены за ним всегда. -->
+    <color name="surface_bg">@color/call_canvas</color>
+    <color name="surface_card">@color/call_surface</color>
+    <color name="surface_stroke">@color/call_divider</color>
+    <color name="card_stroke">@color/call_divider</color>
+    <color name="text_primary">#F1F3FA</color>
+    <color name="text_secondary">@color/call_text_secondary</color>
+    <color name="text_hint">#6B7386</color>
+    <color name="switch_track_off">#3A4152</color>
+
+
+    <!-- Hero washes and the nav bar: light tints live in values/, these
+         are the dark originals. Keeping both means the Call tab's wash
+         works on a white background instead of being a dark smear. -->
+    <color name="theme_default_hero">#3B2A66</color>
+    <color name="theme_blue_hero">#17275C</color>
+    <color name="theme_purple_hero">#3B1A66</color>
+    <color name="theme_green_hero">#123D30</color>
+    <color name="theme_red_hero">#4A1520</color>
+    <color name="bottom_nav_bg">@color/call_canvas_elevated</color>
+    <color name="bottom_nav_unselected">@color/call_text_secondary</color>
+
+</resources>

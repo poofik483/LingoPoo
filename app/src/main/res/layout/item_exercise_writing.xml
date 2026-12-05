@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exercise.WritingTask — free-text response, not scored for correctness, only for a genuine attempt of the requested length. See ExerciseAdapter.WritingViewHolder. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_m"
+    android:background="@drawable/bg_card"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/exerciseWritingTaskType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/appAccent"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:text="Task 1 — Describe the data" />
+
+    <TextView
+        android:id="@+id/exercisePrompt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        tools:text="Describe a memorable trip you have taken. Say where you went, who you were with, and why it was memorable." />
+
+    <!-- The Task 1 figure the candidate describes. Gone for Task 2, and
+         for any Task 1 whose figure didn't parse into something
+         drawable — the prompt still carries the data in words then. -->
+    <com.linguacall.app.ui.practice.WritingFigureView
+        android:id="@+id/exerciseWritingFigure"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:background="@drawable/bg_card"
+        android:padding="10dp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/exerciseWritingHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="At least 40 words" />
+
+    <EditText
+        android:id="@+id/exerciseAnswerInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:background="@drawable/bg_input_field"
+        android:gravity="top|start"
+        android:hint="@string/exercise_answer_hint"
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="4"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/exerciseFeedbackText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="Sample answer: Last summer I traveled to..."
+        tools:visibility="visible" />
+
+</LinearLayout>

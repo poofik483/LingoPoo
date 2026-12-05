@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- saveEnabled=false: this row (and apiKeyInput in item_api_key_row.xml,
+         same reason) is inflated once per provider/backup slot from the
+         SAME layout resource, so every instance's fallbackKeyInput shares
+         one android:id. EditText always saves its text on instance
+         state. ViewGroup.dispatchSaveInstanceState recurses into EVERY
+         child regardless of the PARENT's own saveEnabled — a child only
+         skips saving via ITS OWN saveEnabled flag, so this has to sit on
+         the EditText itself, not the row container. Without it, leaving
+         and returning to this fragment keys every sibling row's saved
+         text by that one shared id in a single SparseArray, so all of
+         them restore to whichever one saved last. ApiKeyStore already
+         persists this field's real value. -->
+    <EditText
+        android:id="@+id/fallbackKeyInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/bg_input_field"
+        android:hint="@string/settings_api_backup_key_hint"
+        android:importantForAutofill="no"
+        android:inputType="textPassword"
+        android:maxLines="1"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:saveEnabled="false"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/fallbackKeyToggleVisibility"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/ripple_circle"
+        android:clickable="true"
+        android:contentDescription="@string/settings_api_key_show"
+        android:focusable="true"
+        android:padding="8dp"
+        android:src="@drawable/ic_eye"
+        app:tint="@color/text_hint" />
+
+    <ImageView
+        android:id="@+id/fallbackKeyRemove"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/ripple_circle"
+        android:clickable="true"
+        android:contentDescription="@string/settings_api_key_clear"
+        android:focusable="true"
+        android:padding="9dp"
+        android:src="@drawable/ic_close"
+        app:tint="@color/status_error" />
+
+</LinearLayout>

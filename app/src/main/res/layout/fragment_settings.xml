@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/settingsContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_m"
+        android:paddingBottom="@dimen/spacing_l">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/settings_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Appearance -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_appearance" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/rowAppBackground"
+                style="@style/SettingsRowTop">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_app_background" />
+
+                <TextView
+                    android:id="@+id/appBackgroundValue"
+                    style="@style/SettingsRowValue"
+                    tools:text="Dark" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowAccentTheme"
+                style="@style/SettingsRowBottom"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SettingsRowTitle"
+                        android:text="@string/settings_accent_theme" />
+
+                    <TextView
+                        android:id="@+id/accentThemeValue"
+                        style="@style/SettingsRowValue"
+                        tools:text="Blue" />
+
+                    <ImageView
+                        style="@style/SettingsRowChevron"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/settings_accent_theme_caption"
+                    android:textColor="@color/text_hint"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Model log -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/modellog_row_label" />
+
+        <LinearLayout
+            android:id="@+id/rowModelLog"
+            style="@style/SettingsCard"
+            android:foreground="@drawable/bg_ripple_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/modellog_open" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/modellog_row_description"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- API keys -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_api" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_m">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_m"
+                android:text="@string/settings_api_description"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/apiKeysContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/btnClearAllKeys"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_ripple_rounded_8"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp"
+                android:text="@string/settings_api_clear_all"
+                android:textColor="@color/status_error"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- SonicTTS -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_sonic_tts" />
+
+        <LinearLayout
+            android:id="@+id/sonicTtsModelCard"
+            style="@style/SettingsCard"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:foreground="@drawable/bg_ripple_card"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/sonicTtsModelStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    tools:text="Not installed" />
+
+                <TextView
+                    android:id="@+id/sonicTtsModelAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="Download" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/settings_sonic_tts_model_description"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Task pool -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_task_pool" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical">
+
+            <LinearLayout
+                style="@style/SettingsRowTop"
+                android:clickable="false"
+                android:focusable="false"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/taskPoolStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    tools:text="124 tasks stored" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/settings_task_pool_description"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTaskPoolReuse"
+                style="@style/SettingsRowMiddle">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_task_pool_reuse"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/settings_task_pool_reuse_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchTaskPoolReuse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    app:track="@drawable/switch_track"
+                    android:thumb="@drawable/switch_thumb_circle"
+                    app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                    app:thumbTint="@null"
+                    android:thumbTint="@null" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTaskPoolUnique"
+                style="@style/SettingsRowMiddle">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_task_pool_unique"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/settings_task_pool_unique_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchTaskPoolUnique"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    app:track="@drawable/switch_track"
+                    android:thumb="@drawable/switch_thumb_circle"
+                    app:useMaterialThemeColors="false"
+                    app:trackTint="@null"
+                    android:trackTint="@null"
+                    app:thumbTint="@null"
+                    android:thumbTint="@null" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTaskPoolImportFile"
+                style="@style/SettingsRowMiddle">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_task_pool_import_file" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTaskPoolPullD1"
+                style="@style/SettingsRowMiddle">
+
+                <TextView
+                    style="@style/SettingsRowTitle"
+                    android:text="@string/settings_task_pool_pull_d1" />
+
+                <ImageView
+                    style="@style/SettingsRowChevron"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowTaskPoolClear"
+                style="@style/SettingsRowBottom">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/status_error" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_task_pool_clear"
+                    android:textColor="@color/status_error"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- About -->
+        <TextView
+            style="@style/SettingsSectionLabel"
+            android:text="@string/settings_section_about" />
+
+        <LinearLayout
+            style="@style/SettingsCard"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/SettingsRowTop">
+
+                <TextView
+                    android:id="@+id/versionText"
+                    style="@style/SettingsRowTitle"
+                    tools:text="Version 0.1.0" />
+            </LinearLayout>
+
+            <View style="@style/SettingsDivider" />
+
+            <LinearLayout
+                android:id="@+id/rowResetProgress"
+                style="@style/SettingsRowBottom">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/status_error" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_reset_progress"
+                    android:textColor="@color/status_error"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

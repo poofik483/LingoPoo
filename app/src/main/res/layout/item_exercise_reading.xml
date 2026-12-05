@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One full reading section: the passage's title and text, then a single
+     container the ViewHolder fills in code with every question group the
+     section carries (note completion, multiple choice, True/False/Not
+     Given), each under its own instruction line and numbered continuously
+     — see ExerciseAdapter.ReadingViewHolder. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_m"
+    android:background="@drawable/bg_card"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/exercise_reading_passage_label"
+        android:textColor="?attr/appAccent"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/exercisePassageTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:textColor="@color/text_primary"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="Saving the saiga"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/exercisePassage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:lineSpacingMultiplier="1.25"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        tools:text="Maria works at a small bakery in the city center. Every morning she wakes up at five o'clock..." />
+
+    <LinearLayout
+        android:id="@+id/exerciseQuestionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:orientation="vertical" />
+
+</LinearLayout>

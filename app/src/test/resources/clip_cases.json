@@ -1,0 +1,482 @@
+[
+ {
+  "input": {
+   "id": "sulk",
+   "name": "Sulking",
+   "durationMs": 2400,
+   "pose": {
+    "TILT": [
+     [
+      300,
+      -6
+     ],
+     [
+      1900,
+      -6
+     ]
+    ],
+    "MOUTH_ALPHA": [
+     [
+      200,
+      1
+     ],
+     [
+      2000,
+      1
+     ]
+    ],
+    "SCALE_Y": {
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       300,
+       0.96
+      ]
+     ],
+     "wave": {
+      "amp": 0.01,
+      "period": 800
+     }
+    }
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "start": 600,
+     "end": 1800,
+     "from": {
+      "x": -0.8,
+      "y": -0.3,
+      "size": 0.15
+     },
+     "to": {
+      "y": 0.1
+     }
+    }
+   ]
+  },
+  "animation": {
+   "id": "sulk",
+   "name": "Sulking",
+   "durationMs": 2400,
+   "pose": {
+    "TILT": {
+     "keys": [
+      [
+       300,
+       -6
+      ],
+      [
+       1900,
+       -6
+      ]
+     ]
+    },
+    "MOUTH_ALPHA": {
+     "keys": [
+      [
+       200,
+       1
+      ],
+      [
+       2000,
+       1
+      ]
+     ]
+    },
+    "SCALE_Y": {
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       300,
+       0.96
+      ]
+     ],
+     "wave": {
+      "amp": 0.01,
+      "period": 800,
+      "phase": 0,
+      "from": 0,
+      "to": 2400
+     }
+    }
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "start": 600,
+     "end": 1800,
+     "from": {
+      "rot": 0,
+      "x": -0.8,
+      "y": -0.3,
+      "size": 0.15
+     },
+     "to": {
+      "y": 0.1
+     },
+     "ease": "smooth",
+     "fadeIn": 150,
+     "fadeOut": 200,
+     "layer": "front"
+    }
+   ]
+  },
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "input": {
+   "name": "Wet",
+   "durationMs": 3000,
+   "pose": {
+    "OPEN_L": [
+     [
+      100,
+      0.5
+     ]
+    ],
+    "BROW_L_Y": [
+     [
+      200,
+      0.05
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "type": "water_hit",
+     "start": 200,
+     "from": {
+      "x": 3.4,
+      "y": -0.5
+     },
+     "to": {
+      "x": 0.2,
+      "y": -0.1
+     },
+     "hold": 400,
+     "color": "blue"
+    },
+    {
+     "type": "water_drips",
+     "start": 1200,
+     "end": 2800,
+     "drops": 8,
+     "area": {
+      "x0": -0.5,
+      "x1": 0.5
+     },
+     "layer": "front"
+    },
+    {
+     "type": "sparkle",
+     "start": 100,
+     "end": 900,
+     "from": {
+      "x": 0.5,
+      "y": -1,
+      "size": 0.2
+     },
+     "count": 3,
+     "every": 200,
+     "color": "#ABC"
+    },
+    {
+     "type": "hand",
+     "start": 300,
+     "end": 1500,
+     "from": {
+      "x": -1.2,
+      "y": 0.4,
+      "size": 0.3
+     },
+     "side": "right",
+     "shape": "fist"
+    },
+    {
+     "type": "tear_stream",
+     "start": 100,
+     "end": 1400,
+     "from": {
+      "x": -0.4,
+      "y": 0.1,
+      "size": 0.1,
+      "length": 0
+     },
+     "to": {
+      "length": 1.5
+     },
+     "side": -1
+    }
+   ]
+  },
+  "animation": {
+   "name": "Wet",
+   "durationMs": 3000,
+   "pose": {
+    "OPEN_L": {
+     "keys": [
+      [
+       100,
+       0.5
+      ]
+     ]
+    },
+    "BROW_L_Y": {
+     "keys": [
+      [
+       200,
+       0.05
+      ]
+     ]
+    }
+   },
+   "fx": [
+    {
+     "type": "water_hit",
+     "start": 200,
+     "hold": 400,
+     "arc": -0.4,
+     "power": 1,
+     "spray": 1,
+     "seed": 0,
+     "end": 1470,
+     "from": {
+      "x": 3.4,
+      "y": -0.5
+     },
+     "to": {
+      "x": 0.2,
+      "y": -0.1
+     },
+     "color": "blue",
+     "ease": "smooth",
+     "fadeIn": 150,
+     "fadeOut": 200,
+     "layer": "front"
+    },
+    {
+     "type": "water_drips",
+     "start": 1200,
+     "end": 2800,
+     "drops": 8,
+     "speed": 1,
+     "size": 1,
+     "seed": 0,
+     "area": {
+      "x0": -0.5,
+      "x1": 0.5,
+      "y0": -0.85,
+      "y1": 0.8
+     },
+     "ease": "smooth",
+     "fadeIn": 40,
+     "fadeOut": 800,
+     "layer": "front"
+    },
+    {
+     "type": "sparkle",
+     "start": 100,
+     "end": 900,
+     "from": {
+      "rot": 0,
+      "x": 0.5,
+      "y": -1,
+      "size": 0.2
+     },
+     "color": "#abc",
+     "ease": "smooth",
+     "fadeIn": 150,
+     "fadeOut": 200,
+     "count": 3,
+     "every": 200,
+     "layer": "front"
+    },
+    {
+     "type": "hand",
+     "start": 300,
+     "end": 1500,
+     "shape": "fist",
+     "side": "right",
+     "from": {
+      "rot": 0,
+      "x": -1.2,
+      "y": 0.4,
+      "size": 0.3
+     },
+     "ease": "smooth",
+     "fadeIn": 150,
+     "fadeOut": 200,
+     "layer": "front"
+    },
+    {
+     "type": "tear_stream",
+     "start": 100,
+     "end": 1400,
+     "side": -1,
+     "from": {
+      "rot": 0,
+      "length": 0,
+      "x": -0.4,
+      "y": 0.1,
+      "size": 0.1
+     },
+     "to": {
+      "length": 1.5
+     },
+     "ease": "smooth",
+     "fadeIn": 150,
+     "fadeOut": 200,
+     "layer": "front"
+    }
+   ]
+  },
+  "errors": [],
+  "warnings": [
+   "\"Wet\" pose: BROW_* parameters are used but BROW_ALPHA is not: brows are hidden at rest. Animate BROW_ALPHA 0→1."
+  ]
+ },
+ {
+  "input": {
+   "name": "Bad",
+   "durationMs": 100,
+   "pose": {
+    "NOPE": [
+     [
+      0,
+      1
+     ]
+    ],
+    "TILT": [
+     [
+      0,
+      99
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "MOUTH_SMILE": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "type": "glitter",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "type": "heart",
+     "start": 0,
+     "end": 5000,
+     "from": {
+      "x": 1
+     }
+    }
+   ]
+  },
+  "animation": null,
+  "errors": [
+   "\"Bad\" pose.NOPE: unknown parameter. Valid: BODY_X, BODY_Y, SCALE_X, SCALE_Y, TILT, GLOW, GLOW_PINK, GLOW_RED, LOOK_X, LOOK_Y, OPEN_L, OPEN_R, SMILE_L, SMILE_R, CHEVRON_L, CHEVRON_R, SAD_LID, EYE_SCALE, EYE_ROUND, PUPIL, PUPIL_SIZE, PUPIL_X, PUPIL_Y, SHINE, HEART, STAR, TEAR_WELL, BROW_ALPHA, BROW_L_Y, BROW_R_Y, BROW_L_ANGLE, BROW_R_ANGLE, MOUTH_ALPHA, MOUTH_W, MOUTH_SMILE, MOUTH_OPEN, MOUTH_ROUND, MOUTH_X, MOUTH_SKEW, MOUTH_WAVE, MOUTH_CAT, TEETH, GRIMACE, TONGUE, TONGUE_ANGLE, TONGUE_SIDE, BLUSH, FLUSH, SHADES, SHADES_Y, GLINT, NERD_GLASSES, EARS",
+   "\"Bad\" pose.TILT: keys[1] time 0 must be greater than the previous key's time (0)",
+   "\"Bad\" fx[0]: unknown type \"glitter\". Valid: sparkle, heart, question, sweat, tear, puff, zzz, bubble, dot, anger, tension, squiggle, burst, water_drop, puddle, tear_stream, drool, cheek_puff, sleep_bubble, hand, water_hit, water_drips",
+   "\"Bad\" fx[1]: \"start\" and \"end\" must satisfy 0 <= start < end <= durationMs (600)"
+  ],
+  "warnings": [
+   "\"Bad\" durationMs: 100 is outside 600..8000; clamped",
+   "\"Bad\" pose.TILT: value 99 at 0ms is outside -20..20; clamped",
+   "\"Bad\" pose: MOUTH_* parameters are used but MOUTH_ALPHA is not: the mouth is hidden at rest, so nothing will show. Animate MOUTH_ALPHA 0→1."
+  ]
+ },
+ {
+  "input": {
+   "name": "Lonely wave",
+   "durationMs": 2000,
+   "pose": {
+    "TILT": {
+     "wave": {
+      "amp": 30,
+      "period": 500
+     }
+    },
+    "BROW_L_ANGLE": [
+     [
+      100,
+      5
+     ]
+    ]
+   }
+  },
+  "animation": {
+   "name": "Lonely wave",
+   "durationMs": 2000,
+   "pose": {
+    "TILT": {
+     "keys": [],
+     "wave": {
+      "amp": 30,
+      "period": 500,
+      "phase": 0,
+      "from": 0,
+      "to": 2000
+     }
+    },
+    "BROW_L_ANGLE": {
+     "keys": [
+      [
+       100,
+       5
+      ]
+     ]
+    }
+   },
+   "fx": []
+  },
+  "errors": [],
+  "warnings": [
+   "\"Lonely wave\" pose: BROW_* parameters are used but BROW_ALPHA is not: brows are hidden at rest. Animate BROW_ALPHA 0→1."
+  ]
+ },
+ {
+  "input": {
+   "durationMs": 1000,
+   "pose": {}
+  },
+  "animation": null,
+  "errors": [
+   "name: is required (a short human-friendly title)"
+  ],
+  "warnings": []
+ },
+ {
+  "input": "not an object",
+  "animation": null,
+  "errors": [
+   "an animation must be an object"
+  ],
+  "warnings": []
+ },
+ {
+  "input": {
+   "name": "Empty",
+   "durationMs": 900
+  },
+  "animation": null,
+  "errors": [
+   "\"Empty\" has no \"pose\" tracks and no \"fx\": nothing would move"
+  ],
+  "warnings": []
+ }
+]

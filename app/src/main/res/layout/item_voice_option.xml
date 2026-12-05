@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ripple_rounded_8"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp">
+
+    <ImageView
+        android:id="@+id/voicePlayButton"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/ripple_circle"
+        android:clickable="true"
+        android:contentDescription="@string/practice_play_content_description"
+        android:focusable="true"
+        android:padding="9dp"
+        android:src="@drawable/ic_play"
+        app:tint="@color/text_primary" />
+
+    <!-- Selection is shown by the row's own background (blue outline,
+         see bg_voice_option_selected.xml) plus this text turning blue —
+         no separate checkmark icon needed on top of that. -->
+    <TextView
+        android:id="@+id/voiceNameText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        tools:text="Miyuki" />
+
+    <!-- Which language this voice suits best (RU/EN) — same badge voicetts shows here, so picking a voice for the wrong target language is obvious at a glance. Hidden for hand-added voices, whose language the app has no way to know. -->
+    <TextView
+        android:id="@+id/voiceLanguageBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        tools:text="RU" />
+
+    <!-- Every voice is editable and deletable, including the ones the app
+         ships with — see SettingsRepository.voices, which only seeds from
+         the built-in catalog. -->
+    <ImageView
+        android:id="@+id/voiceEdit"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="2dp"
+        android:background="@drawable/ripple_circle"
+        android:clickable="true"
+        android:contentDescription="@string/settings_voice_edit_content_description"
+        android:focusable="true"
+        android:padding="7dp"
+        android:src="@drawable/ic_edit"
+        app:tint="@color/text_secondary" />
+
+    <ImageView
+        android:id="@+id/voiceDelete"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/ripple_circle"
+        android:clickable="true"
+        android:contentDescription="@string/settings_voice_delete_content_description"
+        android:focusable="true"
+        android:padding="7dp"
+        android:src="@drawable/ic_delete"
+        app:tint="@color/text_secondary" />
+</LinearLayout>
