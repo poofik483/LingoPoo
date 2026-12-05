@@ -1,6 +1,7 @@
 package com.lingopoo.app.ui.home
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -791,9 +792,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val connectContent = layoutInflater.inflate(R.layout.dialog_call_connecting, null)
         connectContent.findViewById<TextView>(R.id.callConnectStatus).text =
             getString(R.string.home_call_connect_trying_format, getString(candidate.labelRes))
-        val connectDialog = MaterialAlertDialogBuilder(requireContext())
-            .setView(connectContent, 0, 0, 0, 0)
-            .create()
+        val connectDialog = Dialog(requireContext()).apply {
+            requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+            setContentView(connectContent)
+            setOnCancelListener { connectionCheckJob?.cancel() }
+        }
         connectDialog.setCanceledOnTouchOutside(false)
         connectContent.findViewById<TextView>(R.id.callConnectCancel).setOnClickListener {
             connectionCheckJob?.cancel()
@@ -803,11 +806,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         connectDialog.window?.apply {
             setBackgroundDrawableResource(android.R.color.transparent)
             val density = resources.displayMetrics.density
-            val cardWidth = (resources.displayMetrics.widthPixels - (48 * density).toInt())
-                .coerceAtMost((400 * density).toInt())
+            val cardWidth = (resources.displayMetrics.widthPixels - (32 * density).toInt())
+                .coerceAtMost((320 * density).toInt())
             setLayout(cardWidth, WindowManager.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
-            decorView.setBackgroundResource(android.R.color.transparent)
             addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             setDimAmount(0.5f)
         }
