@@ -568,7 +568,6 @@ class CallActivity : AppCompatActivity() {
 
             consecutiveSilentTurns = 0
             showUserTranscript(userText)
-            userTurnCount++
 
             // Classified fresh, from ONLY this turn's own Whisper output
             // — see SpeechLanguageDetection's class doc. Never reads
@@ -581,6 +580,8 @@ class CallActivity : AppCompatActivity() {
                 targetLanguageName = SpeechLanguageDetection.whisperNameForLanguageCode(settingsRepository.targetLanguage.code).orEmpty(),
                 explanationLanguageName = SpeechLanguageDetection.whisperNameForLanguageCode(settingsRepository.explanationLanguage.code)
             )
+            val countsAsSpeakingEvidence = !isAssessmentCall || languageClassification.matchesTarget
+            if (countsAsSpeakingEvidence) userTurnCount++
             // See [speechLanguageBreakdownChars]'s doc — accumulates,
             // never reads back, so this turn's own classification can
             // only ever add to the tally, never be influenced by it.
@@ -629,8 +630,8 @@ class CallActivity : AppCompatActivity() {
             // cue card) and never once the interview is already wrapping
             // up on its own (assessmentWrappedUp).
             val offerCueCardThisTurn = isAssessmentCall && !shouldWrapUp && !assessmentWrappedUp &&
-                cueCardStage == CueCardStage.NOT_STARTED && userTurnCount == speakingLimits.cueCardTurn
-            val followUpCueCardThisTurn = isAssessmentCall && cueCardStage == CueCardStage.OFFERED
+                countsAsSpeakingEvidence && cueCardStage == CueCardStage.NOT_STARTED && userTurnCount == speakingLimits.cueCardTurn
+            val followUpCueCardThisTurn = isAssessmentCall && countsAsSpeakingEvidence && cueCardStage == CueCardStage.OFFERED
             cueCardStage = when {
                 offerCueCardThisTurn -> CueCardStage.OFFERED
                 followUpCueCardThisTurn -> CueCardStage.FOLLOWED_UP
@@ -677,7 +678,7 @@ class CallActivity : AppCompatActivity() {
                     // the minimum duration/turn floor. This prevents a Final Exam
                     // Speaking paper from ending after a handful of short questions.
                     val endMarkerAllowed = rawEndMarkerFound && isAssessmentCall &&
-                        if (examMode) minimumEvidenceReady else userTurnCount > 0
+                        if (examMode) minimumEvidenceReady else totalUserSpeechChars > 0
                     if (rawEndMarkerFound && !endMarkerAllowed) {
                         Log.d(TAG, "[Call] END OF CONVERSATION ignored — speaking minimum not reached")
                     } else if (rawEndMarkerFound) {
@@ -778,44 +779,10 @@ class CallActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Transcribes [recording], with one self-correction pass built in —
-     * fixes a reported bug where accented/non-native English got
-     * misdetected by Whisper as Spanish, French, or (in a later report)
-     * Ukrainian/Bulgarian/Latvian — the previous version of this
-     * correction only fired for a hardcoded five-language allowlist, so
-     * a misdetection into anything outside it slipped through
-     * uncorrected every time. This app only ever expects
-     * [SettingsRepository.targetLanguage] or
-     * [SettingsRepository.explanationLanguage] on any given turn, so
-     * ANY OTHER detected language (whether or not this app happens to
-     * have a name for it) is far more likely a language-ID misfire than
-     * a genuine third language the student was never even offered
-     * anywhere in Settings — retried ONCE, forced to the target
-     * language, rather than trusting a language nobody configured.
-     *
-     * Entirely per-call, per-clip — a fresh HTTP request each time,
-     * nothing cached or remembered between turns. If both settings
-     * already agree on one language, the first attempt is already
-     * forced and there's nothing to correct.
-     */
     private suspend fun transcribeUserTurn(recording: File): GroqWhisperClient.TranscriptionResult {
         val key = apiKeyStore.getAllKeys(ApiProvider.GROQ).firstOrNull().orEmpty()
-        val targetCode = settingsRepository.targetLanguage.code
-        val explanationCode = settingsRepository.explanationLanguage.code
-        val targetWhisperName = SpeechLanguageDetection.whisperNameForLanguageCode(targetCode)
-        val explanationWhisperName = SpeechLanguageDetection.whisperNameForLanguageCode(explanationCode)
-        val forcedHint = targetCode.takeIf { explanationCode == targetCode }
-        val first = GroqWhisperClient.transcribe(key, recording, forcedHint)
-        if (forcedHint != null || first !is GroqWhisperClient.TranscriptionResult.Ok) return first
-        val detected = first.detectedLanguageName
-        val mismatched = detected != null && detected != targetWhisperName && detected != explanationWhisperName
-        if (mismatched) {
-            Log.w(TAG, "[STT] turn detected as \"$detected\" (expected \"$targetWhisperName\" or \"$explanationWhisperName\") — retrying forced to target")
-            val retry = GroqWhisperClient.transcribe(key, recording, targetCode)
-            if (retry is GroqWhisperClient.TranscriptionResult.Ok) return retry
-        }
-        return first
+        // Keep Whisper's language detection independent of the learner's settings.
+        return GroqWhisperClient.transcribe(key, recording, languageCode = null)
     }
 
     private suspend fun fetchTutorReply(

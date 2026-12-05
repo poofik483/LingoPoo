@@ -4,10 +4,10 @@ LingoPoo is an Android app for practicing languages with an AI tutor. The app is
 
 ## Known issues
 
-- Starting a call with a non-default color theme can crash the app. Use **Settings → Colour theme → Default** before calling.
+- Speech recognition can misidentify speech in another language as the target language, which can affect assessment results.
+- Call startup has sometimes stopped after the first Gemini model failed, even with model rotation enabled.
 - During the first assessment call, the tutor may say it’s finishing and preparing results while leaving the call open.
 - Practice once crashed after loading for about 20 seconds. The crash hasn’t been reproduced.
-- Avatar customization still shows JSON import and export controls that are slated for removal.
 
 ## Quick start
 

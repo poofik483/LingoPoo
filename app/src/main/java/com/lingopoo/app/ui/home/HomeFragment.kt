@@ -25,8 +25,6 @@ import com.lingopoo.app.R
 import com.lingopoo.app.data.ApiKeyStore
 import com.lingopoo.app.data.ApiProvider
 import com.lingopoo.app.data.SettingsRepository
-import com.lingopoo.app.data.network.AiHealthChecker
-import com.lingopoo.app.data.network.ChatTurn
 import com.lingopoo.app.data.network.ChatTurnClient
 import com.lingopoo.app.model.CorrectionStyle
 import com.lingopoo.app.model.ExplanationLanguage
@@ -38,7 +36,6 @@ import com.lingopoo.app.ui.common.ChoiceWithCustomAdapter
 import com.lingopoo.app.ui.call.CallActivity
 import com.lingopoo.app.ui.call.CallPrompts
 import com.lingopoo.app.ui.call.CallPromptContext
-import com.lingopoo.app.ui.call.CallTurnFlags
 import com.lingopoo.app.ui.call.SpeakingLimits
 import com.lingopoo.app.model.SpeakingExamPlan
 import com.lingopoo.app.ui.common.applyTopInsetOnly
@@ -705,16 +702,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         callButton.setOnClickListener { startCallAfterKeyCheck() }
     }
 
-    /**
-     * The call used to always start regardless of whether any AI
-     * provider key was even configured — this checks that a key exists
-     * AND actually works (the same health check Settings' "Check
-     * connection" uses) before handing off to CallActivity. Which
-     * provider is tried is now explicit: [SettingsRepository.preferredChatProvider]
-     * when the user pinned one on the "AI service" row, otherwise the
-     * same auto priority order as before (OpenRouter, then Groq, then
-     * Gemini — see [resolveAutoProvider]).
-     */
+    /** Connects by requesting the opening reply using the selected provider and its rotation. */
     private fun startCallAfterKeyCheck() {
         if (connectionCheckJob?.isActive == true) return
         val preferred = settingsRepository.preferredChatProvider
@@ -821,70 +809,28 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         connectionCheckJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val keys = apiKeyStore.getAllKeys(candidate)
-                val result = AiHealthChecker.checkAnyKey(candidate, keys, apiKeyStore.getModel(candidate))
+                val models = apiKeyStore.getModels(candidate)
+                val context = buildPreflightPromptContext()
+                val opening = ChatTurnClient.send(
+                    provider = candidate,
+                    key = keys.firstOrNull().orEmpty(),
+                    model = models.firstOrNull().orEmpty(),
+                    keys = keys,
+                    models = models,
+                    systemPrompt = CallPrompts.buildSystemPrompt(
+                        context,
+                        isAssessmentCall = context.teacherModeEnabled && settingsRepository.currentCefrEstimate == null
+                    ),
+                    history = emptyList(),
+                    userText = CallPrompts.OPENING_TOKEN,
+                    purpose = "call opening"
+                )
                 if (!isActive || view == null) return@launch
-                when (result) {
-                    is AiHealthChecker.CheckResult.Ok -> {
-                        val model = apiKeyStore.getModel(candidate)
-                        val key = apiKeyStore.getAllKeys(candidate).firstOrNull()
-                        if (key.isNullOrBlank() || model.isNullOrBlank()) {
-                            connectDialog.dismiss()
-                            showCallConnectionFailure(candidate, "No key/model configured")
-                            return@launch
-                        }
-                        val context = buildPreflightPromptContext()
-                        val opening = ChatTurnClient.send(
-                            provider = candidate,
-                            key = key,
-                            model = model,
-                            systemPrompt = CallPrompts.buildSystemPrompt(context, isAssessmentCall = context.teacherModeEnabled && settingsRepository.currentCefrEstimate == null, flags = CallTurnFlags()),
-                            history = emptyList<ChatTurn>(),
-                            userText = CallPrompts.OPENING_TOKEN
-                        )
-                        if (!isActive || view == null) return@launch
-                        when (opening) {
-                            is ChatTurnClient.ChatTurnResult.Ok -> {
-                                connectDialog.dismiss()
-                                launchCall(candidate, opening.text)
-                            }
-                            is ChatTurnClient.ChatTurnResult.Failed -> {
-                                connectDialog.dismiss()
-                                showCallConnectionFailure(candidate, opening.reason)
-                            }
-                        }
-                    }
-                    is AiHealthChecker.CheckResult.Failed -> {
-                        connectDialog.dismiss()
-                        // A region block isn't a key problem, so saying "your
-                        // key didn't pass its check" here would send the user
-                        // to replace a key that works fine.
-                        val title = if (result.likelyRegionBlock) {
-                            R.string.settings_api_region_block_title
-                        } else {
-                            R.string.home_call_key_failed_title
-                        }
-                        val message = if (result.likelyRegionBlock) {
-                            getString(
-                                R.string.settings_api_region_block_message_format,
-                                getString(candidate.labelRes),
-                                result.reason
-                            )
-                        } else {
-                            getString(
-                                R.string.home_call_key_failed_message_format,
-                                getString(candidate.labelRes),
-                                result.reason
-                            )
-                        }
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(title)
-                            .setMessage(message)
-                            .setNegativeButton(R.string.action_cancel, null)
-                            .setPositiveButton(R.string.home_call_open_settings) { _, _ ->
-                                (activity as? MainActivity)?.openSettingsTab()
-                            }
-                            .show()
-                    }
+                connectDialog.dismiss()
+                when (opening) {
+                    is ChatTurnClient.ChatTurnResult.Ok -> launchCall(candidate, opening.text)
+                    is ChatTurnClient.ChatTurnResult.Failed ->
+                        showCallConnectionFailure(candidate, opening.reason, opening.likelyRegionBlock)
                 }
             } finally {
                 connectDialog.dismiss()
@@ -910,10 +856,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         )
     }
 
-    private fun showCallConnectionFailure(provider: ApiProvider, reason: String) {
+    private fun showCallConnectionFailure(provider: ApiProvider, reason: String, regionBlocked: Boolean) {
+        val title = if (regionBlocked) R.string.settings_api_region_block_title else R.string.home_call_key_failed_title
+        val message = if (regionBlocked) R.string.settings_api_region_block_message_format else R.string.home_call_key_failed_message_format
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.home_call_key_failed_title)
-            .setMessage(getString(R.string.home_call_key_failed_message_format, getString(provider.labelRes), reason))
+            .setTitle(title)
+            .setMessage(getString(message, getString(provider.labelRes), reason))
             .setNegativeButton(R.string.action_cancel, null)
             .setPositiveButton(R.string.home_call_open_settings) { _, _ ->
                 (activity as? MainActivity)?.openSettingsTab()
