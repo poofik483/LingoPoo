@@ -32,8 +32,8 @@ object TutorVoiceCatalog {
 
     /** The same for ElevenLabs: voice_ids (not Fish reference ids). */
     val elevenLabsVoices: List<TutorVoice> = listOf(
-        TutorVoice("yj30vwTGJxSHezdAGsv9", "Jessa", "en"),
-        TutorVoice("pVnrL6sighQX7hVz89cp", "Henry", "en")
+        TutorVoice("pNInz6obpgDQGcFmaJgB", "Adam", "en"),
+        TutorVoice("EXAVITQu4vr4xnSDxMaL", "Alice", "en")
     )
 
     val elevenLabsDefault: TutorVoice = elevenLabsVoices.first()

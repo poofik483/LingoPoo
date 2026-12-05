@@ -139,6 +139,7 @@ class CallActivity : AppCompatActivity() {
     private lateinit var btnCaptions: ImageView
     private lateinit var btnTranslate: ImageView
     private lateinit var btnLongAnswer: ImageView
+    private lateinit var btnMonologue: ImageView
 
     private val audioPlayer = CallAudioPlayer()
 
@@ -360,6 +361,7 @@ class CallActivity : AppCompatActivity() {
         btnCaptions = findViewById(R.id.callCaptionsToggle)
         btnTranslate = findViewById(R.id.btnTranslateToggle)
         btnLongAnswer = findViewById(R.id.callLongAnswerToggle)
+        btnMonologue = findViewById(R.id.btnMonologue)
 
         findViewById<View>(R.id.callBackButton).setOnClickListener { endCall(userEnded = true) }
         findViewById<View>(R.id.btnEndCall).setOnClickListener { endCall(userEnded = true) }
@@ -379,6 +381,7 @@ class CallActivity : AppCompatActivity() {
         // one, same as arming it ahead of a turn you already know will
         // run long.
         btnLongAnswer.setOnClickListener { setLongAnswerModeActive(!longAnswerModeActive) }
+        btnMonologue.setOnClickListener { setLongAnswerModeActive(!longAnswerModeActive) }
 
         // The primary, always-working way to cut the tutor off — see
         // BARGE_IN_ENABLED. CallAvatarView only calls this for a tap
@@ -1619,6 +1622,7 @@ class CallActivity : AppCompatActivity() {
         isMuted = !isMuted
         btnMute.setImageResource(if (isMuted) R.drawable.ic_mic_off else R.drawable.ic_mic)
         btnMute.setBackgroundResource(if (isMuted) R.drawable.bg_circle_end_call else R.drawable.bg_circle_soft)
+        btnMute.contentDescription = getString(if (isMuted) R.string.call_unmute_content_description else R.string.call_mute_content_description)
         if (isMuted) {
             stopCurrentRecorderSafely()
             stopBargeInRecorderSafely()
@@ -1646,6 +1650,8 @@ class CallActivity : AppCompatActivity() {
     private fun setLongAnswerModeActive(active: Boolean) {
         longAnswerModeActive = active
         btnLongAnswer.setBackgroundResource(if (active) R.drawable.bg_circle_soft_active else R.drawable.bg_circle_soft)
+        btnMonologue.setBackgroundResource(if (active) R.drawable.bg_call_monologue_active else R.drawable.bg_call_monologue)
+        btnMonologue.isSelected = active
         if (avatarView.mode == CallAvatarView.Mode.LISTENING) {
             statusLabel.text = getString(if (active) R.string.call_status_long_answer else R.string.call_status_your_turn)
         }
