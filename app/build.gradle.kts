@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.linguacall.app"
+    namespace = "com.lingopoo.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.linguacall.app"
+        applicationId = "com.lingopoo.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

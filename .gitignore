@@ -1,6 +1,7 @@
 *.iml
 .gradle
 .gradle-user/
+.android-user/
 /local.properties
 /.idea
 .DS_Store

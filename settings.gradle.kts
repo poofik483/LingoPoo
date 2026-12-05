@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LinguaCall"
+rootProject.name = "LingoPoo"
 include(":app")

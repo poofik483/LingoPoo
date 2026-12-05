@@ -28,7 +28,7 @@
     <string name="settings_api_check_failed_format">ล้มเหลว — %1$s</string>
     <string name="settings_api_no_key_to_check">เพิ่มคีย์ก่อน</string>
     <string name="settings_api_region_block_title">ดูเหมือนถูกบล็อกตามภูมิภาค</string>
-    <string name="settings_api_region_block_message_format">%1$s ได้รับคำขอแล้วแต่ปฏิเสธเพราะคำขอมาจากที่ไหน — ไม่ใช่เพราะคีย์\n\nคำตอบของผู้ให้บริการ: %2$s\n\nคีย์ที่ผิดจะได้คำตอบที่ต่างจากนี้ หากคีย์เดียวกันใช้ได้ในแอปอื่นบนโทรศัพท์เครื่องนี้ แสดงว่ามีเพียงแอปนั้นที่ผ่าน VPN/พร็อกซีของคุณ: แอปพร็อกซีเกือบทั้งหมดบน Android จัดเส้นทางข้อมูลแยกตามแอป และแอปที่เพิ่งติดตั้งจะไม่ถูกเพิ่มเข้ารายการนั้นโดยอัตโนมัติ เพิ่ม LinguaCall ในรายการแอปของ VPN/พร็อกซีของคุณ\n\nวิธีตรวจสอบเร็ว ๆ: ปิด VPN ทั้งหมด หากแอปอื่นนั้นล้มเหลวในแบบเดียวกัน แสดงว่าเป็นสาเหตุนี้จริง</string>
+    <string name="settings_api_region_block_message_format">%1$s ได้รับคำขอแล้วแต่ปฏิเสธเพราะคำขอมาจากที่ไหน — ไม่ใช่เพราะคีย์\n\nคำตอบของผู้ให้บริการ: %2$s\n\nคีย์ที่ผิดจะได้คำตอบที่ต่างจากนี้ หากคีย์เดียวกันใช้ได้ในแอปอื่นบนโทรศัพท์เครื่องนี้ แสดงว่ามีเพียงแอปนั้นที่ผ่าน VPN/พร็อกซีของคุณ: แอปพร็อกซีเกือบทั้งหมดบน Android จัดเส้นทางข้อมูลแยกตามแอป และแอปที่เพิ่งติดตั้งจะไม่ถูกเพิ่มเข้ารายการนั้นโดยอัตโนมัติ เพิ่ม LingoPoo ในรายการแอปของ VPN/พร็อกซีของคุณ\n\nวิธีตรวจสอบเร็ว ๆ: ปิด VPN ทั้งหมด หากแอปอื่นนั้นล้มเหลวในแบบเดียวกัน แสดงว่าเป็นสาเหตุนี้จริง</string>
     <string name="action_ok">เข้าใจแล้ว</string>
     <string name="action_cancel">ยกเลิก</string>
     <string name="action_done">เสร็จสิ้น</string>
@@ -46,7 +46,7 @@
     <string name="settings_sonic_tts_model_download">ดาวน์โหลด</string>
     <string name="settings_sonic_tts_model_reinstall">ดาวน์โหลดอีกครั้ง</string>
     <string name="settings_sonic_tts_model_download_title">ดาวน์โหลดโมเดล SonicTTS</string>
-    <string name="settings_sonic_tts_model_download_message">LinguaCall ดาวน์โหลดโมเดลเสียง Supertonic 3 มายังอุปกรณ์นี้โดยตรง แอปไม่ได้รวมโมเดลมาด้วย</string>
+    <string name="settings_sonic_tts_model_download_message">LingoPoo ดาวน์โหลดโมเดลเสียง Supertonic 3 มายังอุปกรณ์นี้โดยตรง แอปไม่ได้รวมโมเดลมาด้วย</string>
     <string name="settings_sonic_tts_model_progress_format">%1$s / %2$s</string>
     <string name="settings_sonic_tts_model_progress_single_format">ดาวน์โหลดแล้ว %1$s</string>
     <string name="settings_sonic_tts_model_ready_title">SonicTTS พร้อมใช้งาน</string>
@@ -128,7 +128,7 @@
     <string name="action_delete">ลบ</string>
     <string name="practice_play_content_description">เล่นเสียงอ่านออกเสียง</string>
     <string name="home_tts_service_sonic_unavailable">ดาวน์โหลดโมเดล SonicTTS ในตั้งค่าก่อน หรือเลือก Fish Audio</string>
-    <string name="home_title">LinguaCall</string>
+    <string name="home_title">LingoPoo</string>
     <string name="home_subtitle">ฝึก%1$sในสายสดกับติวเตอร์ AI ของคุณ</string>
     <string name="home_call_setup_section_title">สายนี้</string>
     <string name="home_tutor_section_title">ติวเตอร์ของคุณ</string>
@@ -207,7 +207,7 @@
     <string name="home_teacher_mode_row_subtitle">สอน แก้ไข และแนะนำคุณระหว่างการโทร</string>
     <string name="call_status_thinking">ติวเตอร์กำลังคิด…</string>
     <string name="call_permission_mic_title">ต้องใช้สิทธิ์ไมโครโฟน</string>
-    <string name="call_permission_mic_message">LinguaCall ต้องใช้ไมโครโฟนเพื่อฟังสิ่งที่คุณพูดระหว่างโทร</string>
+    <string name="call_permission_mic_message">LingoPoo ต้องใช้ไมโครโฟนเพื่อฟังสิ่งที่คุณพูดระหว่างโทร</string>
     <string name="call_permission_mic_denied">ถ้าไม่มีสิทธิ์ไมโครโฟน ติวเตอร์จะไม่ได้ยินคุณ — การโทรสิ้นสุดแล้ว</string>
     <string name="call_error_stt_format">ฟังไม่เข้าใจ — %1$s</string>
     <string name="call_error_chat_format">ติวเตอร์ตอบไม่ได้ — %1$s</string>

@@ -28,7 +28,7 @@
     <string name="settings_api_check_failed_format">Gagal — %1$s</string>
     <string name="settings_api_no_key_to_check">Tambahkan kunci dahulu</string>
     <string name="settings_api_region_block_title">Nampaknya disekat kerana rantau</string>
-    <string name="settings_api_region_block_message_format">%1$s menerima permintaan tetapi menolaknya kerana DARI MANA permintaan itu datang — bukan kerana kuncinya.\n\nJawapan pembekal: %2$s\n\nKunci yang salah memberikan jawapan yang berbeza. Jika kunci yang sama berfungsi dalam aplikasi lain pada telefon ini, bermakna hanya aplikasi itu yang melalui VPN/proksi anda: hampir semua aplikasi proksi di Android menghalakan trafik mengikut aplikasi, dan aplikasi yang baru dipasang tidak pernah ditambah ke senarai itu secara automatik. Tambahkan LinguaCall pada senarai aplikasi VPN/proksi anda.\n\nCara pantas untuk memastikan: matikan VPN sepenuhnya. Jika aplikasi lain itu kemudian gagal dengan cara yang sama, itulah puncanya.</string>
+    <string name="settings_api_region_block_message_format">%1$s menerima permintaan tetapi menolaknya kerana DARI MANA permintaan itu datang — bukan kerana kuncinya.\n\nJawapan pembekal: %2$s\n\nKunci yang salah memberikan jawapan yang berbeza. Jika kunci yang sama berfungsi dalam aplikasi lain pada telefon ini, bermakna hanya aplikasi itu yang melalui VPN/proksi anda: hampir semua aplikasi proksi di Android menghalakan trafik mengikut aplikasi, dan aplikasi yang baru dipasang tidak pernah ditambah ke senarai itu secara automatik. Tambahkan LingoPoo pada senarai aplikasi VPN/proksi anda.\n\nCara pantas untuk memastikan: matikan VPN sepenuhnya. Jika aplikasi lain itu kemudian gagal dengan cara yang sama, itulah puncanya.</string>
     <string name="action_ok">Faham</string>
     <string name="action_cancel">Batal</string>
     <string name="action_done">Selesai</string>
@@ -46,7 +46,7 @@
     <string name="settings_sonic_tts_model_download">Muat turun</string>
     <string name="settings_sonic_tts_model_reinstall">Muat turun semula</string>
     <string name="settings_sonic_tts_model_download_title">Muat turun model SonicTTS</string>
-    <string name="settings_sonic_tts_model_download_message">LinguaCall memuat turun model suara Supertonic 3 terus ke peranti ini. Aplikasi tidak menyertakan modelnya.</string>
+    <string name="settings_sonic_tts_model_download_message">LingoPoo memuat turun model suara Supertonic 3 terus ke peranti ini. Aplikasi tidak menyertakan modelnya.</string>
     <string name="settings_sonic_tts_model_progress_format">%1$s / %2$s</string>
     <string name="settings_sonic_tts_model_progress_single_format">%1$s dimuat turun</string>
     <string name="settings_sonic_tts_model_ready_title">SonicTTS sedia</string>
@@ -128,7 +128,7 @@
     <string name="action_delete">Padam</string>
     <string name="practice_play_content_description">Mainkan sebutan</string>
     <string name="home_tts_service_sonic_unavailable">Muat turun model SonicTTS dalam Tetapan dahulu, atau pilih Fish Audio.</string>
-    <string name="home_title">LinguaCall</string>
+    <string name="home_title">LingoPoo</string>
     <string name="home_subtitle">Berlatih %1$s dalam panggilan langsung dengan tutor AI anda</string>
     <string name="home_call_setup_section_title">Panggilan ini</string>
     <string name="home_tutor_section_title">Tutor anda</string>
@@ -207,7 +207,7 @@
     <string name="home_teacher_mode_row_subtitle">Mengajar, membetulkan dan membimbing anda semasa panggilan</string>
     <string name="call_status_thinking">Tutor sedang berfikir…</string>
     <string name="call_permission_mic_title">Perlukan akses mikrofon</string>
-    <string name="call_permission_mic_message">LinguaCall memerlukan mikrofon untuk mendengar suara anda semasa panggilan.</string>
+    <string name="call_permission_mic_message">LingoPoo memerlukan mikrofon untuk mendengar suara anda semasa panggilan.</string>
     <string name="call_permission_mic_denied">Tanpa akses mikrofon, tutor tidak dapat mendengar anda — panggilan ditamatkan.</string>
     <string name="call_error_stt_format">Tidak dapat memahaminya — %1$s</string>
     <string name="call_error_chat_format">Tutor tidak dapat membalas — %1$s</string>

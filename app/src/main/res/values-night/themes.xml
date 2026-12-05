@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.LinguaCall" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.LingoPoo" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="appAccent">@color/accent</item>
         <item name="appAccentRipple">@color/theme_default_ripple</item>
         <item name="colorPrimary">@color/accent</item>

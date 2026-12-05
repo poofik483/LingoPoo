@@ -97,7 +97,7 @@
         it stays behind them (they draw on top; this doesn't change
         which taps count).
     -->
-    <com.linguacall.app.avatar.ui.CallAvatarView
+    <com.lingopoo.app.avatar.ui.CallAvatarView
         android:id="@+id/callAvatarView"
         android:layout_width="0dp"
         android:layout_height="0dp"

@@ -93,7 +93,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/personalizedGenerateChip"
-                style="@style/Widget.LinguaCall.Chip"
+                style="@style/Widget.LingoPoo.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_m"
@@ -179,7 +179,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/practiceExamStartChip"
-                        style="@style/Widget.LinguaCall.Chip"
+                        style="@style/Widget.LingoPoo.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_s"
@@ -220,7 +220,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/practiceFinalExamStartChip"
-                        style="@style/Widget.LinguaCall.Chip"
+                        style="@style/Widget.LingoPoo.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_s"
@@ -257,7 +257,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/practiceResultsOpenChip"
-                        style="@style/Widget.LinguaCall.Chip"
+                        style="@style/Widget.LingoPoo.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_s"
@@ -307,7 +307,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/personalizedActionChip"
-            style="@style/Widget.LinguaCall.Chip"
+            style="@style/Widget.LingoPoo.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checkable="false"

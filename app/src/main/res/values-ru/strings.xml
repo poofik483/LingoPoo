@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LinguaCall</string>
+    <string name="app_name">LingoPoo</string>
 
     <!-- Нижняя навигация -->
     <string name="nav_home">Звонок</string>
@@ -12,7 +12,7 @@
     <string name="profile_title">Профиль</string>
 
     <!-- Главный экран -->
-    <string name="home_title">LinguaCall</string>
+    <string name="home_title">LingoPoo</string>
     <string name="home_subtitle">Практикуй %1$s в живом звонке с AI-репетитором</string>
     <string name="home_call_setup_section_title">Этот звонок</string>
     <string name="home_tutor_section_title">Твой репетитор</string>
@@ -70,7 +70,7 @@
     <string name="home_call_missing_model_format">Выберите модель для %1$s в настройках перед звонком — недостаточно, чтобы просто был ключ, нужно знать, какую модель использовать.</string>
     <string name="call_status_thinking">Репетитор обдумывает ответ…</string>
     <string name="call_permission_mic_title">Нужен доступ к микрофону</string>
-    <string name="call_permission_mic_message">LinguaCall нужен микрофон, чтобы слышать, что вы говорите во время звонка.</string>
+    <string name="call_permission_mic_message">LingoPoo нужен микрофон, чтобы слышать, что вы говорите во время звонка.</string>
     <string name="call_permission_mic_denied">Без доступа к микрофону репетитор не может вас услышать — звонок завершён.</string>
     <string name="call_error_stt_format">Не удалось разобрать речь — %1$s</string>
     <string name="call_error_chat_format">Репетитор не смог ответить — %1$s</string>
@@ -391,7 +391,7 @@
     <string name="settings_sonic_tts_model_download">Загрузить</string>
     <string name="settings_sonic_tts_model_reinstall">Загрузить снова</string>
     <string name="settings_sonic_tts_model_download_title">Загрузка модели SonicTTS</string>
-    <string name="settings_sonic_tts_model_download_message">LinguaCall загрузит модель Supertonic 3 (около 150 МБ). Модель не входит в APK.</string>
+    <string name="settings_sonic_tts_model_download_message">LingoPoo загрузит модель Supertonic 3 (около 150 МБ). Модель не входит в APK.</string>
     <string name="settings_sonic_tts_model_ready_title">SonicTTS готов</string>
     <string name="settings_sonic_tts_model_ready_message">Локальная модель SonicTTS установлена. Теперь можно выбрать SonicTTS на экране Call и голос в Profile.</string>
     <string name="settings_sonic_tts_model_failed_title">Не удалось загрузить SonicTTS</string>
@@ -445,7 +445,7 @@
     <string name="settings_api_check_failed_format">Ошибка — %1$s</string>
     <string name="settings_api_no_key_to_check">Сначала добавьте ключ</string>
     <string name="settings_api_region_block_title">Похоже на региональную блокировку</string>
-    <string name="settings_api_region_block_message_format">%1$s получил запрос, но отказал из-за того, ОТКУДА он пришёл, а не из-за ключа.\n\nОтвет провайдера: %2$s\n\nПри неверном ключе ответ был бы другим. Если тот же ключ работает в другом приложении на этом же телефоне — значит через VPN/прокси идёт только оно: почти все прокси-клиенты на Android маршрутизируют трафик по списку приложений, и новое приложение в этот список само не попадает. Добавьте LinguaCall в список приложений вашего VPN/прокси.\n\nКак проверить за 10 секунд: выключите VPN полностью. Если после этого другое приложение начнёт падать с такими же ошибками — причина именно в этом.</string>
+    <string name="settings_api_region_block_message_format">%1$s получил запрос, но отказал из-за того, ОТКУДА он пришёл, а не из-за ключа.\n\nОтвет провайдера: %2$s\n\nПри неверном ключе ответ был бы другим. Если тот же ключ работает в другом приложении на этом же телефоне — значит через VPN/прокси идёт только оно: почти все прокси-клиенты на Android маршрутизируют трафик по списку приложений, и новое приложение в этот список само не попадает. Добавьте LingoPoo в список приложений вашего VPN/прокси.\n\nКак проверить за 10 секунд: выключите VPN полностью. Если после этого другое приложение начнёт падать с такими же ошибками — причина именно в этом.</string>
     <string name="action_ok">Понятно</string>
     <string name="action_continue">Продолжить</string>
     <string name="settings_section_about">О приложении</string>

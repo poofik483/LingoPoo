@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="@string/home_call_setup_section_title"
-                android:textAppearance="@style/TextAppearance.LinguaCall.SectionLabel"
+                android:textAppearance="@style/TextAppearance.LingoPoo.SectionLabel"
                 android:textColor="@color/text_secondary" />
 
             <LinearLayout
@@ -181,7 +181,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="@string/home_tutor_section_title"
-                android:textAppearance="@style/TextAppearance.LinguaCall.SectionLabel"
+                android:textAppearance="@style/TextAppearance.LingoPoo.SectionLabel"
                 android:textColor="@color/text_secondary" />
 
             <LinearLayout
@@ -397,7 +397,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="@dimen/spacing_s">
 
-                <com.linguacall.app.ui.home.CallSoundButton
+                <com.lingopoo.app.ui.home.CallSoundButton
                     android:id="@+id/callSoundButton"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />

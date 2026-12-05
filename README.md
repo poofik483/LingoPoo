@@ -1,4 +1,4 @@
-# LinguaCall
+# LingoPoo
 
 An AI-powered language-learning Android app — not a one-shot level test.
 The core loop is **AI conversation → assessment → personalized
@@ -16,7 +16,7 @@ long as the learner keeps coming back.
   chosen scenario, target level and correction style, and the tutor's
   reply is spoken back through the selected TTS service. The Call setup has a
   **TTS Service** picker directly after Corrections: **SonicTTS (free, on-device)**
-  runs the embedded Supertonic runtime directly inside LinguaCall, while
+  runs the embedded Supertonic runtime directly inside LingoPoo, while
   **Fish Audio** keeps the existing cloud path. The selected backend is persisted
   in `SettingsRepository.ttsService`. When a call
   ends, the whole transcript is sent for an AI assessment (see below) in
@@ -76,7 +76,7 @@ comment on `PracticeAiClient` for the full rule.
 
 ## Local TTS / SonicTTS
 
-SonicTTS is embedded directly into LinguaCall through sherpa-onnx; it does not
+SonicTTS is embedded directly into LingoPoo through sherpa-onnx; it does not
 require a separately installed Android TTS engine. The Supertonic model is not
 bundled into the APK. Instead, open **Settings → SonicTTS** and download the
 model after installation. The model is stored in the app's private files and
@@ -90,7 +90,7 @@ number of speakers. The current Supertonic 3 package exposes 10 speakers and
 
 ## Ported from the web version
 
-Everything the web app (LinguaCall Web) gained, except its Cloudflare side (access gate, admin panel, Telegram, usage log,
+Everything the web app (LingoPoo Web) gained, except its Cloudflare side (access gate, admin panel, Telegram, usage log,
 shared voices, feedback, User Mode) — this app stays local-only.
 
 - **Task pool** (`data/pool/*`, Settings → Task pool). Every exam / final-exam / practice task the AI writes is stored once in a local SQLite

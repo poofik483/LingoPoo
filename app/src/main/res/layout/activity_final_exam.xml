@@ -91,7 +91,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/finalExamPrimaryChip"
-                    style="@style/Widget.LinguaCall.Chip"
+                    style="@style/Widget.LingoPoo.Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_l"
@@ -102,7 +102,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/finalExamAbandonChip"
-                    style="@style/Widget.LinguaCall.Chip"
+                    style="@style/Widget.LingoPoo.Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_s"
@@ -204,7 +204,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/finalExamFinishSectionChip"
-                style="@style/Widget.LinguaCall.Chip"
+                style="@style/Widget.LingoPoo.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/spacing_m"
@@ -245,7 +245,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/finalExamSpeakingStartChip"
-                style="@style/Widget.LinguaCall.Chip"
+                style="@style/Widget.LingoPoo.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_l"
@@ -394,7 +394,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/finalExamResultDoneChip"
-                    style="@style/Widget.LinguaCall.Chip"
+                    style="@style/Widget.LingoPoo.Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_l"

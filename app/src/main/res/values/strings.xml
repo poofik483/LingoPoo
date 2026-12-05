@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LinguaCall</string>
+    <string name="app_name">LingoPoo</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Call</string>
@@ -12,7 +12,7 @@
     <string name="profile_title">Profile</string>
 
     <!-- Home -->
-    <string name="home_title">LinguaCall</string>
+    <string name="home_title">LingoPoo</string>
     <string name="home_subtitle">Practice %1$s on a live call with your AI tutor</string>
     <string name="home_call_setup_section_title">This call</string>
     <string name="home_tutor_section_title">Your tutor</string>
@@ -72,7 +72,7 @@
     <string name="home_call_missing_model_format">Pick a model for %1$s in Settings before starting a call — a call needs to know which one to use, not just that a key exists.</string>
     <string name="call_status_thinking">Tutor is thinking…</string>
     <string name="call_permission_mic_title">Microphone access needed</string>
-    <string name="call_permission_mic_message">LinguaCall needs the microphone to hear what you say during the call.</string>
+    <string name="call_permission_mic_message">LingoPoo needs the microphone to hear what you say during the call.</string>
     <string name="call_permission_mic_denied">Without microphone access the tutor can\'t hear you — the call has ended.</string>
     <string name="call_error_stt_format">Couldn\'t understand that — %1$s</string>
     <string name="call_error_chat_format">Tutor couldn\'t reply — %1$s</string>
@@ -404,7 +404,7 @@
     <string name="settings_sonic_tts_model_download">Download</string>
     <string name="settings_sonic_tts_model_reinstall">Download again</string>
     <string name="settings_sonic_tts_model_download_title">Download SonicTTS model</string>
-    <string name="settings_sonic_tts_model_download_message">LinguaCall downloads the Supertonic 3 voice model directly to this device. The APK does not contain the model.</string>
+    <string name="settings_sonic_tts_model_download_message">LingoPoo downloads the Supertonic 3 voice model directly to this device. The APK does not contain the model.</string>
     <string name="settings_sonic_tts_model_progress_format">%1$s / %2$s</string>
     <string name="settings_sonic_tts_model_progress_single_format">%1$s downloaded</string>
     <string name="settings_sonic_tts_model_ready_title">SonicTTS is ready</string>
@@ -460,7 +460,7 @@
     <string name="settings_api_check_failed_format">Failed — %1$s</string>
     <string name="settings_api_no_key_to_check">Add a key first</string>
     <string name="settings_api_region_block_title">Looks like a regional block</string>
-    <string name="settings_api_region_block_message_format">%1$s received the request but refused it because of WHERE it came from — not because of the key.\n\nProvider\'s reply: %2$s\n\nA wrong key gives a different answer than this one. If the same key works in another app on this phone, then only that app is going through your VPN/proxy: almost every proxy client on Android routes traffic per app, and a newly installed app is never added to that list automatically. Add LinguaCall to your VPN/proxy app list.\n\nQuick way to confirm: turn the VPN off completely. If the other app then fails the same way, this is exactly what\'s happening.</string>
+    <string name="settings_api_region_block_message_format">%1$s received the request but refused it because of WHERE it came from — not because of the key.\n\nProvider\'s reply: %2$s\n\nA wrong key gives a different answer than this one. If the same key works in another app on this phone, then only that app is going through your VPN/proxy: almost every proxy client on Android routes traffic per app, and a newly installed app is never added to that list automatically. Add LingoPoo to your VPN/proxy app list.\n\nQuick way to confirm: turn the VPN off completely. If the other app then fails the same way, this is exactly what\'s happening.</string>
     <string name="action_ok">Got it</string>
     <string name="action_continue">Continue</string>
     <string name="settings_section_about">About</string>

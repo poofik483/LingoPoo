@@ -32,7 +32,7 @@
     <!-- The Task 1 figure the candidate describes. Gone for Task 2, and
          for any Task 1 whose figure didn't parse into something
          drawable — the prompt still carries the data in words then. -->
-    <com.linguacall.app.ui.practice.WritingFigureView
+    <com.lingopoo.app.ui.practice.WritingFigureView
         android:id="@+id/exerciseWritingFigure"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

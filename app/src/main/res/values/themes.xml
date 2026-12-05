@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.LinguaCall" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.LingoPoo" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="appAccent">@color/accent</item>
         <item name="appAccentDeep">@color/accent_violet</item>
         <item name="appAccentMid">@color/accent_magenta</item>
@@ -48,7 +48,7 @@
     </style>
 
     <!-- Full-screen editor pages (a Dialog filling the screen, like the web's). -->
-    <style name="Theme.LinguaCall.Page" parent="Theme.LinguaCall">
+    <style name="Theme.LingoPoo.Page" parent="Theme.LingoPoo">
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowBackground">@color/surface_bg</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
@@ -57,7 +57,7 @@
     <!-- Экран звонка и главный экран (набор звонка) всегда рисуются на
          тёмном "холсте" — как и в большинстве звонковых приложений,
          независимо от системной темы устройства. -->
-    <style name="Theme.LinguaCall.Call" parent="Theme.MaterialComponents.NoActionBar">
+    <style name="Theme.LingoPoo.Call" parent="Theme.MaterialComponents.NoActionBar">
         <item name="appAccent">@color/accent</item>
         <item name="appAccentDeep">@color/accent_violet</item>
         <item name="appAccentMid">@color/accent_magenta</item>
@@ -90,7 +90,7 @@
         widgets — switches, dialog buttons, text selection — follow along
         instead of staying blue.
     -->
-    <style name="ThemeOverlay.LinguaCall.Accent.Default" parent="">
+    <style name="ThemeOverlay.LingoPoo.Accent.Default" parent="">
         <item name="appAccent">@color/accent</item>
         <item name="appAccentDeep">@color/accent_violet</item>
         <item name="appAccentMid">@color/accent_magenta</item>
@@ -106,7 +106,7 @@
         <item name="colorSecondary">@color/accent_violet</item>
     </style>
 
-    <style name="ThemeOverlay.LinguaCall.Accent.Blue" parent="">
+    <style name="ThemeOverlay.LingoPoo.Accent.Blue" parent="">
         <item name="appAccent">@color/theme_blue_bright</item>
         <item name="appAccentDeep">@color/theme_blue_deep</item>
         <item name="appAccentMid">@color/theme_blue_mid</item>
@@ -122,7 +122,7 @@
         <item name="colorSecondary">@color/theme_blue_mid</item>
     </style>
 
-    <style name="ThemeOverlay.LinguaCall.Accent.Purple" parent="">
+    <style name="ThemeOverlay.LingoPoo.Accent.Purple" parent="">
         <item name="appAccent">@color/theme_purple_bright</item>
         <item name="appAccentDeep">@color/theme_purple_deep</item>
         <item name="appAccentMid">@color/theme_purple_mid</item>
@@ -138,7 +138,7 @@
         <item name="colorSecondary">@color/theme_purple_mid</item>
     </style>
 
-    <style name="ThemeOverlay.LinguaCall.Accent.Red" parent="">
+    <style name="ThemeOverlay.LingoPoo.Accent.Red" parent="">
         <item name="appAccent">@color/theme_red_bright</item>
         <item name="appAccentDeep">@color/theme_red_deep</item>
         <item name="appAccentMid">@color/theme_red_mid</item>
@@ -154,7 +154,7 @@
         <item name="colorSecondary">@color/theme_red_mid</item>
     </style>
 
-    <style name="ThemeOverlay.LinguaCall.Accent.Green" parent="">
+    <style name="ThemeOverlay.LingoPoo.Accent.Green" parent="">
         <item name="appAccent">@color/theme_green_bright</item>
         <item name="appAccentDeep">@color/theme_green_deep</item>
         <item name="appAccentMid">@color/theme_green_mid</item>
