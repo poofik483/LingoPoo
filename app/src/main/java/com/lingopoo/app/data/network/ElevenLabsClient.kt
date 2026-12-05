@@ -125,9 +125,9 @@ object ElevenLabsClient {
             }
         }
 
-    /** The Voice Library's public record of a voice (no auth) -> its preview mp3, or null when the voice is not in the library. */
+    /** Fetch the voice record (the API key is optional) and return its preview mp3, when available. */
     private fun publicSampleUrl(voiceId: String): String? = try {
-        val request = Request.Builder().url("https://api.elevenlabs.io/v1/shared-voices/${enc(voiceId)}").get().build()
+        val request = Request.Builder().url("https://api.elevenlabs.io/v1/voices/${enc(voiceId)}").get().build()
         NetworkClients.resilient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) null
             else JSONObject(response.body?.string().orEmpty()).optString("preview_url").takeIf { it.isNotBlank() }

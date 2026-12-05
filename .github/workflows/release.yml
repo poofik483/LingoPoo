@@ -1,10 +1,16 @@
-name: Build and publish debug-signed APK
+name: Build and publish APKs
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/release.yml]
+    paths:
+      - .github/workflows/release.yml
+      - app/**
+      - gradle/**
+      - build.gradle.kts
+      - settings.gradle.kts
+      - gradlew
 
 permissions:
   contents: write
@@ -18,17 +24,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build debug APK
+      - name: Build architecture-specific APKs
         run: bash ./gradlew assembleDebug -x lint
-      - name: Name APK for release download
-        run: cp app/build/outputs/apk/debug/app-debug.apk LingoPoo-0.1.0-debug-fixes.apk
-      - name: Publish prerelease
+      - name: Name APKs for release download
+        run: |
+          for apk in app/build/outputs/apk/debug/*.apk; do
+            filename=$(basename "$apk" .apk)
+            abi=${filename#app-}
+            abi=${abi%-debug}
+            if [ "$abi" = "$filename" ]; then continue; fi
+            cp "$apk" "LingoPoo-0.1.0-${abi}.apk"
+          done
+          ls -lh LingoPoo-0.1.0-*.apk
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0-debug-fixes \
-            LingoPoo-0.1.0-debug-fixes.apk \
-            --title 'LingoPoo 0.1.0 (debug-signed, pre-release fixes)' \
-            --notes 'Debug-signed installable APK for Android 8.0+ (API 26), built with the pre-release fixes from this commit. Signed with the standard Android debug key; it cannot update builds signed with another key. Lint was skipped because the source has existing missing default-locale string entries.' \
-            --prerelease \
+          gh release create v0.1.0 \
+            LingoPoo-0.1.0-*.apk \
+            --title 'LingoPoo 0.1.0' \
+            --notes 'Choose the APK matching your device architecture (most current Android phones use arm64-v8a). Android 8.0+ (API 26). APKs are signed with the standard Android debug key, so they cannot update a build signed with a different key. Lint was skipped because the source has existing missing default-locale string entries.' \
             --target "$GITHUB_SHA"
